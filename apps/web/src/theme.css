@@ -17,7 +17,7 @@
 	--text: #0d131c;
 	--text-soft: #334052;
 	--text-muted: #5a6677;
-	--text-subtle: #7d8898;
+	--text-subtle: #6c7787;
 
 	--accent: #0e7490;
 	--on-accent: #ffffff;
@@ -30,8 +30,8 @@
 	--hero-line: #2b5664;
 
 	--win: #13a36b;
-	--loss: #d9434f;
-	--gold: #b7811c;
+	--loss: #c22f3c;
+	--gold: #946510;
 	--gold-soft: #f6e7c1;
 
 	--mono-filter: brightness(0);
@@ -47,6 +47,7 @@
 	--popover-foreground: var(--text);
 	--primary: var(--accent);
 	--primary-foreground: var(--on-accent);
+	--accent-foreground: var(--on-accent);
 	--secondary: var(--surface-2);
 	--secondary-foreground: var(--text);
 	--muted: var(--surface-2);
@@ -69,7 +70,7 @@
 	--text: #e6edf3;
 	--text-soft: #c2ccd8;
 	--text-muted: #8b96a5;
-	--text-subtle: #627080;
+	--text-subtle: #76828f;
 
 	--accent: #3dd6f5;
 	--on-accent: #04212a;
