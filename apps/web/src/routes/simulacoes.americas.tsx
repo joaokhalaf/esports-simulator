@@ -44,7 +44,7 @@ const slots = [
 ] as const;
 
 const pill =
-	"rounded-md border border-[#b7c9c0] bg-white px-3 py-2 text-sm font-semibold text-[#144e42] hover:bg-[#e6f2e9] aria-pressed:border-[#144e42] aria-pressed:bg-[#144e42] aria-pressed:text-white disabled:opacity-40";
+	"rounded-md border border-line-strong bg-surface px-3 py-2 text-sm font-semibold text-brand-text hover:bg-brand-soft aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand disabled:opacity-40";
 
 function publishedDraft() {
 	return americasRegionIds.reduce(
@@ -155,11 +155,11 @@ function AmericasSimulator() {
 		ids.map((id) => teams.get(id)?.name ?? id).join(", ");
 
 	return (
-		<main className="min-h-svh bg-[#f5f7f4] px-5 py-7 text-[#101620] sm:px-10 sm:py-10">
+		<main className="bg-bg text-fg min-h-svh px-5 py-7 sm:px-10 sm:py-10">
 			<div className="mx-auto max-w-6xl">
 				<nav
 					aria-label="Navegação do simulador"
-					className="flex flex-wrap gap-5 text-sm font-semibold text-[#144e42]"
+					className="text-brand-text flex flex-wrap gap-5 text-sm font-semibold"
 				>
 					<Link
 						to="/"
@@ -176,13 +176,13 @@ function AmericasSimulator() {
 					</Link>
 				</nav>
 				<header className="my-7">
-					<p className="mb-2 text-xs font-bold tracking-widest text-[#144e42] uppercase">
+					<p className="text-brand-text mb-2 text-xs font-bold tracking-widest uppercase">
 						Valorant · Seletivas de novembro e dezembro de 2026
 					</p>
 					<h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
 						Classificatórias VCT Americas 2027
 					</h1>
-					<p className="mt-3 max-w-3xl text-sm text-slate-600">
+					<p className="text-fg-muted mt-3 max-w-3xl text-sm">
 						Simule as quatro regiões e descubra quem conquista as vagas para o
 						Kickoff. Parta dos classificados publicados ou crie um cenário com
 						equipes editáveis. Vagas ainda indefinidas aparecem como equipes a
@@ -192,7 +192,7 @@ function AmericasSimulator() {
 
 				<section
 					aria-label="Vagas no Kickoff"
-					className="grid grid-cols-2 gap-2 rounded-2xl bg-[#144e42] p-4 text-white sm:grid-cols-4 sm:p-5"
+					className="bg-hero text-hero-text grid grid-cols-2 gap-2 rounded-2xl p-4 sm:grid-cols-4 sm:p-5"
 				>
 					{slots.map(({ id, label }) => {
 						const team = simulation.qualifiers[id];
@@ -201,7 +201,7 @@ function AmericasSimulator() {
 								key={id}
 								className="min-w-0 rounded-lg bg-white/10 px-3 py-2"
 							>
-								<p className="flex items-center gap-1.5 text-xs text-[#d5e9d9]">
+								<p className="text-hero-muted flex items-center gap-1.5 text-xs">
 									<Trophy size={14} aria-hidden="true" /> {label}
 								</p>
 								<p className="mt-1 text-sm font-bold wrap-break-word">
@@ -242,13 +242,13 @@ function AmericasSimulator() {
 						{data && (
 							<section
 								aria-label="Dados publicados"
-								className="mt-4 space-y-3 rounded-xl border border-[#b7c9c0] bg-white p-4 text-sm"
+								className="border-line-strong bg-surface mt-4 space-y-3 rounded-xl border p-4 text-sm"
 							>
 								<h2 className="font-bold">
 									Dados consultados em {americasSnapshotDate}
 								</h2>
 								<p>{data.note}</p>
-								<p className="text-slate-600">
+								<p className="text-fg-muted">
 									Atualização manual, sem sincronização ao vivo. A seletiva 2
 									contém equipes a confirmar; o sorteio e os confrontos futuros
 									são simulados.
@@ -268,7 +268,7 @@ function AmericasSimulator() {
 										<a
 											key={source.url}
 											href={source.url}
-											className="font-semibold text-[#144e42] underline"
+											className="text-brand-text font-semibold underline"
 										>
 											{source.label}
 										</a>
@@ -302,7 +302,7 @@ function AmericasSimulator() {
 										Usar dados publicados desta região
 									</button>
 								)}
-								<p className="text-xs text-slate-600">
+								<p className="text-fg-muted text-xs">
 									Trocar a base altera as equipes desta região e descarta
 									somente palpites incompatíveis. Use Desfazer para voltar.
 								</p>
@@ -342,7 +342,7 @@ function AmericasSimulator() {
 
 				<section
 					aria-label="Controles da classificatória"
-					className="mt-5 flex flex-wrap items-center justify-between gap-3 border-y border-[#dce2e7] py-4"
+					className="border-line mt-5 flex flex-wrap items-center justify-between gap-3 border-y py-4"
 				>
 					<div>
 						<h2 className="text-xl font-bold">
@@ -350,7 +350,7 @@ function AmericasSimulator() {
 								? `${stageInfo.name} · ${config.name}`
 								: "Decisões das Américas"}
 						</h2>
-						<p className="mt-1 text-sm text-slate-600">
+						<p className="text-fg-muted mt-1 text-sm">
 							{date ?? "Final LATAM em 16 dez. · LCQ em 17–18 dez."}
 						</p>
 					</div>
@@ -376,13 +376,13 @@ function AmericasSimulator() {
 					</div>
 				</section>
 				{storageError && (
-					<p role="alert" className="mt-3 text-sm text-red-800">
+					<p role="alert" className="text-loss mt-3 text-sm">
 						O navegador não conseguiu salvar os palpites.
 					</p>
 				)}
 
 				{region !== "finals" && (
-					<div className="mt-4 space-y-2 text-sm text-slate-600">
+					<div className="text-fg-muted mt-4 space-y-2 text-sm">
 						{stage === "open1" && (
 							<p>
 								Séries em MD3.{" "}
@@ -411,7 +411,7 @@ function AmericasSimulator() {
 						)}
 						{(stage === "open1" || stage === "open2") &&
 							simulation.regions[region][stage].length > 0 && (
-								<p className="font-semibold text-[#144e42]">
+								<p className="text-brand-text font-semibold">
 									Na fase suíça: {teamNames(simulation.regions[region][stage])}
 								</p>
 							)}
@@ -425,7 +425,7 @@ function AmericasSimulator() {
 					</div>
 				)}
 				{region === "finals" && (
-					<div className="mt-4 space-y-3 text-sm text-slate-600">
+					<div className="text-fg-muted mt-4 space-y-3 text-sm">
 						<p>
 							A final LATAM é em MD5. Os vices de Brasil, América do Norte e
 							LATAM jogam entre si em MD3 no LCQ. Os dois melhores disputam a
@@ -439,7 +439,7 @@ function AmericasSimulator() {
 								Empate pela última vaga na final do LCQ. Escolha a equipe
 								eliminada no seu cenário.
 								<select
-									className="ml-2 rounded-md border border-[#b7c9c0] bg-white px-2 py-1"
+									className="border-line-strong bg-surface ml-2 rounded-md border px-2 py-1"
 									value={simulation.lcqEliminated ?? ""}
 									onChange={(event) =>
 										apply({
@@ -462,20 +462,20 @@ function AmericasSimulator() {
 
 				{rounds.map((round) => (
 					<section key={round} aria-label={round} className="mt-6">
-						<h3 className="mb-3 font-bold text-[#144e42]">{round}</h3>
+						<h3 className="text-brand-text mb-3 font-bold">{round}</h3>
 						<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 							{visible
 								.filter((match) => match.round === round)
 								.map((match) => (
 									<div key={match.id} className="min-w-0">
-										<div className="mb-1 flex items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+										<div className="text-fg-muted mb-1 flex items-center justify-between gap-2 text-xs font-semibold">
 											<span>
 												{match.label} · MD{match.bestOf}
 											</span>
 											{match.score && match.origin !== "real" && (
 												<button
 													type="button"
-													className="text-[#144e42] hover:underline"
+													className="text-brand-text hover:underline"
 													onClick={() => setScore(match, null)}
 												>
 													Limpar placar
@@ -494,7 +494,7 @@ function AmericasSimulator() {
 					</section>
 				))}
 
-				<footer className="mt-8 space-y-2 border-t border-[#dce2e7] pt-4 text-xs text-slate-600">
+				<footer className="border-line text-fg-muted mt-8 space-y-2 border-t pt-4 text-xs">
 					<p>
 						Os pareamentos simulados seguem a ordem das equipes informadas. A
 						fase suíça agrupa campanhas iguais e evita revanche. Para ordenar
@@ -504,7 +504,7 @@ function AmericasSimulator() {
 					<p>Palpites salvos neste navegador.</p>
 					<a
 						href={config?.source ?? americasRegions.br.source}
-						className="inline-flex items-center gap-1 font-semibold text-[#144e42] hover:underline"
+						className="text-brand-text inline-flex items-center gap-1 font-semibold hover:underline"
 					>
 						Formato oficial <ArrowUpRight size={14} aria-hidden="true" />
 					</a>
@@ -545,12 +545,12 @@ function RosterForm({
 	}
 
 	return (
-		<details className="mt-4 rounded-xl border border-[#dce2e7] bg-white p-4">
-			<summary className="cursor-pointer text-sm font-semibold text-[#144e42]">
+		<details className="border-line bg-surface mt-4 rounded-xl border p-4">
+			<summary className="text-brand-text cursor-pointer text-sm font-semibold">
 				Editar equipes de {americasRegions[region].name}
 			</summary>
 			<form className="mt-4 space-y-3" onSubmit={save}>
-				<p className="text-sm text-slate-600">
+				<p className="text-fg-muted text-sm">
 					Uma equipe por linha, em ordem de seed. Para começar no suíço,
 					preencha somente as {openSpots} equipes classificadas em cada seletiva
 					e os {openSpots * 2} convidados.
@@ -562,14 +562,14 @@ function RosterForm({
 							<textarea
 								name={field}
 								rows={5}
-								className="mt-1 block w-full rounded-md border border-[#b7c9c0] px-2 py-1.5 text-sm font-normal"
+								className="border-line-strong mt-1 block w-full rounded-md border px-2 py-1.5 text-sm font-normal"
 								defaultValue={roster[field].join("\n")}
 							/>
 						</label>
 					))}
 				</div>
 				{error && (
-					<p role="alert" className="text-sm text-red-800">
+					<p role="alert" className="text-loss text-sm">
 						Use de {openSpots} a 512 equipes por seletiva e {openSpots * 2}{" "}
 						convidados. Os nomes devem ter até 60 caracteres, sem repetição na
 						mesma lista ou entre convidados e seletivas.
@@ -591,8 +591,8 @@ function Standings({
 	teams: ReturnType<typeof americasTeams>;
 }) {
 	return (
-		<details className="rounded-xl border border-[#dce2e7] bg-white p-4">
-			<summary className="cursor-pointer font-semibold text-[#144e42]">
+		<details className="border-line bg-surface rounded-xl border p-4">
+			<summary className="text-brand-text cursor-pointer font-semibold">
 				Classificação
 			</summary>
 			<table className="mt-3 w-full text-left text-sm">
@@ -605,7 +605,7 @@ function Standings({
 				</thead>
 				<tbody>
 					{standings.map(({ team, wins, losses, maps }) => (
-						<tr className="border-t border-[#e1e7e2]" key={team}>
+						<tr className="border-line border-t" key={team}>
 							<td className="py-1.5 pr-2">{teams.get(team)?.name}</td>
 							<td>
 								{wins}–{losses}

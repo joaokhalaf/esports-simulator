@@ -19,7 +19,7 @@ export default function Header() {
 						/>
 						<circle cx="10" cy="9" r="2" stroke="currentColor" />
 						<circle cx="10" cy="28" r="2" stroke="currentColor" />
-						<path d="M34 18H41" stroke="#c4fb5c" strokeWidth="2" />
+						<path d="M34 18H41" stroke="var(--accent)" strokeWidth="2" />
 					</svg>
 					<span>bracket.</span>
 				</Link>

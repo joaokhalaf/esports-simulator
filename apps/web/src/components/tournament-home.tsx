@@ -10,11 +10,11 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import {
+	type CalendarEvent,
 	lolInternationalEvents,
 	lolRegionalEvents,
 	vctInternationalEvents,
 	vctRegionalEvents,
-	type CalendarEvent,
 } from "@/lib/calendar-events";
 import "./tournament-home.css";
 
@@ -126,7 +126,7 @@ export function TournamentHome() {
 				</section>
 				<div className="home-content">
 					<section className="home-events" aria-labelledby="events-heading">
-						<div className="home-game-tabs" aria-label="Filtrar por jogo">
+						<fieldset className="home-game-tabs" aria-label="Filtrar por jogo">
 							{[
 								["lol", "League of Legends"],
 								["valorant", "VALORANT"],
@@ -143,7 +143,7 @@ export function TournamentHome() {
 									{label}
 								</button>
 							))}
-						</div>
+						</fieldset>
 						<div className="home-list-heading">
 							<div>
 								<p className="home-eyebrow">DE OLHO NO QUE VEM</p>

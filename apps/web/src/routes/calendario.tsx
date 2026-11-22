@@ -22,22 +22,22 @@ function InternationalCalendar() {
 	const { game } = Route.useSearch();
 	const isValorant = game === "valorant";
 	return (
-		<main className="min-h-svh bg-[#f5f7f4] px-5 py-8 text-[#101620] sm:px-10 sm:py-12">
+		<main className="bg-bg text-fg min-h-svh px-5 py-8 sm:px-10 sm:py-12">
 			<div className="mx-auto max-w-4xl">
 				<Link
 					to="/"
-					className="inline-flex items-center gap-2 text-sm font-semibold text-[#144e42] hover:underline"
+					className="text-brand-text inline-flex items-center gap-2 text-sm font-semibold hover:underline"
 				>
 					<ArrowLeft size={16} aria-hidden="true" /> Voltar aos campeonatos
 				</Link>
 				<header className="my-8">
-					<p className="mb-2 flex items-center gap-2 text-xs font-bold tracking-widest text-[#144e42] uppercase">
+					<p className="text-brand-text mb-2 flex items-center gap-2 text-xs font-bold tracking-widest uppercase">
 						<CalendarDays size={16} aria-hidden="true" /> Esports · 2026–2027
 					</p>
 					<h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
 						Calendário internacional
 					</h1>
-					<p className="mt-3 max-w-xl text-sm text-slate-600 sm:text-base">
+					<p className="text-fg-muted mt-3 max-w-xl text-sm sm:text-base">
 						Datas oficiais de ligas regionais, classificatórias e torneios
 						internacionais.
 					</p>
@@ -50,7 +50,7 @@ function InternationalCalendar() {
 						to="/calendario"
 						search={{}}
 						activeOptions={{ exact: true }}
-						className="rounded-md border border-[#b7c9c0] px-4 py-2 text-sm font-semibold text-[#144e42] hover:bg-[#e6f2e9] aria-[current=page]:border-[#144e42] aria-[current=page]:bg-[#144e42] aria-[current=page]:text-white"
+						className="border-line-strong text-brand-text hover:bg-brand-soft aria-[current=page]:border-brand aria-[current=page]:bg-brand aria-[current=page]:text-on-brand rounded-md border px-4 py-2 text-sm font-semibold"
 					>
 						League of Legends
 					</Link>
@@ -58,13 +58,13 @@ function InternationalCalendar() {
 						to="/calendario"
 						search={{ game: "valorant" }}
 						activeOptions={{ exact: true }}
-						className="rounded-md border border-[#b7c9c0] px-4 py-2 text-sm font-semibold text-[#144e42] hover:bg-[#e6f2e9] aria-[current=page]:border-[#144e42] aria-[current=page]:bg-[#144e42] aria-[current=page]:text-white"
+						className="border-line-strong text-brand-text hover:bg-brand-soft aria-[current=page]:border-brand aria-[current=page]:bg-brand aria-[current=page]:text-on-brand rounded-md border px-4 py-2 text-sm font-semibold"
 					>
 						Valorant
 					</Link>
 				</nav>
 				{isValorant ? <ValorantCalendar /> : <LolCalendar />}
-				<p className="mt-5 text-xs text-slate-600">
+				<p className="text-fg-muted mt-5 text-xs">
 					Fontes consultadas em{" "}
 					<time dateTime="2026-11-08">8 de novembro de 2026</time>.
 				</p>
@@ -78,15 +78,15 @@ function LolCalendar() {
 		<>
 			<section
 				aria-labelledby="worlds-calendar-heading"
-				className="rounded-2xl bg-[#144e42] p-6 text-white sm:p-8"
+				className="bg-hero text-hero-text rounded-2xl p-6 sm:p-8"
 			>
-				<p className="mb-3 flex items-center gap-2 text-xs font-bold tracking-widest text-[#d5e9d9] uppercase">
+				<p className="text-hero-muted mb-3 flex items-center gap-2 text-xs font-bold tracking-widest uppercase">
 					<Trophy size={16} aria-hidden="true" /> Encerrado · 2026
 				</p>
 				<h2 id="worlds-calendar-heading" className="text-2xl font-bold">
 					Worlds 2026
 				</h2>
-				<p className="mt-2 text-sm text-[#d5e9d9]">
+				<p className="text-hero-muted mt-2 text-sm">
 					15 de outubro a 14 de novembro · Estados Unidos
 				</p>
 				<p className="mt-3 font-semibold">
@@ -96,7 +96,7 @@ function LolCalendar() {
 				<div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
 					<Link
 						to="/simulacoes/worlds"
-						className="rounded-md bg-white px-3 py-2 text-[#144e42] hover:bg-[#e6f2e9]"
+						className="bg-brand text-on-brand rounded-md px-3 py-2 font-semibold hover:brightness-110"
 					>
 						Simular Worlds 2026
 					</Link>
@@ -120,17 +120,17 @@ function LolCalendar() {
 function ValorantCalendar() {
 	return (
 		<>
-			<section className="rounded-2xl bg-[#144e42] p-6 text-white sm:p-8">
+			<section className="bg-hero text-hero-text rounded-2xl p-6 sm:p-8">
 				<h2 className="text-2xl font-bold">
 					Classificatórias para o VCT Kickoff 2027
 				</h2>
-				<p className="mt-2 text-sm text-[#d5e9d9]">
+				<p className="text-hero-muted mt-2 text-sm">
 					As seletivas acontecem em 2026 e valem vagas no Kickoff de janeiro de
 					2027. As datas seguem o calendário local de cada organizador.
 				</p>
 				<Link
 					to="/simulacoes/americas"
-					className="mt-4 inline-flex rounded-md bg-white px-3 py-2 text-sm font-semibold text-[#144e42] hover:bg-[#e6f2e9]"
+					className="bg-brand text-on-brand mt-4 inline-flex rounded-md px-3 py-2 text-sm font-semibold hover:brightness-110"
 				>
 					Simular classificatórias das Américas
 				</Link>
@@ -160,23 +160,23 @@ function EventSection({
 	return (
 		<section aria-label={title} className="mt-8">
 			<h2 className="mb-4 text-xl font-bold">{title}</h2>
-			<ul className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white">
+			<ul className="divide-line border-line bg-surface divide-y overflow-hidden rounded-xl border">
 				{events.map((event) => (
 					<li
 						key={event.name}
 						className="grid gap-2 p-4 sm:grid-cols-[11rem_1fr_auto] sm:items-center sm:gap-4 sm:p-5"
 					>
-						<p className="text-sm font-bold text-[#144e42]">
+						<p className="text-brand-text text-sm font-bold">
 							{event.date ?? "Datas a confirmar"}
 						</p>
 						<div>
 							<h3 className="font-semibold">{event.name}</h3>
-							<p className="mt-1 text-sm text-slate-600">{event.detail}</p>
+							<p className="text-fg-muted mt-1 text-sm">{event.detail}</p>
 						</div>
 						<a
 							href={event.source}
 							aria-label={`Fonte oficial de ${event.name}`}
-							className="inline-flex w-fit items-center gap-1 text-xs font-semibold text-[#144e42] hover:underline"
+							className="text-brand-text inline-flex w-fit items-center gap-1 text-xs font-semibold hover:underline"
 						>
 							Fonte oficial <ArrowUpRight size={14} aria-hidden="true" />
 						</a>

@@ -44,10 +44,10 @@ function RootComponent() {
 			<HeadContent />
 			<ThemeProvider
 				attribute="class"
-				defaultTheme="light"
-				forcedTheme="light"
+				defaultTheme="system"
+				enableSystem
 				disableTransitionOnChange
-				storageKey="vite-ui-theme"
+				storageKey="bracket-theme"
 			>
 				<div className="min-h-svh">
 					<Outlet />

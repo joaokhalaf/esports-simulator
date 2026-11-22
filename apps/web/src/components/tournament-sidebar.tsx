@@ -171,7 +171,7 @@ export function TournamentSidebar() {
 					<p>Classificatórias para o Kickoff 2027.</p>
 					<Link
 						to="/simulacoes/americas"
-						className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#144e42] hover:underline"
+						className="text-brand-text mt-3 inline-flex items-center gap-1 text-xs font-semibold hover:underline"
 					>
 						Simular classificatórias{" "}
 						<ChevronRight size={14} aria-hidden="true" />
@@ -179,7 +179,7 @@ export function TournamentSidebar() {
 					<Link
 						to="/calendario"
 						search={{ game: "valorant" }}
-						className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#144e42] hover:underline"
+						className="text-brand-text mt-3 inline-flex items-center gap-1 text-xs font-semibold hover:underline"
 					>
 						Ver calendário de Valorant{" "}
 						<ChevronRight size={14} aria-hidden="true" />
