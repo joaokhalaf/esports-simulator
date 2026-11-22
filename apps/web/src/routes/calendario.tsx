@@ -28,7 +28,7 @@ function InternationalCalendar() {
 					to="/"
 					className="inline-flex items-center gap-2 text-sm font-semibold text-[#144e42] hover:underline"
 				>
-					<ArrowLeft size={16} aria-hidden="true" /> Voltar ao simulador
+					<ArrowLeft size={16} aria-hidden="true" /> Voltar aos campeonatos
 				</Link>
 				<header className="my-8">
 					<p className="mb-2 flex items-center gap-2 text-xs font-bold tracking-widest text-[#144e42] uppercase">
@@ -81,7 +81,7 @@ function LolCalendar() {
 				className="rounded-2xl bg-[#144e42] p-6 text-white sm:p-8"
 			>
 				<p className="mb-3 flex items-center gap-2 text-xs font-bold tracking-widest text-[#d5e9d9] uppercase">
-					<Trophy size={16} aria-hidden="true" /> Destaque 2026
+					<Trophy size={16} aria-hidden="true" /> Encerrado · 2026
 				</p>
 				<h2 id="worlds-calendar-heading" className="text-2xl font-bold">
 					Worlds 2026
@@ -95,7 +95,7 @@ function LolCalendar() {
 				</p>
 				<div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
 					<Link
-						to="/"
+						to="/simulacoes/worlds"
 						className="rounded-md bg-white px-3 py-2 text-[#144e42] hover:bg-[#e6f2e9]"
 					>
 						Simular Worlds 2026

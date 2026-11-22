@@ -21,12 +21,12 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
 	head: () => ({
 		meta: [
 			{
-				title: "bracket. · Worlds 2026",
+				title: "bracket. · Próximos campeonatos",
 			},
 			{
 				name: "description",
 				content:
-					"Simule o Worlds 2026: escolha placares, acompanhe o suíço e salve seus palpites neste navegador.",
+					"Explore os próximos campeonatos de LoL e VALORANT, consulte o calendário e simule seus resultados.",
 			},
 		],
 		links: [

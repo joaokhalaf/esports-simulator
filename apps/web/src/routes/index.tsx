@@ -1,4 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { WorldsSimulator } from "@/components/worlds-simulator";
+import { TournamentHome } from "@/components/tournament-home";
 
-export const Route = createFileRoute("/")({ component: WorldsSimulator });
+export const Route = createFileRoute("/")({ component: TournamentHome });
