@@ -1,6 +1,3 @@
-/* Design tokens. Light is the base; `.dark` (set by next-themes from the
-   system preference) overrides it. Components use only these names. */
-
 :root {
 	color-scheme: light;
 	--font-ui:
