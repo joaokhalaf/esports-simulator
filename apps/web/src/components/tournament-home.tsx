@@ -16,6 +16,7 @@ import {
 	vctInternationalEvents,
 	vctRegionalEvents,
 } from "@/lib/calendar-events";
+import { SiteHeader } from "./site-header";
 import "./tournament-home.css";
 
 type Event = CalendarEvent & { game: string; category: string; region: string };
@@ -65,39 +66,22 @@ const events: Event[] = [
 ];
 
 export function TournamentHome() {
-	const [game, setGame] = useState("lol");
+	const [game, setGame] = useState("valorant");
 	const [region, setRegion] = useState("Todas");
 	const [query, setQuery] = useState("");
-	const visible = events.filter(
-		(event) =>
-			event.game === game &&
-			(region === "Todas" || event.region === region) &&
-			`${event.name} ${event.detail}`
-				.toLocaleLowerCase("pt-BR")
-				.includes(query.toLocaleLowerCase("pt-BR")),
-	);
+	const visible = events
+		.filter(
+			(event) =>
+				event.game === game &&
+				(region === "Todas" || event.region === region) &&
+				`${event.name} ${event.detail}`
+					.toLocaleLowerCase("pt-BR")
+					.includes(query.toLocaleLowerCase("pt-BR")),
+		)
+		.sort((a, b) => Number(!!b.kickoff) - Number(!!a.kickoff));
 	return (
 		<div className="tournament-home">
-			<header className="home-header">
-				<div className="home-header-inner">
-					<Link to="/" className="home-brand">
-						<Trophy size={25} />
-						<span>
-							bracket<span className="brand-dot">.</span>
-						</span>
-					</Link>
-					<nav aria-label="Navegação principal">
-						<Link to="/" aria-current="page">
-							Campeonatos
-						</Link>
-						<Link to="/calendario">Calendário</Link>
-						<Link to="/simulacoes/americas">
-							Simuladores <ArrowUpRight size={13} />
-						</Link>
-					</nav>
-					<span className="home-season">TEMPORADA 2026 / 27</span>
-				</div>
-			</header>
+			<SiteHeader current="home" />
 			<main className="home-main">
 				<section className="home-intro">
 					<div>
@@ -189,39 +173,30 @@ export function TournamentHome() {
 							<span>QUANDO</span>
 						</div>
 						<div className="home-event-list" aria-live="polite">
-							{visible.map((event) => (
-								<a
-									className="home-event"
-									href={event.source}
-									target="_blank"
-									rel="noreferrer"
-									key={`${event.game}-${event.name}`}
-									aria-label={`${event.name} — fonte oficial`}
-								>
-									<span
-										className={`event-emblem ${event.category === "Internacional" ? "international" : ""}`}
+							{visible.map((event) =>
+								event.kickoff ? (
+									<Link
+										className="home-event"
+										to="/simulacoes/kickoff"
+										search={event.kickoff === "emea" ? { region: "emea" } : {}}
+										key={`${event.game}-${event.name}`}
+										aria-label={`Simular ${event.name}`}
 									>
-										{event.category === "Internacional" ? (
-											<Trophy size={24} strokeWidth={1.5} />
-										) : (
-											<Globe2 size={24} strokeWidth={1.5} />
-										)}
-									</span>
-									<div className="home-event-description">
-										<h3>{event.name}</h3>
-										<p>
-											{event.category} <span>·</span> {event.region}
-										</p>
-									</div>
-									<div className="home-event-date">
-										<strong>{event.date ?? "Datas a confirmar"}</strong>
-										<span>
-											{event.date ? "Próximo evento" : "Aguardando anúncio"}
-										</span>
-									</div>
-									<ChevronRight size={17} />
-								</a>
-							))}
+										<EventRow event={event} />
+									</Link>
+								) : (
+									<a
+										className="home-event"
+										href={event.source}
+										target="_blank"
+										rel="noreferrer"
+										key={`${event.game}-${event.name}`}
+										aria-label={`${event.name} — fonte oficial`}
+									>
+										<EventRow event={event} />
+									</a>
+								),
+							)}
 							{visible.length === 0 && (
 								<div className="home-empty">
 									<Search size={28} />
@@ -240,8 +215,8 @@ export function TournamentHome() {
 							)}
 						</div>
 						<p className="home-source-note">
-							Agenda do calendário editorial · Datas sujeitas a alterações. Abra
-							um campeonato para consultar a fonte oficial.
+							Agenda do calendário editorial · Datas sujeitas a alterações. Os
+							campeonatos sem simulador abrem a fonte oficial.
 						</p>
 					</section>
 					<aside className="home-aside">
@@ -258,11 +233,11 @@ export function TournamentHome() {
 								pode ser o seu.
 							</h2>
 							<p>
-								Monte cenários e decida quem avança nas classificatórias do VCT
-								Americas.
+								Decida as 31 séries do VCT Kickoff e veja quem vai ao Masters
+								Seul.
 							</p>
-							<Link to="/simulacoes/americas">
-								Simular Americas <ArrowRight size={17} />
+							<Link to="/simulacoes/kickoff">
+								Simular o Kickoff <ArrowRight size={17} />
 							</Link>
 							<span className="feature-tag">VALORANT · KICKOFF 2027</span>
 						</section>
@@ -302,5 +277,38 @@ export function TournamentHome() {
 				<span>Projeto independente de esports</span>
 			</footer>
 		</div>
+	);
+}
+
+function EventRow({ event }: { event: Event }) {
+	return (
+		<>
+			<span
+				className={`event-emblem ${event.category === "Internacional" ? "international" : ""}`}
+			>
+				{event.category === "Internacional" ? (
+					<Trophy size={24} strokeWidth={1.5} />
+				) : (
+					<Globe2 size={24} strokeWidth={1.5} />
+				)}
+			</span>
+			<div className="home-event-description">
+				<h3>{event.name}</h3>
+				<p>
+					{event.category} <span>·</span> {event.region}
+				</p>
+			</div>
+			<div className="home-event-date">
+				<strong>{event.date ?? "Datas a confirmar"}</strong>
+				<span>
+					{event.kickoff
+						? "Simulador aberto"
+						: event.date
+							? "Próximo evento"
+							: "Aguardando anúncio"}
+				</span>
+			</div>
+			<ChevronRight size={17} />
+		</>
 	);
 }

@@ -8,6 +8,9 @@ test("home filters tournaments, handles no results and links to official sources
 		"O próximo capítulo",
 	);
 	const search = page.getByRole("textbox", { name: "Buscar campeonato" });
+	await page
+		.getByRole("button", { name: "L League of Legends", exact: true })
+		.click();
 	await search.fill("CBLOL");
 	await expect(page.locator(".home-event")).toHaveCount(1);
 	await expect(page.locator(".home-event")).toContainText("CBLOL 2027");
@@ -23,6 +26,11 @@ test("home filters tournaments, handles no results and links to official sources
 	await page.getByRole("combobox", { name: "Região" }).selectOption("Américas");
 	await expect(page.locator(".home-event")).toHaveCount(1);
 	await expect(page.locator(".home-event")).toContainText("Kickoff Americas");
+	await page.getByRole("link", { name: "Simular Kickoff Americas" }).click();
+	await expect(
+		page.getByRole("heading", { level: 1, name: "VCT Americas Kickoff 2027" }),
+	).toBeVisible();
+	await page.goBack();
 	await page
 		.getByRole("link", {
 			name: "Planeje sua torcida Explore o calendário completo",

@@ -277,7 +277,7 @@ test("mobile contains the bracket scroll and the championship catalog works", as
 	await expect(page.locator(".championship-item")).toHaveCount(7);
 	await page.getByRole("tab", { name: "Valorant", exact: true }).click();
 	await expect(
-		page.getByRole("heading", { name: "VCT Americas" }),
+		page.getByRole("heading", { name: "VCT Kickoff 2027" }),
 	).toBeVisible();
 	await page.goto("/?scenario=00000000-0000-4000-8000-000000000000");
 	await expect(
@@ -310,17 +310,28 @@ test("round tabs preserve choices and show both Play-In brackets when they fit",
 	await expect(page.locator(".swiss-board .match-card")).toHaveCount(33);
 	const columns = page.locator(".swiss-board .round-column");
 	const campaigns = [
-		["0-0"],
-		["1-0", "0-1"],
-		["2-0", "1-1", "0-2"],
-		["2-1", "1-2"],
-		["2-2"],
-	];
+		[[0, 0]],
+		[
+			[1, 0],
+			[0, 1],
+		],
+		[
+			[2, 0],
+			[1, 1],
+			[0, 2],
+		],
+		[
+			[2, 1],
+			[1, 2],
+		],
+		[[2, 2]],
+	] as const;
 	for (const [round, records] of campaigns.entries()) {
-		for (const record of records) {
-			const pool = columns.nth(round).locator(`[data-record="${record}"]`);
+		for (const [wins, losses] of records) {
+			const pool = columns
+				.nth(round)
+				.locator(`[data-record="${wins}-${losses}"]`);
 			await expect(pool).toBeVisible();
-			const [wins, losses] = record.split("-").map(Number);
 			await expect(pool.locator(".record-win")).toHaveCount(wins);
 			await expect(pool.locator(".record-loss")).toHaveCount(losses);
 			await expect(pool.locator(".swiss-record-squares > span")).toHaveCount(4);

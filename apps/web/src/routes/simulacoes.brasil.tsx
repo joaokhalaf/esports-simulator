@@ -38,7 +38,7 @@ const tabs = [
 	{ id: "vlr", label: "Partidas · VLR" },
 ] as const;
 const button =
-	"inline-flex items-center justify-center gap-2 rounded-lg border border-[#b7c9c0] bg-white px-4 py-2 text-sm font-semibold text-[#144e42] hover:bg-[#e6f2e9] disabled:cursor-not-allowed disabled:opacity-40";
+	"inline-flex items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface px-4 py-2 text-sm font-semibold text-brand-text hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-40";
 
 function readDraft() {
 	try {
@@ -94,33 +94,33 @@ function BrazilQualifier() {
 	}
 
 	return (
-		<main className="min-h-svh bg-[#f5f7f4] px-4 py-6 text-[#101620] sm:px-8 lg:px-12">
+		<main className="bg-bg text-fg min-h-svh px-4 py-6 sm:px-8 lg:px-12">
 			<div className="mx-auto max-w-7xl">
 				<Link
 					to="/"
-					className="inline-flex items-center gap-2 text-sm font-semibold text-[#144e42] hover:underline"
+					className="text-brand-text inline-flex items-center gap-2 text-sm font-semibold hover:underline"
 				>
 					<ArrowLeft size={16} aria-hidden="true" /> Voltar ao início
 				</Link>
-				<header className="mt-7 border-b border-[#dce2e7] pb-7">
-					<p className="text-xs font-bold tracking-[0.18em] text-[#144e42] uppercase">
+				<header className="border-line mt-7 border-b pb-7">
+					<p className="text-brand-text text-xs font-bold tracking-[0.18em] uppercase">
 						VALORANT · VCT Americas Kickoff 2027
 					</p>
 					<h1 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">
 						Qualificatório brasileiro
 					</h1>
-					<p className="mt-4 max-w-3xl text-sm leading-6 text-slate-600 sm:text-base">
+					<p className="text-fg-muted mt-4 max-w-3xl text-sm leading-6 sm:text-base">
 						16 equipes. Uma vaga direta no Kickoff. Escolha os placares da fase
 						suíça e acompanhe seu caminho até a final brasileira.
 					</p>
 					<div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-						<span className="rounded-full bg-[#e0eee5] px-3 py-1.5 text-[#144e42]">
+						<span className="bg-brand-soft text-brand-text rounded-full px-3 py-1.5">
 							Suíço · 20–22 nov.
 						</span>
-						<span className="rounded-full bg-white px-3 py-1.5">
+						<span className="bg-surface rounded-full px-3 py-1.5">
 							Playoffs · 26–29 nov. e 3–6 dez.
 						</span>
-						<span className="rounded-full bg-white px-3 py-1.5">
+						<span className="bg-surface rounded-full px-3 py-1.5">
 							Dados consultados · {brazilSnapshot.checkedAt}
 						</span>
 					</div>
@@ -136,9 +136,9 @@ function BrazilQualifier() {
 					].map(({ label, team }) => (
 						<div
 							key={label}
-							className="rounded-xl border border-[#c7d9ce] bg-white p-5"
+							className="border-line-strong bg-surface rounded-xl border p-5"
 						>
-							<p className="flex items-center gap-2 text-xs font-bold text-[#144e42]">
+							<p className="text-brand-text flex items-center gap-2 text-xs font-bold">
 								<Trophy size={16} aria-hidden="true" />
 								{label}
 							</p>
@@ -146,7 +146,7 @@ function BrazilQualifier() {
 								{name(team)}
 							</p>
 							{team && (
-								<p className="mt-1 text-xs text-slate-500">
+								<p className="text-fg-muted mt-1 text-xs">
 									Resultado do seu cenário
 								</p>
 							)}
@@ -164,7 +164,7 @@ function BrazilQualifier() {
 							type="button"
 							onClick={() => setTab(item.id)}
 							aria-pressed={tab === item.id}
-							className={`${button} aria-pressed:border-[#144e42] aria-pressed:bg-[#144e42] aria-pressed:text-white`}
+							className={`${button} aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand`}
 						>
 							{item.label}
 						</button>
@@ -173,14 +173,14 @@ function BrazilQualifier() {
 
 				{phase && (
 					<>
-						<div className="mt-5 flex flex-wrap items-start justify-between gap-4 border-y border-[#dce2e7] py-5">
+						<div className="border-line mt-5 flex flex-wrap items-start justify-between gap-4 border-y py-5">
 							<div>
 								<h2 className="text-xl font-bold">
 									{phase === "swiss"
 										? "Fase suíça"
 										: "Playoffs de dupla eliminação"}
 								</h2>
-								<p className="mt-1 max-w-xl text-sm text-slate-600">
+								<p className="text-fg-muted mt-1 max-w-xl text-sm">
 									{phase === "swiss"
 										? "Duas vitórias classificam; duas derrotas eliminam. Séries MD3."
 										: "Oito classificados disputam as chaves superior e inferior. O vice segue para o LCQ, fora desta simulação."}
@@ -216,20 +216,20 @@ function BrazilQualifier() {
 								</button>
 							</div>
 						</div>
-						<p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+						<p className="border-gold bg-surface text-fg mt-4 rounded-lg border p-3 text-sm">
 							Pareamentos e seeds deste cenário são simulados, não representam o
 							sorteio oficial. Os resultados das seletivas ficam preservados. A
 							coleta do VLR fica na aba Partidas · VLR e não altera este
 							cenário.
 						</p>
 						{storageError && (
-							<p role="alert" className="mt-3 text-sm text-red-800">
+							<p role="alert" className="text-loss mt-3 text-sm">
 								Não foi possível salvar no navegador. Seus palpites continuam
 								disponíveis nesta sessão.
 							</p>
 						)}
 						{phase === "playoffs" && result.qualified.length !== 8 && (
-							<p className="mt-5 rounded-lg bg-white p-4 text-sm">
+							<p className="bg-surface mt-5 rounded-lg p-4 text-sm">
 								Complete a fase suíça para definir os oito participantes dos
 								playoffs.
 							</p>
@@ -257,7 +257,7 @@ function BrazilQualifier() {
 						</div>
 						{phase === "swiss" && (
 							<section
-								className="mt-7 overflow-x-auto rounded-xl border border-[#dce2e7] bg-white p-4"
+								className="border-line bg-surface mt-7 overflow-x-auto rounded-xl border p-4"
 								aria-label="Classificação brasileira"
 							>
 								<h2 className="mb-3 text-lg font-bold">
@@ -274,7 +274,7 @@ function BrazilQualifier() {
 									</thead>
 									<tbody>
 										{result.standings.map((team) => (
-											<tr key={team.team} className="border-t border-[#edf0ed]">
+											<tr key={team.team} className="border-line border-t">
 												<th className="py-2 pr-3 font-medium">
 													{name(team.team)}
 												</th>
@@ -301,7 +301,7 @@ function BrazilQualifier() {
 						<h2 className="text-xl font-bold">
 							Resultados reais · seletivas encerradas
 						</h2>
-						<p className="mt-2 text-sm text-slate-600">
+						<p className="text-fg-muted mt-2 text-sm">
 							Recorte confirmado das séries decisivas; não é a chave completa
 							das seletivas. Piranhas do Caribe também avançou pela repescagem
 							da seletiva 1 por W.O., sem placar de mapas atribuído.
@@ -311,14 +311,14 @@ function BrazilQualifier() {
 								<article
 									key={match.id}
 									aria-label={`${match.stage}: ${match.teams.join(" contra ")}`}
-									className="rounded-xl border border-[#dce2e7] bg-white p-4"
+									className="border-line bg-surface rounded-xl border p-4"
 								>
-									<p className="text-xs font-bold text-[#144e42]">
+									<p className="text-brand-text text-xs font-bold">
 										{match.stage} · {match.label}
 									</p>
 									<p className="mt-3 text-sm font-bold">
 										{match.teams[0]}{" "}
-										<span className="font-normal text-slate-400">×</span>{" "}
+										<span className="text-fg-subtle font-normal">×</span>{" "}
 										{match.teams[1]}
 									</p>
 									<p className="mt-2 font-bold">
@@ -326,7 +326,7 @@ function BrazilQualifier() {
 											? match.outcome.score.join(" – ")
 											: `W.O. · ${match.outcome.winner} avança`}
 									</p>
-									<p className="mt-2 text-xs text-slate-500">
+									<p className="text-fg-muted mt-2 text-xs">
 										Resultado real · não editável
 									</p>
 								</article>
@@ -340,7 +340,7 @@ function BrazilQualifier() {
 						<h2 className="text-xl font-bold">
 							16 participantes da fase suíça
 						</h2>
-						<p className="mt-2 text-sm text-slate-600">
+						<p className="text-fg-muted mt-2 text-sm">
 							Seis pela primeira seletiva, quatro pela segunda e seis
 							convidados. A ordem desta lista não é o seed oficial.
 						</p>
@@ -358,9 +358,9 @@ function BrazilQualifier() {
 							].map((group) => (
 								<div
 									key={group.label}
-									className="rounded-xl border border-[#dce2e7] bg-white p-5"
+									className="border-line bg-surface rounded-xl border p-5"
 								>
-									<h3 className="text-sm font-bold text-[#144e42]">
+									<h3 className="text-brand-text text-sm font-bold">
 										{group.label}
 									</h3>
 									<ul className="mt-3 space-y-2 text-sm">
@@ -377,7 +377,7 @@ function BrazilQualifier() {
 				{tab === "vlr" && (
 					<section className="mt-6" aria-label="Partidas coletadas do VLR">
 						<h2 className="text-xl font-bold">Partidas brasileiras · VLR</h2>
-						<p className="mt-2 text-sm text-slate-600">
+						<p className="text-fg-muted mt-2 text-sm">
 							Consulta periódica ao VLR, sem alterar seus palpites ou os
 							pareamentos simulados. Placares parciais não são resultados
 							finais.
@@ -410,7 +410,7 @@ function BrazilQualifier() {
 								</p>
 								{Date.now() - Date.parse(collected.collectedAt) >
 									15 * 60_000 && (
-									<p className="mt-2 text-sm text-amber-800">
+									<p className="text-gold mt-2 text-sm">
 										Dados podem estar desatualizados; última versão válida
 										preservada.
 									</p>
@@ -424,10 +424,10 @@ function BrazilQualifier() {
 									{collected.matches.map((match) => (
 										<article
 											key={match.id}
-											className="rounded-xl border border-[#dce2e7] bg-white p-4"
+											className="border-line bg-surface rounded-xl border p-4"
 											aria-label={`VLR: ${match.teams.join(" contra ")}`}
 										>
-											<p className="text-xs font-bold text-[#144e42]">
+											<p className="text-brand-text text-xs font-bold">
 												{match.stage} · {match.round}
 											</p>
 											<p className="mt-3 text-sm font-bold">
@@ -448,7 +448,7 @@ function BrazilQualifier() {
 														: "Placar não informado"}
 											</p>
 											<a
-												className="mt-3 inline-block text-sm text-[#144e42] underline"
+												className="text-brand-text mt-3 inline-block text-sm underline"
 												href={match.url}
 											>
 												Conferir no VLR
@@ -461,7 +461,7 @@ function BrazilQualifier() {
 					</section>
 				)}
 
-				<footer className="mt-10 border-t border-[#dce2e7] pt-5 text-xs leading-5 text-slate-500">
+				<footer className="border-line text-fg-muted mt-10 border-t pt-5 text-xs leading-5">
 					<p>
 						Base curada consultada em {brazilSnapshot.checkedAt}. A aba Partidas
 						· VLR tem coleta periódica independente. Resultados reais,
@@ -472,7 +472,7 @@ function BrazilQualifier() {
 							<a
 								key={source.url}
 								href={source.url}
-								className="inline-flex items-center gap-1 font-semibold text-[#144e42] underline"
+								className="text-brand-text inline-flex items-center gap-1 font-semibold underline"
 							>
 								{source.label}
 								<ArrowUpRight size={12} aria-hidden="true" />

@@ -3,6 +3,7 @@ export type CalendarEvent = {
 	date?: string;
 	detail: string;
 	source: string;
+	kickoff?: "americas" | "emea";
 };
 
 const riotHosts = "https://lolesports.com/en-US/news/lol-esports-in-2025";
@@ -265,13 +266,15 @@ export const vctRegionalEvents: CalendarEvent[] = [
 	},
 	{
 		name: "Kickoff Americas",
-		date: "A partir de 13 de janeiro",
+		date: "14 jan. a 7 fev.",
+		kickoff: "americas",
 		detail: "São Paulo, Brasil",
 		source: vctEvents,
 	},
 	{
 		name: "Kickoff EMEA",
-		date: "A partir de 14 de janeiro",
+		date: "14 jan. a 7 fev.",
+		kickoff: "emea",
 		detail: "Europa, Oriente Médio e África",
 		source: vctEvents,
 	},
