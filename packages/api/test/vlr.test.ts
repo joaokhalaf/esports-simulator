@@ -2,10 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createDb } from "@esports-simulator/db";
-import {
-	latestBrazilResults,
-	publishBrazilResults,
-} from "@esports-simulator/db/vct";
+import { latestVctResults, publishVctResults } from "@esports-simulator/db/vct";
 import { createRouterClient } from "@orpc/server";
 import { vctRouter } from "../src/routers/vct";
 import { validateVctSnapshot } from "../src/vct/results";
@@ -37,12 +34,12 @@ test("PostgreSQL migration, conditional cache write and public read adapter", {
 	const db = createDb({ DATABASE_URL: url });
 	try {
 		const snapshot = await collectVlrBrazil(fixtureFetch, now);
-		await publishBrazilResults(db, snapshot);
-		await publishBrazilResults(db, {
+		await publishVctResults(db, "brazil", snapshot);
+		await publishVctResults(db, "brazil", {
 			...snapshot,
 			collectedAt: new Date(now.getTime() - 1000).toISOString(),
 		});
-		assert.deepEqual(await latestBrazilResults(db), snapshot);
+		assert.deepEqual(await latestVctResults(db, "brazil"), snapshot);
 		const client = createRouterClient(vctRouter, {
 			context: { db, session: null, isAdmin: false },
 		});

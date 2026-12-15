@@ -14,7 +14,7 @@ export async function syncBrazilResults(
 	collect = collectVlrBrazil,
 	now = new Date(),
 ) {
-	const stored = await repository.latestBrazilResults(db);
+	const stored = await repository.latestVctResults(db, "brazil");
 	const current = stored ? validateVctSnapshot(stored) : undefined;
 	if (
 		current &&
@@ -38,9 +38,9 @@ export async function syncBrazilResults(
 				throw new Error("Regressive VLR snapshot");
 		}
 	}
-	await repository.publishBrazilResults(db, snapshot);
+	await repository.publishVctResults(db, "brazil", snapshot);
 	const published = validateVctSnapshot(
-		await repository.latestBrazilResults(db),
+		await repository.latestVctResults(db, "brazil"),
 	);
 	return { changed: published.id !== current?.id, snapshot: published };
 }

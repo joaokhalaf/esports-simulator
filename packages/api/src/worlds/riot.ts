@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
+import { homeEvents } from "../lolesports";
 import { validateRealProgression } from "./engine";
 import {
 	type Match,
@@ -8,11 +9,7 @@ import {
 	validateSnapshot,
 } from "./model";
 
-const SITE = "https://lolesports.com";
-const ENDPOINT = `${SITE}/api/gql`;
 const TOURNAMENT = "115660540725177488";
-let operationId =
-	"e4da9fd0ab89ecdb783912d74799688d1f52f1edc9b87497d3409c74d9b4291a";
 const rawTeam = z.object({
 	teamId: z.string(),
 	name: z.string(),
@@ -49,51 +46,6 @@ const responseSchema = z.object({
 		}),
 	}),
 });
-
-async function read(url: string, init?: RequestInit) {
-	const response = await fetch(url, {
-		...init,
-		signal: AbortSignal.timeout(12000),
-	});
-	if (!response.ok)
-		throw new Error(`LoL Esports respondeu HTTP ${response.status}.`);
-	const body = await response.text();
-	if (body.length > 8_000_000)
-		throw new Error("Resposta da Riot excedeu o tamanho esperado.");
-	return body;
-}
-
-// Read the site's public manifest; never execute downloaded JavaScript.
-async function discoverOperation() {
-	const html = await read(`${SITE}/pt-BR/`);
-	const scripts = [
-		...html.matchAll(
-			/<script[^>]+src="(\/_next\/static\/chunks\/[\w.-]+\.js)"/g,
-		),
-	]
-		.map((m) => m[1])
-		.filter((s): s is string => !!s)
-		.slice(0, 60);
-	const chunks = await Promise.all(
-		scripts.map(async (path) => read(`${SITE}${path}`)),
-	);
-	const candidates = new Set<string>();
-	for (const chunk of chunks)
-		for (const m of chunk.matchAll(/"(static\/chunks\/[\w.-]+\.js)"/g))
-			if (m[1]) candidates.add(m[1]);
-	for (const path of [...candidates].slice(0, 40)) {
-		const content = await read(`${SITE}/_next/${path}`);
-		if (!content.includes("apollo-persisted-query-manifest")) continue;
-		const id = content.match(/"id":"([a-f0-9]{64})","name":"homeEvents"/)?.[1];
-		if (id) {
-			operationId = id;
-			return;
-		}
-	}
-	throw new Error(
-		"O site alterou o manifesto de consultas. A importação precisa ser atualizada.",
-	);
-}
 
 export function makeSnapshot(
 	data: Omit<Snapshot, "id" | "importedAt">,
@@ -180,45 +132,13 @@ export function importWorlds(): Promise<Snapshot> {
 			),
 		);
 	pending = (async () => {
-		const request = async () => {
-			const url = new URL(ENDPOINT);
-			url.searchParams.set("operationName", "homeEvents");
-			url.searchParams.set(
-				"variables",
-				JSON.stringify({
-					hl: "pt-BR",
-					sport: ["lol"],
-					leagues: ["98767975604431411"],
-					eventDateStart: "2026-01-01",
-					eventDateEnd: "2026-12-31",
-					pageSize: 100,
-				}),
-			);
-			url.searchParams.set(
-				"extensions",
-				JSON.stringify({
-					persistedQuery: { version: 1, sha256Hash: operationId },
-				}),
-			);
-			return JSON.parse(
-				await read(url.toString(), {
-					headers: {
-						"content-type": "application/json",
-						"apollographql-client-name": "Esports Web",
-						"apollographql-client-version": "1.0",
-					},
-				}),
-			) as { errors?: { extensions?: { code?: string } }[] };
-		};
-		let payload = await request();
-		if (
-			payload.errors?.some((e) =>
-				e.extensions?.code?.startsWith("PERSISTED_QUERY"),
-			)
-		) {
-			await discoverOperation();
-			payload = await request();
-		}
+		const payload = await homeEvents({
+			sport: ["lol"],
+			leagues: ["98767975604431411"],
+			eventDateStart: "2026-01-01",
+			eventDateEnd: "2026-12-31",
+			pageSize: 100,
+		});
 		const value = normalizeRiot(payload);
 		cache = { value, until: Date.now() + 300_000 };
 		return value;
