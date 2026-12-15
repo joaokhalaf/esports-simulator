@@ -2,7 +2,13 @@ import type { Team } from "@esports-simulator/api/worlds/model";
 import { Trophy } from "lucide-react";
 import { type CSSProperties, useState } from "react";
 
-const colors = ["#c69b42", "#e8cc7c", "#144e42", "#5b9882", "#f1dfac"];
+const colors = [
+	"var(--gold)",
+	"var(--accent)",
+	"var(--win)",
+	"var(--gold-soft)",
+	"var(--accent-text)",
+];
 const confetti = Array.from({ length: 48 }, (_, index) => ({
 	id: index,
 	style: {

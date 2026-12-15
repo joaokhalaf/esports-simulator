@@ -28,7 +28,7 @@ test("SSE reconnects, applies real results and preserves compatible predictions"
 			body: `retry: 100\nevent: worlds\nid: ${outgoing.id}\ndata: ${JSON.stringify(outgoing)}\n\n`,
 		});
 	});
-	await page.goto("/");
+	await page.goto("/simulacoes/worlds");
 	await page.getByRole("button", { name: "Fase suíça", exact: true }).click();
 	const card = page
 		.locator(".match-card")
@@ -109,7 +109,7 @@ test("SSE keeps beginning-mode drafts untouched and offers the latest base expli
 			body: `retry: 100\nevent: worlds\ndata: ${JSON.stringify(outgoing)}\n\n`,
 		}),
 	);
-	await page.goto("/");
+	await page.goto("/simulacoes/worlds");
 	await page.getByRole("button", { name: "Do início", exact: true }).click();
 	const card = page
 		.locator(".match-card")
