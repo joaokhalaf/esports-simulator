@@ -3,7 +3,7 @@ export type CalendarEvent = {
 	date?: string;
 	detail: string;
 	source: string;
-	kickoff?: "americas" | "emea";
+	simulator?: "kickoff-americas" | "kickoff-emea" | "lec";
 };
 
 const riotHosts = "https://lolesports.com/en-US/news/lol-esports-in-2025";
@@ -62,7 +62,9 @@ export const lolRegionalEvents: CalendarEvent[] = [
 		source: "https://lolesports.com/en-US/leagues/lcs",
 	},
 	{
-		name: "LEC 2027",
+		name: "LEC Winter 2027",
+		date: "15 jan. a 14 mar.",
+		simulator: "lec",
 		detail: "Europa, Oriente Médio e África",
 		source: "https://lolesports.com/en-GB/leagues/lec",
 	},
@@ -267,14 +269,14 @@ export const vctRegionalEvents: CalendarEvent[] = [
 	{
 		name: "Kickoff Americas",
 		date: "14 jan. a 7 fev.",
-		kickoff: "americas",
+		simulator: "kickoff-americas",
 		detail: "São Paulo, Brasil",
 		source: vctEvents,
 	},
 	{
 		name: "Kickoff EMEA",
 		date: "14 jan. a 7 fev.",
-		kickoff: "emea",
+		simulator: "kickoff-emea",
 		detail: "Europa, Oriente Médio e África",
 		source: vctEvents,
 	},

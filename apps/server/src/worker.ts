@@ -1,4 +1,5 @@
 import type { D1Database, Fetcher } from "@cloudflare/workers-types";
+import { syncLecResults } from "@esports-simulator/api/lec/sync";
 import { syncKickoffResults } from "@esports-simulator/api/vct/kickoff-sync";
 import { syncBrazilResults } from "@esports-simulator/api/vct/sync";
 import { createCloudflareAuth } from "@esports-simulator/auth/cloudflare";
@@ -20,6 +21,7 @@ export default {
 		const lighter = await Promise.allSettled([
 			syncWorldsResults(db),
 			syncKickoffResults(db),
+			syncLecResults(db),
 		]);
 		const heavier = await Promise.allSettled([syncBrazilResults(db)]);
 		const failures = [...lighter, ...heavier].filter(

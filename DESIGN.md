@@ -36,7 +36,12 @@ A confirmar. A evitar: cara de portal de notícias.
 - 2026-12-15 — Um toque no vencedor já avança o time (2–0 ou 3–0); o placar se ajusta no próprio card. Com 31 séries, três toques por série cansam.
 - 2026-12-15 — Resultados oficiais entram travados, com cadeado e texto. Série ao vivo continua aberta a palpite.
 - 2026-12-15 — Home abre em Valorant, com os campeonatos simuláveis primeiro, enquanto o Kickoff é o próximo evento.
+- 2026-12-16 — LEC em duas etapas (fase de pontos e playoffs), escolha do dono do projeto. No celular, jogos e tabela viram abas.
+- 2026-12-16 — Playoffs da LEC só aceitam palpite com os 45 jogos decididos; antes, a chave mostra a projeção da tabela de agora.
+- 2026-12-16 — A tabela da LEC diz qual critério deixou o time atrás, para o desempate não parecer erro.
+- 2026-12-16 — Card de série, escudo, avisos e rascunho viram peças comuns (`simulator-parts.tsx`, `simulator.css`) para os próximos campeonatos.
 
 ## Open questions
 
+- O regulamento da LEC 2027 ainda não saiu. Desempates e chave seguem o de 2026.
 - Referências visuais.

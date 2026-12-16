@@ -41,6 +41,7 @@ const catalog = [
 		image:
 			"https://static.lolesports.com/leagues/1592516184297_LEC-01-FullonDark.png",
 		available: false,
+		simulator: true,
 	},
 	{
 		name: "LPL",
@@ -110,39 +111,32 @@ export function TournamentSidebar() {
 								{items.map((item) => (
 									<div
 										key={item.name}
-										className={`championship-item ${item.available ? "selected" : "unavailable"}`}
+										className={`championship-item ${item.available ? "selected" : item.simulator ? "" : "unavailable"}`}
 									>
-										<button
-											type="button"
-											disabled={!item.available}
-											title={
-												item.available
-													? "Worlds 2026 selecionado"
-													: "Disponível em uma próxima versão"
-											}
-											aria-current={item.available ? "true" : undefined}
-										>
-											<img
-												src={item.image}
-												alt=""
-												className={
-													["Worlds", "LCK", "LEC", "CBLOL"].includes(item.name)
-														? "league-monochrome"
-														: item.name === "MSI"
-															? "league-msi"
-															: undefined
-												}
-											/>
-											<span>
-												<strong>{item.name}</strong>
-												<small>{item.description}</small>
-											</span>
-											{item.available ? (
+										{item.simulator ? (
+											<Link to="/simulacoes/lec">
+												<CatalogLabel item={item} />
 												<ChevronRight size={18} />
-											) : (
-												<small className="coming-soon">Em breve</small>
-											)}
-										</button>
+											</Link>
+										) : (
+											<button
+												type="button"
+												disabled={!item.available}
+												title={
+													item.available
+														? "Worlds 2026 selecionado"
+														: "Disponível em uma próxima versão"
+												}
+												aria-current={item.available ? "true" : undefined}
+											>
+												<CatalogLabel item={item} />
+												{item.available ? (
+													<ChevronRight size={18} />
+												) : (
+													<small className="coming-soon">Em breve</small>
+												)}
+											</button>
+										)}
 										{item.available && (
 											<button
 												type="button"
@@ -200,5 +194,27 @@ export function TournamentSidebar() {
 				</div>
 			)}
 		</aside>
+	);
+}
+
+function CatalogLabel({ item }: { item: (typeof catalog)[number] }) {
+	return (
+		<>
+			<img
+				src={item.image}
+				alt=""
+				className={
+					["Worlds", "LCK", "LEC", "CBLOL"].includes(item.name)
+						? "league-monochrome"
+						: item.name === "MSI"
+							? "league-msi"
+							: undefined
+				}
+			/>
+			<span>
+				<strong>{item.name}</strong>
+				<small>{item.description}</small>
+			</span>
+		</>
 	);
 }

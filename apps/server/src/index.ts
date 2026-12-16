@@ -1,3 +1,4 @@
+import { syncLecResults } from "@esports-simulator/api/lec/sync";
 import { syncKickoffResults } from "@esports-simulator/api/vct/kickoff-sync";
 import { syncBrazilResults } from "@esports-simulator/api/vct/sync";
 import { serve } from "@hono/node-server";
@@ -22,6 +23,7 @@ if (process.env.NODE_ENV !== "test") {
 				syncWorldsResults(db),
 				syncBrazilResults(db),
 				syncKickoffResults(db),
+				syncLecResults(db),
 			]);
 			if (results.some((result) => result.status === "rejected"))
 				console.error(

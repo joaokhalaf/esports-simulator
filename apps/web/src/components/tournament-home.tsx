@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, linkOptions } from "@tanstack/react-router";
 import {
 	ArrowRight,
 	ArrowUpRight,
@@ -20,6 +20,14 @@ import { SiteHeader } from "./site-header";
 import "./tournament-home.css";
 
 type Event = CalendarEvent & { game: string; category: string; region: string };
+const simulators = {
+	"kickoff-americas": linkOptions({ to: "/simulacoes/kickoff", search: {} }),
+	"kickoff-emea": linkOptions({
+		to: "/simulacoes/kickoff",
+		search: { region: "emea" },
+	}),
+	lec: linkOptions({ to: "/simulacoes/lec", search: {} }),
+};
 const regions: Record<string, string> = {
 	CBLOL: "Brasil",
 	LCS: "Américas",
@@ -78,7 +86,7 @@ export function TournamentHome() {
 					.toLocaleLowerCase("pt-BR")
 					.includes(query.toLocaleLowerCase("pt-BR")),
 		)
-		.sort((a, b) => Number(!!b.kickoff) - Number(!!a.kickoff));
+		.sort((a, b) => Number(!!b.simulator) - Number(!!a.simulator));
 	return (
 		<div className="tournament-home">
 			<SiteHeader current="home" />
@@ -174,11 +182,10 @@ export function TournamentHome() {
 						</div>
 						<div className="home-event-list" aria-live="polite">
 							{visible.map((event) =>
-								event.kickoff ? (
+								event.simulator ? (
 									<Link
 										className="home-event"
-										to="/simulacoes/kickoff"
-										search={event.kickoff === "emea" ? { region: "emea" } : {}}
+										{...simulators[event.simulator]}
 										key={`${event.game}-${event.name}`}
 										aria-label={`Simular ${event.name}`}
 									>
@@ -301,7 +308,7 @@ function EventRow({ event }: { event: Event }) {
 			<div className="home-event-date">
 				<strong>{event.date ?? "Datas a confirmar"}</strong>
 				<span>
-					{event.kickoff
+					{event.simulator
 						? "Simulador aberto"
 						: event.date
 							? "Próximo evento"

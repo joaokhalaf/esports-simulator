@@ -1,55 +1,56 @@
-.kickoff {
+.sim {
 	min-height: 100svh;
 	background: var(--bg);
 	color: var(--text);
 }
-.kickoff-main {
+.sim-main {
 	max-width: 1400px;
 	margin: auto;
 	padding: 36px 32px 56px;
 }
-.kickoff .home-header-inner {
+.sim .home-header-inner {
 	max-width: 1400px;
 }
-.kickoff button {
+.sim button {
 	cursor: pointer;
 }
-.kickoff button:disabled {
+.sim button:disabled {
 	cursor: default;
 }
-.kickoff :is(a, button):focus-visible {
+.sim :is(a, button):focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 2px;
 }
-.kickoff-heading {
+.sim-heading {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: end;
 	justify-content: space-between;
 	gap: 20px;
 }
-.kickoff-heading p {
+.sim-heading p {
 	color: var(--text-muted);
 	font-size: 13px;
 	font-weight: 600;
 }
-.kickoff-heading h1 {
+.sim-heading h1 {
 	margin-top: 6px;
 	font-size: clamp(26px, 4vw, 38px);
 	font-weight: 700;
 	letter-spacing: -0.03em;
 	line-height: 1.1;
 }
-.kickoff-regions,
-.kickoff-lane-tabs {
+.sim-regions,
+.sim-lane-tabs {
 	display: flex;
 	gap: 4px;
 	padding: 4px;
 	border-radius: 10px;
 	background: var(--surface-3);
 }
-.kickoff-regions a,
-.kickoff-lane-tabs button {
+.sim-regions a,
+.sim-regions button,
+.sim-lane-tabs button {
 	display: flex;
 	flex: 1;
 	align-items: center;
@@ -60,20 +61,22 @@
 	color: var(--text-soft);
 	font-size: 14px;
 	font-weight: 600;
+	white-space: nowrap;
 }
-.kickoff-regions a[aria-current="page"],
-.kickoff-lane-tabs button[aria-pressed="true"] {
+.sim-regions a[aria-current="page"],
+.sim-regions button[aria-pressed="true"],
+.sim-lane-tabs button[aria-pressed="true"] {
 	background: var(--surface);
 	color: var(--accent-text);
 	box-shadow: var(--shadow-sm);
 }
-.kickoff-places {
+.sim-places {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 12px;
 	margin-top: 28px;
 }
-.kickoff-places li {
+.sim-places li {
 	display: flex;
 	align-items: center;
 	gap: 14px;
@@ -84,33 +87,33 @@
 	background: var(--surface);
 	color: var(--text-muted);
 }
-.kickoff-places li > svg {
+.sim-places li > svg {
 	width: 34px;
 	flex-shrink: 0;
 }
-.kickoff-places li.is-filled {
+.sim-places li.is-filled {
 	border-color: var(--gold);
 }
-.kickoff-places div {
+.sim-places div {
 	display: grid;
 	min-width: 0;
 }
-.kickoff-places div > span {
+.sim-places div > span {
 	color: var(--gold);
 	font-size: 12px;
 	font-weight: 700;
 }
-.kickoff-places strong {
+.sim-places strong {
 	overflow: hidden;
 	color: var(--text);
 	font-size: 17px;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-.kickoff-places small {
+.sim-places small {
 	font-size: 12px;
 }
-.kickoff-toolbar {
+.sim-toolbar {
 	position: sticky;
 	z-index: 5;
 	top: 0;
@@ -123,19 +126,19 @@
 	padding: 12px 0;
 	background: var(--bg);
 }
-.kickoff-toolbar p {
+.sim-toolbar p {
 	color: var(--text-muted);
 	font-size: 14px;
 }
-.kickoff-toolbar p strong {
+.sim-toolbar p strong {
 	color: var(--text);
 	font-variant-numeric: tabular-nums;
 }
-.kickoff-toolbar > div {
+.sim-toolbar > div {
 	display: flex;
 	gap: 8px;
 }
-.kickoff-toolbar button {
+.sim-toolbar :is(a, button) {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -148,18 +151,18 @@
 	font-size: 13px;
 	font-weight: 600;
 }
-.kickoff-toolbar button:not(:disabled):hover {
+.sim-toolbar :is(a, button:not(:disabled)):hover {
 	border-color: var(--accent);
 }
-.kickoff-toolbar button.is-primary {
+.sim-toolbar :is(a, button).is-primary {
 	border-color: var(--accent);
 	background: var(--accent);
 	color: var(--on-accent);
 }
-.kickoff-toolbar button:disabled {
+.sim-toolbar button:disabled {
 	opacity: 0.45;
 }
-.kickoff-notice {
+.sim-notice {
 	margin-bottom: 12px;
 	padding: 12px 14px;
 	border: 1px solid var(--gold);
@@ -167,45 +170,45 @@
 	background: var(--gold-soft);
 	font-size: 14px;
 }
-.kickoff-lane-tabs {
+.sim-lane-tabs {
 	display: none;
 	min-width: 0;
 }
-.kickoff-lane {
+.sim-lane {
 	padding: 22px 0 10px;
 	border-top: 1px solid var(--line);
 }
-.kickoff-lane > header {
+.sim-lane > header {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
 	gap: 4px 14px;
 	margin-bottom: 14px;
 }
-.kickoff-lane h2 {
+.sim-lane h2 {
 	font-size: 19px;
 	font-weight: 700;
 	letter-spacing: -0.02em;
 }
-.kickoff-lane > header p {
+.sim-lane > header p {
 	color: var(--text-muted);
 	font-size: 13px;
 }
-.kickoff-scroll {
+.sim-scroll {
 	overflow-x: auto;
 	padding-bottom: 8px;
 }
-.kickoff-rounds {
+.sim-rounds {
 	display: grid;
 	grid-template-columns: repeat(6, minmax(0, 1fr));
 	gap: 24px;
 	min-width: 1224px;
 }
-.kickoff-round {
+.sim-round {
 	display: flex;
 	flex-direction: column;
 }
-.kickoff-round h3 {
+.sim-round h3 {
 	display: flex;
 	justify-content: space-between;
 	margin-bottom: 6px;
@@ -213,30 +216,30 @@
 	font-size: 13px;
 	font-weight: 600;
 }
-.kickoff-round h3 span {
+.sim-round h3 span {
 	color: var(--text-muted);
 	font-weight: 500;
 }
-.kickoff-round > div {
+.sim-round > div {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
 }
-.kickoff-cell {
+.sim-cell {
 	position: relative;
 	display: flex;
 	flex: 1;
 	align-items: center;
 	padding: 6px 0;
 }
-.kickoff-card {
+.sim-card {
 	width: 100%;
 	overflow: hidden;
 	border: 1px solid var(--line);
 	border-radius: 8px;
 	background: var(--surface);
 }
-.kickoff-round[data-link] .kickoff-cell::after {
+.sim-round[data-link] .sim-cell::after {
 	position: absolute;
 	left: 100%;
 	width: 12px;
@@ -244,23 +247,23 @@
 	border-top-width: 1px;
 	content: "";
 }
-.kickoff-round[data-link="straight"] .kickoff-cell::after {
+.sim-round[data-link="straight"] .sim-cell::after {
 	top: 50%;
 	width: 24px;
 }
-.kickoff-round[data-link="merge"] .kickoff-cell::after {
+.sim-round[data-link="merge"] .sim-cell::after {
 	height: 50%;
 	border-right-width: 1px;
 }
-.kickoff-round[data-link="merge"] .kickoff-cell:nth-child(odd)::after {
+.sim-round[data-link="merge"] .sim-cell:nth-child(odd)::after {
 	top: 50%;
 }
-.kickoff-round[data-link="merge"] .kickoff-cell:nth-child(even)::after {
+.sim-round[data-link="merge"] .sim-cell:nth-child(even)::after {
 	bottom: 50%;
 	border-top-width: 0;
 	border-bottom-width: 1px;
 }
-.kickoff-round[data-link="merge"] + .kickoff-round .kickoff-cell::before {
+.sim-round[data-link="merge"] + .sim-round .sim-cell::before {
 	position: absolute;
 	top: 50%;
 	right: 100%;
@@ -268,7 +271,7 @@
 	border-top: 1px solid var(--line-strong);
 	content: "";
 }
-.kickoff-team {
+.sim-team {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -280,41 +283,41 @@
 	font-weight: 600;
 	text-align: left;
 }
-.kickoff-team:not(:disabled):hover {
+.sim-team:not(:disabled):hover {
 	background: var(--surface-3);
 }
-.kickoff-team[aria-pressed="true"] {
+.sim-team[aria-pressed="true"] {
 	background: var(--accent-soft);
 	color: var(--accent-text);
 }
-.kickoff-card.is-real .kickoff-team[aria-pressed="true"] {
+.sim-card.is-real .sim-team[aria-pressed="true"] {
 	background: var(--surface-3);
 	color: var(--text);
 }
-.kickoff-card:has([aria-pressed="true"]) .kickoff-team[aria-pressed="false"] {
+.sim-card:has([aria-pressed="true"]) .sim-team[aria-pressed="false"] {
 	color: var(--text-muted);
 }
-.kickoff-team svg {
+.sim-team svg {
 	flex-shrink: 0;
 }
-.kickoff-team strong {
+.sim-team strong {
 	min-width: 10px;
 	font-variant-numeric: tabular-nums;
 	text-align: right;
 }
-.kickoff-name,
-.kickoff-waiting {
+.sim-name,
+.sim-waiting {
 	flex: 1;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-.kickoff-waiting {
+.sim-waiting {
 	color: var(--text-muted);
 	font-size: 12px;
 	font-weight: 500;
 }
-.kickoff-logo {
+.sim-logo {
 	display: grid;
 	width: 26px;
 	height: 26px;
@@ -324,20 +327,20 @@
 	background: var(--hero);
 	color: var(--hero-muted);
 }
-.kickoff-logo img {
+.sim-logo img {
 	width: 20px;
 	height: 20px;
 	object-fit: contain;
 }
-.kickoff-places .kickoff-logo {
+.sim-places .sim-logo {
 	width: 44px;
 	height: 44px;
 }
-.kickoff-places .kickoff-logo img {
+.sim-places .sim-logo img {
 	width: 34px;
 	height: 34px;
 }
-.kickoff-card footer {
+.sim-card footer {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -346,26 +349,26 @@
 	color: var(--text-muted);
 	font-size: 12px;
 }
-.kickoff-card fieldset {
+.sim-card fieldset {
 	display: flex;
 	min-width: 0;
 	height: 100%;
 }
-.kickoff-card fieldset button {
+.sim-card fieldset button {
 	min-width: 38px;
 	padding: 0 6px;
 	border-left: 1px solid var(--line);
 	font-variant-numeric: tabular-nums;
 }
-.kickoff-card fieldset button:hover {
+.sim-card fieldset button:hover {
 	color: var(--text);
 }
-.kickoff-card fieldset button[aria-pressed="true"] {
+.sim-card fieldset button[aria-pressed="true"] {
 	background: var(--accent-soft);
 	color: var(--accent-text);
 	font-weight: 700;
 }
-.kickoff-official {
+.sim-official {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
@@ -373,7 +376,7 @@
 	color: var(--text);
 	font-weight: 600;
 }
-.kickoff-footer {
+.sim-footer {
 	display: grid;
 	gap: 6px;
 	margin-top: 24px;
@@ -382,25 +385,25 @@
 	color: var(--text-muted);
 	font-size: 13px;
 }
-.kickoff-footer a {
+.sim-footer a {
 	display: inline-flex;
 	align-items: center;
 	gap: 2px;
 	margin-right: 12px;
 	color: var(--accent-text);
 }
-.kickoff-footer a:hover {
+.sim-footer a:hover {
 	text-decoration: underline;
 }
 
 @media (max-width: 800px) {
-	.kickoff-main {
+	.sim-main {
 		padding: 24px 16px 40px;
 	}
-	.kickoff-regions {
+	.sim-regions {
 		width: 100%;
 	}
-	.kickoff-places {
+	.sim-places {
 		gap: 0;
 		grid-template-columns: 1fr;
 		margin-top: 20px;
@@ -408,83 +411,83 @@
 		border-radius: 10px;
 		background: var(--surface);
 	}
-	.kickoff-places li {
+	.sim-places li {
 		min-height: 60px;
 		padding: 8px 14px;
 		border: 0;
 		background: none;
 	}
-	.kickoff-places li + li {
-		border-top: 1px solid;
+	.sim-places li + li {
+		border-top: 1px solid var(--line);
 		border-radius: 0;
 	}
-	.kickoff-places li,
-	.kickoff-places li.is-filled {
+	.sim-places li,
+	.sim-places li.is-filled {
 		border-color: var(--line);
 	}
-	.kickoff-places small {
+	.sim-places small {
 		display: none;
 	}
-	.kickoff-places .kickoff-logo {
+	.sim-places .sim-logo {
 		width: 34px;
 		height: 34px;
 	}
-	.kickoff-places .kickoff-logo img {
+	.sim-places .sim-logo img {
 		width: 26px;
 		height: 26px;
 	}
-	.kickoff-toolbar {
+	.sim-toolbar {
 		position: static;
 	}
-	.kickoff-toolbar svg {
+	.sim-toolbar svg {
 		display: none;
 	}
-	.kickoff-toolbar > div {
+	.sim-toolbar > div {
 		width: 100%;
 	}
-	.kickoff-toolbar button {
+	.sim-toolbar :is(a, button) {
 		flex: 1 1 auto;
 		min-height: 44px;
 		padding: 0 8px;
 	}
-	.kickoff-lane-tabs {
+	.sim-lane-tabs {
 		display: flex;
 		margin-bottom: 6px;
 	}
-	.kickoff-lane-tabs button {
+	.sim-lane-tabs button {
 		min-height: 44px;
 		padding: 0 8px;
 	}
-	.kickoff-lane {
+	.sim-lane {
 		display: none;
 		border-top: 0;
 		padding-top: 14px;
 	}
-	.kickoff-lane.is-active {
+	.sim-lane.is-active {
 		display: block;
 	}
-	.kickoff-scroll {
+	.sim-scroll {
 		margin-right: -16px;
 		padding-right: 16px;
 		scroll-snap-type: x proximity;
 	}
-	.kickoff-rounds {
+	.sim-rounds {
 		grid-auto-columns: 72vw;
 		grid-auto-flow: column;
 		grid-template-columns: none;
 		min-width: max-content;
 	}
-	.kickoff-round {
+	.sim-round {
 		scroll-snap-align: start;
 	}
-	.kickoff-team {
+	.sim-team {
 		height: 46px;
 		font-size: 15px;
 	}
-	.kickoff-card footer {
+	.sim-card footer {
 		height: 40px;
 	}
-	.kickoff-card fieldset button {
+	.sim-card fieldset button {
 		min-width: 48px;
 	}
 }

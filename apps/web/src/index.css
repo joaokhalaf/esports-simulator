@@ -775,7 +775,7 @@ body {
 .championship-item + div {
 	border-top: 1px solid var(--line);
 }
-.championship-item > button:first-child {
+.championship-item > :is(button, a):first-child {
 	width: 100%;
 	display: flex;
 	gap: 17px;
@@ -790,7 +790,7 @@ body {
 	object-fit: contain;
 	flex-shrink: 0;
 }
-.championship-item > :where(button) > span {
+.championship-item > :where(button, a) > span {
 	flex: 1;
 }
 .championship-item strong {
@@ -1263,7 +1263,7 @@ body {
 	.championship-item img {
 		width: 38px;
 	}
-	.championship-item > button:first-child {
+	.championship-item > :is(button, a):first-child {
 		gap: 12px;
 	}
 	.championship-item small {
@@ -1480,7 +1480,7 @@ body {
 	.championship-item .coming-soon {
 		font-size: 8px;
 	}
-	.championship-item > button:first-child {
+	.championship-item > :is(button, a):first-child {
 		gap: 8px;
 		padding: 10px 8px;
 	}
@@ -1571,7 +1571,7 @@ body {
 	.championship-list {
 		grid-template-columns: 1fr;
 	}
-	.championship-item > button:first-child {
+	.championship-item > :is(button, a):first-child {
 		padding: 10px 12px;
 	}
 	.championship-item img {
@@ -1955,7 +1955,7 @@ body {
 		letter-spacing: 1px;
 		margin-bottom: 8px;
 	}
-	.championship-item > button:first-child {
+	.championship-item > :is(button, a):first-child {
 		min-height: 48px;
 		padding: 7px 9px;
 		gap: 10px;
