@@ -108,6 +108,20 @@ function LolCalendar() {
 					</a>
 				</div>
 			</section>
+			<section className="bg-hero text-hero-text mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6 sm:px-8">
+				<div>
+					<h2 className="text-xl font-bold">LEC Winter 2027</h2>
+					<p className="text-hero-muted mt-2 text-sm">
+						15 de janeiro a 14 de março · 10 times, 6 nos playoffs
+					</p>
+				</div>
+				<Link
+					to="/simulacoes/lec"
+					className="bg-brand text-on-brand rounded-md px-3 py-2 text-sm font-semibold hover:brightness-110"
+				>
+					Simular a LEC
+				</Link>
+			</section>
 			<EventSection title="Ligas regionais" events={lolRegionalEvents} />
 			<EventSection
 				title="Internacionais · 2027"
