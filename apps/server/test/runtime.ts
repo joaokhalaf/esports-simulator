@@ -1,12 +1,21 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { URL } from "node:url";
-import { convertV4MiniflareOptions, Miniflare } from "miniflare";
+import {
+	convertV4MiniflareOptions,
+	Miniflare,
+	type Request,
+	type Response,
+} from "miniflare";
 
 // Only local, ephemeral databases are used by this harness. No provider credentials.
-export async function createTestRuntime(port?: number) {
+export async function createTestRuntime(
+	port?: number,
+	outboundService?: (request: Request) => Response,
+) {
 	const mf = new Miniflare(
 		convertV4MiniflareOptions({
 			modules: true,
+			outboundService,
 			host: "127.0.0.1",
 			port: port ?? 0,
 			scriptPath: "dist-worker/worker.js",

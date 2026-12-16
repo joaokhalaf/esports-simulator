@@ -17,12 +17,16 @@ export type WorkerEnv = {
 export default {
 	async scheduled(_controller: unknown, env: WorkerEnv) {
 		const db = createD1Store(env.DB);
-		const results = await Promise.allSettled([
+		const lighter = await Promise.allSettled([
 			syncWorldsResults(db),
-			syncBrazilResults(db),
 			syncKickoffResults(db),
 		]);
-		if (results.some((result) => result.status === "rejected"))
+		const heavier = await Promise.allSettled([syncBrazilResults(db)]);
+		const failures = [...lighter, ...heavier].filter(
+			(result) => result.status === "rejected",
+		);
+		for (const { reason } of failures) console.error(reason);
+		if (failures.length)
 			throw new Error(
 				"Coleta incompleta; últimos resultados válidos preservados.",
 			);

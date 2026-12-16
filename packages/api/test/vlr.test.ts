@@ -119,7 +119,7 @@ test("collector uses fixed HTTPS URLs, rejects redirects and produces stable con
 	const requests: string[] = [];
 	const fetcher = (async (url, options) => {
 		requests.push(String(url));
-		assert.equal(options?.redirect, "error");
+		assert.equal(options?.redirect, "manual");
 		assert.ok(options?.signal);
 		return fixtureFetch(url, options);
 	}) as typeof fetch;
@@ -148,6 +148,10 @@ test("collector uses fixed HTTPS URLs, rejects redirects and produces stable con
 });
 test("upstream errors, non-HTML, oversized bodies and partial event failures reject collection", async () => {
 	for (const response of [
+		new Response(null, {
+			status: 302,
+			headers: { Location: "https://example.com/" },
+		}),
 		new Response("denied", { status: 403 }),
 		new Response("{}", { headers: { "Content-Type": "application/json" } }),
 		new Response("x".repeat(VLR_MAX_BYTES + 1), {
