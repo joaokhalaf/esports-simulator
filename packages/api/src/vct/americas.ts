@@ -71,7 +71,7 @@ export type AmericasDraft = {
 
 type Entrant = string | null;
 type SeriesResult = { winner: Entrant; loser: Entrant };
-type Standing = {
+export type Standing = {
 	team: string;
 	wins: number;
 	losses: number;
@@ -222,7 +222,15 @@ function swissPairings(
 	return null;
 }
 
-function updateStandings(
+export const newStanding = (team: string, seed: number): Standing => ({
+	team,
+	seed,
+	wins: 0,
+	losses: 0,
+	maps: 0,
+});
+
+export function updateStandings(
 	standings: Map<string, Standing>,
 	match: QualifierMatch,
 ) {
@@ -243,7 +251,7 @@ function updateStandings(
 	}
 }
 
-const standingsOrder = (a: Standing, b: Standing) =>
+export const standingsOrder = (a: Standing, b: Standing) =>
 	b.wins - a.wins || b.maps - a.maps || a.seed - b.seed;
 
 export function simulateAmericas(
@@ -338,10 +346,7 @@ export function simulateAmericas(
 
 	function swiss(region: AmericasRegion, entrants: string[]) {
 		const records = new Map(
-			entrants.map((team, seed) => [
-				team,
-				{ team, seed, wins: 0, losses: 0, maps: 0 },
-			]),
+			entrants.map((team, seed) => [team, newStanding(team, seed)]),
 		);
 		const played = new Set<string>();
 		for (let round = 1; round <= 3; round++) {
@@ -557,9 +562,7 @@ export function simulateAmericas(
 	] as const;
 	const lcqRecords = new Map(
 		runnersUp.flatMap((team, seed) =>
-			team
-				? [[team, { team, seed, wins: 0, losses: 0, maps: 0 }] as const]
-				: [],
+			team ? [[team, newStanding(team, seed)] as const] : [],
 		),
 	);
 	const groupMatches = (

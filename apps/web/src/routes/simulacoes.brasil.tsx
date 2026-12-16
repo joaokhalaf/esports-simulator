@@ -8,10 +8,12 @@ import {
 	simulateBrazil,
 	simulateBrazilStage,
 } from "@esports-simulator/api/vct/brazil";
+import { officialBrazil } from "@esports-simulator/api/vct/brazil-results";
+import { vctIsStale } from "@esports-simulator/api/vct/results";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Dices, RotateCcw, Undo2 } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { PickLegend, Places } from "@/components/simulator-parts";
 import { EventHeader } from "@/components/site-shell";
 import { MatchCard } from "@/components/tournament-bracket";
@@ -47,6 +49,9 @@ function BrazilQualifier() {
 	const [draft, setDraft] = useState(readDraft);
 	const [history, setHistory] = useState<BrazilDraft[]>([]);
 	const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("swiss");
+	const [mode, setMode] = useState<"beginning" | "current">(() =>
+		Object.keys(draft.picks).length ? "beginning" : "current",
+	);
 	const [storageError, setStorageError] = useState(false);
 	const live = useQuery({
 		...orpc.vct.brazil.queryOptions(),
@@ -54,7 +59,12 @@ function BrazilQualifier() {
 		staleTime: 30_000,
 	});
 	const collected = live.data?.snapshot;
-	const result = simulateBrazil(draft);
+	const finished = useMemo(
+		() => (collected ? officialBrazil(collected) : null),
+		[collected],
+	);
+	const official = mode === "current" ? finished : null;
+	const result = official ?? simulateBrazil(draft);
 	const phase = tab === "swiss" || tab === "playoffs" ? tab : null;
 	const matches = result.matches.filter((match) => match.stage === phase);
 	const rounds = [...new Set(matches.map((match) => match.round))];
@@ -76,6 +86,7 @@ function BrazilQualifier() {
 	function apply(next: BrazilDraft) {
 		if (next === draft) return;
 		setHistory([...history, draft]);
+		setMode("beginning");
 		save(next);
 	}
 	function undo() {
@@ -106,6 +117,7 @@ function BrazilQualifier() {
 					<>
 						<Places
 							label="Vagas brasileiras"
+							official={Boolean(official)}
 							places={[
 								{
 									title: "Campeão",
@@ -120,41 +132,65 @@ function BrazilQualifier() {
 							]}
 						/>
 						<div className="toolbar">
-							<p>
-								{phase === "swiss"
-									? "Duas vitórias classificam, duas derrotas eliminam. Séries MD3."
-									: "Oito times em dupla eliminação. O vice segue para o LCQ."}
-							</p>
 							<div className="toolbar-actions">
-								<PickLegend />
-								<button
-									type="button"
-									className="btn"
-									disabled={!history.length}
-									onClick={undo}
-								>
-									<Undo2 size={15} aria-hidden="true" />
-									Desfazer
-								</button>
-								<button
-									type="button"
-									className="btn"
-									disabled={!Object.keys(draft.picks).length}
-									onClick={() => apply(newBrazilDraft())}
-								>
-									<RotateCcw size={15} aria-hidden="true" />
-									Reiniciar simulação
-								</button>
-								<button
-									type="button"
-									className="btn btn-primary"
-									disabled={!playable}
-									onClick={() => apply(simulateBrazilStage(draft, phase))}
-								>
-									<Dices size={15} aria-hidden="true" />
-									Simular etapa
-								</button>
+								{finished && (
+									<fieldset className="segmented" aria-label="Cenário">
+										<button
+											type="button"
+											aria-pressed={!official}
+											onClick={() => setMode("beginning")}
+										>
+											Do início
+										</button>
+										<button
+											type="button"
+											aria-pressed={Boolean(official)}
+											onClick={() => setMode("current")}
+										>
+											Resultado oficial
+										</button>
+									</fieldset>
+								)}
+								<p>
+									{official
+										? "Torneio encerrado. Para dar seus palpites, escolha Do início."
+										: phase === "swiss"
+											? "Duas vitórias classificam, duas derrotas eliminam. Séries MD3."
+											: "Oito times em dupla eliminação. O vice segue para o LCQ."}
+								</p>
 							</div>
+							{!official && (
+								<div className="toolbar-actions">
+									<PickLegend />
+									<button
+										type="button"
+										className="btn"
+										disabled={!history.length}
+										onClick={undo}
+									>
+										<Undo2 size={15} aria-hidden="true" />
+										Desfazer
+									</button>
+									<button
+										type="button"
+										className="btn"
+										disabled={!Object.keys(draft.picks).length}
+										onClick={() => apply(newBrazilDraft())}
+									>
+										<RotateCcw size={15} aria-hidden="true" />
+										Reiniciar simulação
+									</button>
+									<button
+										type="button"
+										className="btn btn-primary"
+										disabled={!playable}
+										onClick={() => apply(simulateBrazilStage(draft, phase))}
+									>
+										<Dices size={15} aria-hidden="true" />
+										Simular etapa
+									</button>
+								</div>
+							)}
 						</div>
 						{storageError && (
 							<p role="alert" className="notice">
@@ -225,9 +261,9 @@ function BrazilQualifier() {
 							)}
 						</div>
 						<p className="section-note mt-6">
-							Os pareamentos e seeds deste cenário são simulados, não o sorteio
-							oficial. A coleta do VLR fica na aba Partidas · VLR e não altera
-							seus palpites.
+							{official
+								? "Resultados coletados do VLR. Seus palpites continuam salvos em Do início."
+								: "Os pareamentos e seeds deste cenário são simulados, não o sorteio oficial. Os resultados oficiais não alteram seus palpites."}
 						</p>
 					</>
 				)}
@@ -337,8 +373,7 @@ function BrazilQualifier() {
 									</time>
 									. {collected.matches.length} partidas.
 								</p>
-								{Date.now() - Date.parse(collected.collectedAt) >
-									15 * 60_000 && (
+								{vctIsStale(collected.collectedAt) && (
 									<p className="notice">
 										Dados podem estar desatualizados; última versão válida
 										preservada.

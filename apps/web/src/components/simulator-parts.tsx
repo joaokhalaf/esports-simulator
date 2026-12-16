@@ -242,8 +242,10 @@ export function SeriesCard({
 export function Places({
 	label,
 	places,
+	official = false,
 }: {
 	label: string;
+	official?: boolean;
 	places: readonly {
 		title: string;
 		detail: string;
@@ -251,7 +253,7 @@ export function Places({
 	}[];
 }) {
 	return (
-		<section className="places">
+		<section className={`places ${official ? "is-official" : ""}`}>
 			<ol aria-label={label}>
 				{places.map(({ title, detail, team }) => (
 					<li key={title} className={team ? "is-filled" : "is-open"}>

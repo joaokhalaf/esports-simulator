@@ -55,6 +55,7 @@ Tabela de campeonato impressa, marcada com caneta marca-texto. Denso, direto, se
 - 2026-12-16 — A home mostra primeiro os campeonatos abertos, com os times, e o botão vira "Continuar" quando há palpites salvos. Substitui abrir em Valorant.
 - 2026-12-16 — `lib/championships.ts` é a lista única de simuladores. Campeonato novo entra ali e aparece na faixa, na home e no cabeçalho.
 - 2026-12-16 — Confete e halo do campeão deram lugar a uma faixa amarela com o nome do time.
+- 2026-12-16 — Qualificatório brasileiro abre no resultado oficial, travado, quando o torneio termina. "Do início" guarda os palpites; quem já tem palpites salvos abre neles.
 
 ## Open questions
 
