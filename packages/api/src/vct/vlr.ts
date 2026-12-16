@@ -106,7 +106,7 @@ export async function collectVlrBrazil(
 			const response = await fetcher(
 				`https://www.vlr.gg/event/matches/${source.id}/${source.slug}/?series_id=all`,
 				{
-					redirect: "error",
+					redirect: "manual",
 					signal: controller.signal,
 					headers: {
 						Accept: "text/html",
