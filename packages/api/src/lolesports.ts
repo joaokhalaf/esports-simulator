@@ -97,3 +97,59 @@ export async function homeEvents(variables: Record<string, unknown>) {
 	}
 	return payload;
 }
+
+const homeEventsSchema = z.object({
+	data: z.object({
+		esports: z.object({
+			events: z.array(
+				z.object({
+					id: z.string(),
+					startTime: z.string(),
+					state: z.string(),
+					tournament: z.object({ id: z.string() }),
+					matchTeams: z
+						.array(
+							z.object({
+								teamId: z.string(),
+								name: z.string(),
+								code: z.string(),
+								image: z.string().nullable(),
+								result: z.object({ gameWins: z.number() }).nullable(),
+							}),
+						)
+						.length(2),
+					match: z.object({ strategy: z.object({ count: z.number() }) }),
+				}),
+			),
+			pages: z.object({
+				older: z.string().nullable(),
+				newer: z.string().nullable(),
+			}),
+		}),
+	}),
+});
+
+/** Reads a full homeEvents page. Slots without a team yet become null. */
+export function parseHomeEvents(payload: unknown) {
+	const { events, pages } = homeEventsSchema.parse(payload).data.esports;
+	if (pages.older || pages.newer)
+		throw new Error("A fonte devolveu uma lista parcial de partidas.");
+	return events.map((event) => ({
+		id: event.id,
+		tournamentId: event.tournament.id,
+		startTime: event.startTime,
+		bestOf: event.match.strategy.count,
+		state: event.state,
+		teams: event.matchTeams.map(({ teamId, name, code, image }) =>
+			teamId === "0"
+				? null
+				: {
+						sourceId: teamId,
+						name,
+						code,
+						image: (image ?? "").replace(/^http:/, "https:"),
+					},
+		),
+		score: event.matchTeams.map(({ result }) => result?.gameWins ?? 0),
+	}));
+}

@@ -1,4 +1,5 @@
 import type { D1Database, Fetcher } from "@cloudflare/workers-types";
+import { syncLecResults } from "@esports-simulator/api/lec/sync";
 import { syncKickoffResults } from "@esports-simulator/api/vct/kickoff-sync";
 import { syncBrazilResults } from "@esports-simulator/api/vct/sync";
 import { createCloudflareAuth } from "@esports-simulator/auth/cloudflare";
@@ -21,6 +22,7 @@ export default {
 			syncWorldsResults(db),
 			syncBrazilResults(db),
 			syncKickoffResults(db),
+			syncLecResults(db),
 		]);
 		if (results.some((result) => result.status === "rejected"))
 			throw new Error(

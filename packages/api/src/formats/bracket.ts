@@ -3,7 +3,12 @@ import { pickSchema, type Score, validScore } from "../worlds/model";
 
 export type SeriesSlot =
 	| { from: "entrant"; index: number }
-	| { from: "winner" | "loser"; series: string };
+	| { from: "winner" | "loser"; series: string }
+	| {
+			from: "seededLoser";
+			seed: "higher" | "lower";
+			series: readonly [string, string];
+	  };
 export type SeriesSpec = {
 	key: string;
 	bracket: string;
@@ -43,11 +48,21 @@ export const loserOf = (series: string): SeriesSlot => ({
 	from: "loser",
 	series,
 });
+/** Loser of two series, picked by entrant order. Stays open until both series are decided. */
+export const seededLoserOf = (
+	seed: "higher" | "lower",
+	...series: [string, string]
+): SeriesSlot => ({ from: "seededLoser", seed, series });
 
-const slotId = (slot: SeriesSlot) =>
-	slot.from === "entrant"
-		? `entrant:${slot.index}`
-		: `${slot.from}:${slot.series}`;
+const sourcesOf = (slot: SeriesSlot) =>
+	slot.from === "entrant" ? [] : [slot.series].flat();
+
+function slotId(slot: SeriesSlot) {
+	if (slot.from === "entrant") return `entrant:${slot.index}`;
+	if (slot.from === "seededLoser")
+		return `${slot.seed}Loser:${slot.series.join("+")}`;
+	return `${slot.from}:${slot.series}`;
+}
 
 export function defineBracket(format: BracketFormat): BracketFormat {
 	const known = new Set<string>();
@@ -59,7 +74,7 @@ export function defineBracket(format: BracketFormat): BracketFormat {
 				? !Number.isInteger(slot.index) ||
 					slot.index < 0 ||
 					slot.index >= format.entrants
-				: !known.has(slot.series)
+				: !sourcesOf(slot).every((key) => known.has(key))
 		)
 			throw new Error(`Origem inválida na chave: ${id}.`);
 		if (used.has(id)) throw new Error(`Origem repetida na chave: ${id}.`);
@@ -91,10 +106,17 @@ export function simulateBracket(
 
 	const played = new Map<string, BracketSeries>();
 	const picks: Record<string, BracketResult> = {};
-	const resolve = (slot: SeriesSlot) =>
-		slot.from === "entrant"
-			? (state.entrants[slot.index] ?? null)
-			: (played.get(slot.series)?.[slot.from] ?? null);
+	function resolve(slot: SeriesSlot) {
+		if (slot.from === "entrant") return state.entrants[slot.index] ?? null;
+		if (slot.from !== "seededLoser")
+			return played.get(slot.series)?.[slot.from] ?? null;
+		const losers = state.entrants.filter((team) =>
+			slot.series.some((key) => played.get(key)?.loser === team),
+		);
+		return losers.length === 2
+			? (losers[slot.seed === "higher" ? 0 : 1] ?? null)
+			: null;
+	}
 
 	for (const { slots, ...spec } of format.series) {
 		const a = resolve(slots[0]);

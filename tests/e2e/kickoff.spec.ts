@@ -63,6 +63,11 @@ test("one tap picks the winner, moves both teams and survives a reload", async (
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText(
 		"VCT EMEA Kickoff 2027",
 	);
+	await expect(
+		page
+			.getByRole("navigation", { name: "Região do Kickoff" })
+			.locator('[aria-current="page"]'),
+	).toHaveText("EMEA");
 	await expect(page.getByText("0/31")).toBeVisible();
 });
 
@@ -77,9 +82,7 @@ test("the bracket completes, and changing an early pick can be undone", async ({
 	await expect(page.getByText("31/31")).toBeVisible();
 	await expect(places.getByText("A definir")).toHaveCount(0);
 
-	await series(page, "S1·1")
-		.locator('.kickoff-team[aria-pressed="false"]')
-		.click();
+	await series(page, "S1·1").locator('.sim-team[aria-pressed="false"]').click();
 	await expect(page.getByText(/palpites? que dependiam? desta/)).toBeVisible();
 	await expect(page.getByText("31/31")).toBeHidden();
 	await page
