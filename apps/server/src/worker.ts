@@ -1,4 +1,5 @@
 import type { D1Database, Fetcher } from "@cloudflare/workers-types";
+import { syncKickoffResults } from "@esports-simulator/api/vct/kickoff-sync";
 import { syncBrazilResults } from "@esports-simulator/api/vct/sync";
 import { createCloudflareAuth } from "@esports-simulator/auth/cloudflare";
 import { createD1Store } from "@esports-simulator/db/d1/index";
@@ -19,6 +20,7 @@ export default {
 		const results = await Promise.allSettled([
 			syncWorldsResults(db),
 			syncBrazilResults(db),
+			syncKickoffResults(db),
 		]);
 		if (results.some((result) => result.status === "rejected"))
 			throw new Error(

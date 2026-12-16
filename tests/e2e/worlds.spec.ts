@@ -29,7 +29,7 @@ test("import applies real results to a beginning scenario and can undo the entir
 	await page.route("**/rpc/worlds/live", (route) =>
 		route.fulfill({ json: { json: imported } }),
 	);
-	await page.goto("/");
+	await page.goto("/simulacoes/worlds");
 	await page
 		.locator(".simulation-controls")
 		.getByRole("button", { name: "Do início", exact: true })
@@ -92,7 +92,7 @@ test("visitor selects scores, restores a draft and restarts from the beginning",
 }) => {
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
-	await page.goto("/");
+	await page.goto("/simulacoes/worlds");
 	await expect(
 		page.getByRole("heading", { name: "Worlds 2026", exact: true }),
 	).toBeVisible();
@@ -121,7 +121,7 @@ test("simulation stays in this browser without login or server saves", async ({
 }) => {
 	const requests: string[] = [];
 	page.on("request", (request) => requests.push(request.url()));
-	await page.goto("/");
+	await page.goto("/simulacoes/worlds");
 	await swiss(page);
 	await pickFirstReady(page);
 	const picked = await page.locator(".is-simulated").getAttribute("aria-label");
@@ -141,7 +141,7 @@ test("simulation stays in this browser without login or server saves", async ({
 	).toHaveCount(0);
 	const other = await browser.newContext();
 	const otherPage = await other.newPage();
-	await otherPage.goto("/");
+	await otherPage.goto("/simulacoes/worlds");
 	await swiss(otherPage);
 	await expect(otherPage.locator(".is-simulated")).toHaveCount(0);
 	await other.close();
@@ -163,7 +163,7 @@ test("reference layout supports connected playoffs, inline score editing and und
 	page,
 }, testInfo) => {
 	await page.setViewportSize({ width: 1366, height: 768 });
-	await page.goto("/");
+	await page.goto("/simulacoes/worlds");
 	await expect(
 		page.locator(".championship-sidebar .sidebar-header"),
 	).toBeVisible();
@@ -247,7 +247,7 @@ test("mobile contains the bracket scroll and the championship catalog works", as
 	page,
 }, testInfo) => {
 	await page.setViewportSize({ width: 390, height: 844 });
-	await page.goto("/");
+	await page.goto("/simulacoes/worlds");
 	await expect(
 		page.getByRole("heading", { name: "Worlds 2026", exact: true }),
 	).toBeVisible();
@@ -277,7 +277,7 @@ test("mobile contains the bracket scroll and the championship catalog works", as
 	await expect(page.locator(".championship-item")).toHaveCount(7);
 	await page.getByRole("tab", { name: "Valorant", exact: true }).click();
 	await expect(
-		page.getByRole("heading", { name: "VCT Americas" }),
+		page.getByRole("heading", { name: "VCT Kickoff 2027" }),
 	).toBeVisible();
 	await page.goto("/?scenario=00000000-0000-4000-8000-000000000000");
 	await expect(
@@ -289,7 +289,7 @@ test("round tabs preserve choices and show both Play-In brackets when they fit",
 	page,
 }, testInfo) => {
 	await page.setViewportSize({ width: 1920, height: 1080 });
-	await page.goto("/");
+	await page.goto("/simulacoes/worlds");
 	await swiss(page);
 	const tabs = page.getByRole("tablist", { name: "Rodadas do suíço" });
 	await expect(
@@ -310,17 +310,28 @@ test("round tabs preserve choices and show both Play-In brackets when they fit",
 	await expect(page.locator(".swiss-board .match-card")).toHaveCount(33);
 	const columns = page.locator(".swiss-board .round-column");
 	const campaigns = [
-		["0-0"],
-		["1-0", "0-1"],
-		["2-0", "1-1", "0-2"],
-		["2-1", "1-2"],
-		["2-2"],
-	];
+		[[0, 0]],
+		[
+			[1, 0],
+			[0, 1],
+		],
+		[
+			[2, 0],
+			[1, 1],
+			[0, 2],
+		],
+		[
+			[2, 1],
+			[1, 2],
+		],
+		[[2, 2]],
+	] as const;
 	for (const [round, records] of campaigns.entries()) {
-		for (const record of records) {
-			const pool = columns.nth(round).locator(`[data-record="${record}"]`);
+		for (const [wins, losses] of records) {
+			const pool = columns
+				.nth(round)
+				.locator(`[data-record="${wins}-${losses}"]`);
 			await expect(pool).toBeVisible();
-			const [wins, losses] = record.split("-").map(Number);
 			await expect(pool.locator(".record-win")).toHaveCount(wins);
 			await expect(pool.locator(".record-loss")).toHaveCount(losses);
 			await expect(pool.locator(".swiss-record-squares > span")).toHaveCount(4);
@@ -428,7 +439,7 @@ test("three open round 4 editors retain every confirmation in reverse order", as
 	page,
 }) => {
 	await page.setViewportSize({ width: 1366, height: 768 });
-	await page.goto("/");
+	await page.goto("/simulacoes/worlds");
 	await swiss(page);
 	await page
 		.getByRole("tablist", { name: "Rodadas do suíço" })
@@ -483,7 +494,7 @@ test("reset uses a confirmation toast with cancel, approval and undo", async ({
 		dialogs.push(dialog.message());
 		await dialog.dismiss();
 	});
-	await page.goto("/");
+	await page.goto("/simulacoes/worlds");
 	await swiss(page);
 	await pickFirstReady(page);
 	const reset = page
@@ -531,7 +542,7 @@ test("round tabs advance after the final pick and Swiss leads into playoffs", as
 	page,
 }) => {
 	await page.setViewportSize({ width: 1366, height: 768 });
-	await page.goto("/");
+	await page.goto("/simulacoes/worlds");
 	await swiss(page);
 	const swissTabs = page.getByRole("tablist", { name: "Rodadas do suíço" });
 	await swissTabs.getByRole("tab", { name: /^Rodada 4/ }).click();
@@ -593,7 +604,7 @@ test("CFO advances immediately into round 5 while the other round 4 matches rema
 	page,
 }, testInfo) => {
 	await page.setViewportSize({ width: 1920, height: 1080 });
-	await page.goto("/");
+	await page.goto("/simulacoes/worlds");
 	await swiss(page);
 	const tabs = page.getByRole("tablist", { name: "Rodadas do suíço" });
 	await tabs
@@ -639,7 +650,7 @@ test("visible redraw changes the current round, supports cancel and undo, and pe
 	page,
 }, testInfo) => {
 	await page.setViewportSize({ width: 1920, height: 1080 });
-	await page.goto("/");
+	await page.goto("/simulacoes/worlds");
 	await swiss(page);
 	const tabs = page.getByRole("tablist", { name: "Rodadas do suíço" });
 	await tabs.getByRole("tab", { name: /^Rodada 4/ }).click();

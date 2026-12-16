@@ -1,0 +1,558 @@
+{
+	"source": "https://lolesports.com",
+	"collectedAt": "2026-12-15",
+	"tournaments": {
+		"VCT Americas": {
+			"entrants": [
+				"NV",
+				"EG",
+				"LOUD",
+				"C9",
+				"100T",
+				"LEV",
+				"KRU",
+				"FUR",
+				"MIBR",
+				"NRG",
+				"G2",
+				"SEN"
+			],
+			"matches": [
+				{
+					"teams": ["NV", "EG"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["LOUD", "C9"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["KRU", "FUR"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["100T", "LEV"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["NRG", "C9"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["NV", "MIBR"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["SEN", "FUR"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["G2", "100T"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["100T", "LOUD"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["SEN", "EG"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["KRU", "NV"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["LEV", "C9"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["100T", "SEN"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["C9", "NV"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["NRG", "MIBR"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["G2", "FUR"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["LOUD", "EG"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["KRU", "LEV"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["NRG", "100T"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["C9", "G2"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["NV", "EG"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["SEN", "LEV"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["100T", "EG"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["LEV", "C9"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["NRG", "G2"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["100T", "C9"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["FUR", "MIBR"],
+					"score": [3, 2]
+				},
+				{
+					"teams": ["NRG", "100T"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["MIBR", "G2"],
+					"score": [0, 3]
+				},
+				{
+					"teams": ["NRG", "MIBR"],
+					"score": [3, 2]
+				}
+			]
+		},
+		"VCT EMEA": {
+			"entrants": [
+				"KC",
+				"NAVI",
+				"M8",
+				"FUT",
+				"BBL",
+				"PCF",
+				"ULF",
+				"VIT",
+				"TH",
+				"GX",
+				"FNC",
+				"TL"
+			],
+			"matches": [
+				{
+					"teams": ["KC", "NAVI"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["M8", "FUT"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["BBL", "PCF"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["ULF", "VIT"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["TH", "NAVI"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["M8", "GX"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["BBL", "FNC"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["TL", "VIT"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["TL", "KC"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["FNC", "FUT"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["PCF", "GX"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["TH", "ULF"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["M8", "NAVI"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["BBL", "VIT"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["FNC", "TL"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["TH", "GX"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["FUT", "KC"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["ULF", "PCF"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["NAVI", "FNC"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["VIT", "GX"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["KC", "TH"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["TL", "ULF"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["NAVI", "TH"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["TL", "GX"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["TH", "TL"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["FNC", "VIT"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["M8", "BBL"],
+					"score": [2, 3]
+				},
+				{
+					"teams": ["VIT", "TL"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["FNC", "M8"],
+					"score": [2, 3]
+				},
+				{
+					"teams": ["FNC", "TL"],
+					"score": [0, 3]
+				}
+			]
+		},
+		"VCT Pacific": {
+			"entrants": [
+				"NS",
+				"TS",
+				"ZETA",
+				"FS",
+				"GE",
+				"VL",
+				"GEN",
+				"DFM",
+				"T1",
+				"KRX",
+				"PRX",
+				"RRQ"
+			],
+			"matches": [
+				{
+					"teams": ["NS", "TS"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["ZETA", "FS"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["GE", "VL"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["GEN", "DFM"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["NS", "T1"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["KRX", "FS"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["GE", "PRX"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["RRQ", "DFM"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["TS", "DFM"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["GE", "ZETA"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["KRX", "VL"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["T1", "GEN"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["NS", "FS"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["PRX", "RRQ"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["DFM", "GE"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["T1", "KRX"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["TS", "ZETA"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["GEN", "VL"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["DFM", "FS"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["T1", "PRX"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["KRX", "ZETA"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["GE", "GEN"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["KRX", "FS"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["PRX", "GE"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["KRX", "PRX"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["DFM", "T1"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["NS", "RRQ"],
+					"score": [3, 2]
+				},
+				{
+					"teams": ["PRX", "DFM"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["T1", "RRQ"],
+					"score": [3, 0]
+				},
+				{
+					"teams": ["RRQ", "PRX"],
+					"score": [1, 3]
+				}
+			]
+		},
+		"VCT CN": {
+			"entrants": [
+				"WOL",
+				"TE",
+				"FPX",
+				"TYL",
+				"AG",
+				"NOVA",
+				"TEC",
+				"JDG",
+				"XLG",
+				"EDG",
+				"BLG",
+				"DRG"
+			],
+			"matches": [
+				{
+					"teams": ["WOL", "TE"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["FPX", "TYL"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["AG", "NOVA"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["TEC", "JDG"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["XLG", "WOL"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["EDG", "TYL"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["AG", "BLG"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["JDG", "DRG"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["NOVA", "TYL"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["WOL", "TEC"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["TE", "JDG"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["BLG", "FPX"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["TEC", "TYL"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["BLG", "TE"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["WOL", "NOVA"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["DRG", "AG"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["JDG", "FPX"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["EDG", "XLG"],
+					"score": [0, 2]
+				},
+				{
+					"teams": ["WOL", "TE"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["TYL", "DRG"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["TEC", "JDG"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["EDG", "BLG"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["TYL", "TE"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["EDG", "JDG"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["BLG", "DRG"],
+					"score": [2, 0]
+				},
+				{
+					"teams": ["EDG", "TYL"],
+					"score": [2, 1]
+				},
+				{
+					"teams": ["DRG", "EDG"],
+					"score": [1, 2]
+				},
+				{
+					"teams": ["AG", "XLG"],
+					"score": [3, 2]
+				},
+				{
+					"teams": ["XLG", "BLG"],
+					"score": [3, 2]
+				},
+				{
+					"teams": ["BLG", "EDG"],
+					"score": [1, 3]
+				}
+			]
+		}
+	}
+}

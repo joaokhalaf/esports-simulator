@@ -7,13 +7,16 @@ function isD1(db: WorldsDatabase): db is D1Store {
 	return "dialect" in db && db.dialect === "d1";
 }
 
-export async function latestBrazilResults(
+export type VctResultsId = "brazil" | "kickoff";
+
+export async function latestVctResults(
 	db: WorldsDatabase,
+	id: VctResultsId,
 ): Promise<unknown | undefined> {
 	if (isD1(db)) {
 		const row = await db.binding
 			.prepare("SELECT payload FROM vct_results WHERE id = ?")
-			.bind("brazil")
+			.bind(id)
 			.first<{ payload: string }>();
 		return row ? JSON.parse(row.payload) : undefined;
 	}
@@ -21,12 +24,13 @@ export async function latestBrazilResults(
 		await db
 			.select({ payload: vctResults.payload })
 			.from(vctResults)
-			.where(eq(vctResults.id, "brazil"))
+			.where(eq(vctResults.id, id))
 			.limit(1)
 	)[0]?.payload;
 }
-export async function publishBrazilResults(
+export async function publishVctResults(
 	db: WorldsDatabase,
+	id: VctResultsId,
 	snapshot: { collectedAt: string },
 ) {
 	const collectedAt = new Date(snapshot.collectedAt);
@@ -35,13 +39,13 @@ export async function publishBrazilResults(
 			.prepare(
 				"INSERT INTO vct_results (id, payload, collected_at) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET payload = excluded.payload, collected_at = excluded.collected_at WHERE excluded.collected_at > vct_results.collected_at",
 			)
-			.bind("brazil", JSON.stringify(snapshot), collectedAt.getTime())
+			.bind(id, JSON.stringify(snapshot), collectedAt.getTime())
 			.run();
 		return;
 	}
 	await db
 		.insert(vctResults)
-		.values({ id: "brazil", payload: snapshot, collectedAt })
+		.values({ id, payload: snapshot, collectedAt })
 		.onConflictDoUpdate({
 			target: vctResults.id,
 			set: { payload: snapshot, collectedAt },

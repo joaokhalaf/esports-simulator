@@ -1,3 +1,4 @@
+import { syncKickoffResults } from "@esports-simulator/api/vct/kickoff-sync";
 import { syncBrazilResults } from "@esports-simulator/api/vct/sync";
 import { serve } from "@hono/node-server";
 import { createApp } from "./app";
@@ -20,6 +21,7 @@ if (process.env.NODE_ENV !== "test") {
 			const results = await Promise.allSettled([
 				syncWorldsResults(db),
 				syncBrazilResults(db),
+				syncKickoffResults(db),
 			]);
 			if (results.some((result) => result.status === "rejected"))
 				console.error(

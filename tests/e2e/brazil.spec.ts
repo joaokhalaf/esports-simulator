@@ -6,7 +6,7 @@ test("Brazil is reachable from home and calendar; confirmed results are not edit
 	page,
 }) => {
 	await page.goto("/");
-	await page.getByRole("tab", { name: "Valorant", exact: true }).click();
+	await page.getByRole("link", { name: /^Planeje sua torcida/ }).click();
 	await page
 		.getByRole("link", { name: "Simular qualificatório brasileiro" })
 		.click();

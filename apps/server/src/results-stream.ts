@@ -2,7 +2,7 @@ import { americasSnapshotVersion } from "@esports-simulator/api/vct/published";
 import { validateVctSnapshot } from "@esports-simulator/api/vct/results";
 import { validateSnapshot } from "@esports-simulator/api/worlds/model";
 import seed from "@esports-simulator/api/worlds/seed.json";
-import { latestBrazilResults } from "@esports-simulator/db/vct";
+import { latestVctResults } from "@esports-simulator/db/vct";
 import * as repository from "@esports-simulator/db/worlds";
 import type { Context } from "hono";
 import { streamSSE } from "hono/streaming";
@@ -58,7 +58,7 @@ export function resultsStream(c: Context, db: repository.WorldsDatabase) {
 			}
 			if (tick < 3 && !stream.aborted)
 				try {
-					const payload = await latestBrazilResults(db);
+					const payload = await latestVctResults(db, "brazil");
 					if (payload) {
 						const snapshot = validateVctSnapshot(payload);
 						if (snapshot.id !== lastBrazil) {

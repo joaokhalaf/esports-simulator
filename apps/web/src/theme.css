@@ -1,0 +1,115 @@
+:root {
+	color-scheme: light;
+	--font-ui:
+		Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+		sans-serif;
+
+	--bg: #f4f6f9;
+	--surface: #ffffff;
+	--surface-2: #f0f3f7;
+	--surface-3: #e5eaf0;
+	--line: #dde3ea;
+	--line-strong: #bfc8d3;
+
+	--text: #0d131c;
+	--text-soft: #334052;
+	--text-muted: #5a6677;
+	--text-subtle: #6c7787;
+
+	--accent: #0e7490;
+	--on-accent: #ffffff;
+	--accent-text: #0e7490;
+	--accent-soft: #e0f5fa;
+
+	--hero: #0b2a35;
+	--hero-text: #eaf9fd;
+	--hero-muted: #93b9c4;
+	--hero-line: #2b5664;
+
+	--win: #13a36b;
+	--loss: #c22f3c;
+	--gold: #946510;
+	--gold-soft: #f6e7c1;
+
+	--mono-filter: brightness(0);
+	--shadow-sm: 0 1px 3px rgb(13 19 28 / 6%);
+	--shadow-md: 0 8px 24px rgb(13 19 28 / 10%);
+	--shadow-lg: 0 12px 32px rgb(13 19 28 / 18%);
+
+	--background: var(--bg);
+	--foreground: var(--text);
+	--card: var(--surface);
+	--card-foreground: var(--text);
+	--popover: var(--surface);
+	--popover-foreground: var(--text);
+	--primary: var(--accent);
+	--primary-foreground: var(--on-accent);
+	--accent-foreground: var(--on-accent);
+	--secondary: var(--surface-2);
+	--secondary-foreground: var(--text);
+	--muted: var(--surface-2);
+	--muted-foreground: var(--text-muted);
+	--border: var(--line);
+	--input: var(--line);
+	--ring: var(--accent);
+}
+
+.dark {
+	color-scheme: dark;
+
+	--bg: #0b0e13;
+	--surface: #141921;
+	--surface-2: #0f1319;
+	--surface-3: #1e2530;
+	--line: #252c37;
+	--line-strong: #3a4452;
+
+	--text: #e6edf3;
+	--text-soft: #c2ccd8;
+	--text-muted: #8b96a5;
+	--text-subtle: #76828f;
+
+	--accent: #3dd6f5;
+	--on-accent: #04212a;
+	--accent-text: #5fdef8;
+	--accent-soft: rgb(61 214 245 / 13%);
+
+	--hero: #0d2c37;
+	--hero-text: #eaf9fd;
+	--hero-muted: #8fb8c4;
+	--hero-line: #245262;
+
+	--win: #3fd68a;
+	--loss: #f2626b;
+	--gold: #f2c14e;
+	--gold-soft: rgb(242 193 78 / 16%);
+
+	--mono-filter: brightness(0) invert(1);
+	--shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+	--shadow-md: 0 8px 24px rgb(0 0 0 / 45%);
+	--shadow-lg: 0 12px 32px rgb(0 0 0 / 60%);
+}
+
+@theme inline {
+	--font-sans: var(--font-ui);
+	--color-bg: var(--bg);
+	--color-surface: var(--surface);
+	--color-surface-2: var(--surface-2);
+	--color-surface-3: var(--surface-3);
+	--color-line: var(--line);
+	--color-line-strong: var(--line-strong);
+	--color-fg: var(--text);
+	--color-fg-soft: var(--text-soft);
+	--color-fg-muted: var(--text-muted);
+	--color-fg-subtle: var(--text-subtle);
+	--color-brand: var(--accent);
+	--color-brand-text: var(--accent-text);
+	--color-brand-soft: var(--accent-soft);
+	--color-on-brand: var(--on-accent);
+	--color-hero: var(--hero);
+	--color-hero-text: var(--hero-text);
+	--color-hero-muted: var(--hero-muted);
+	--color-win: var(--win);
+	--color-loss: var(--loss);
+	--color-gold: var(--gold);
+}

@@ -6,10 +6,7 @@ import type { D1Database } from "@cloudflare/workers-types";
 import { syncBrazilResults } from "@esports-simulator/api/vct/sync";
 import { collectVlrBrazil } from "@esports-simulator/api/vct/vlr";
 import { createD1Store } from "@esports-simulator/db/d1/index";
-import {
-	latestBrazilResults,
-	publishBrazilResults,
-} from "@esports-simulator/db/vct";
+import { latestVctResults, publishVctResults } from "@esports-simulator/db/vct";
 import { createTestRuntime } from "./runtime";
 
 const now = new Date("2026-11-17T21:00:00Z");
@@ -71,7 +68,7 @@ test("D1 cache survives failures and fresh adapters; TTL, regression and timesta
 			),
 		);
 		assert.deepEqual(
-			await latestBrazilResults(createD1Store(binding)),
+			await latestVctResults(createD1Store(binding), "brazil"),
 			snapshot,
 		);
 		await assert.rejects(
@@ -119,9 +116,9 @@ test("D1 cache survives failures and fresh adapters; TTL, regression and timesta
 			(await syncBrazilResults(db, async () => newer, later)).changed,
 			false,
 		);
-		assert.deepEqual(await latestBrazilResults(db), newer);
-		await publishBrazilResults(db, snapshot);
-		assert.deepEqual(await latestBrazilResults(db), newer);
+		assert.deepEqual(await latestVctResults(db, "brazil"), newer);
+		await publishVctResults(db, "brazil", snapshot);
+		assert.deepEqual(await latestVctResults(db, "brazil"), newer);
 		const response = await mf.dispatchFetch("http://localhost/rpc/vct/brazil", {
 			method: "POST",
 			headers: { "content-type": "application/json" },

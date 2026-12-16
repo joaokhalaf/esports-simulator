@@ -167,18 +167,24 @@ export function TournamentSidebar() {
 			) : (
 				<div className="catalog-empty">
 					<Trophy size={27} />
-					<h3>VCT Americas</h3>
-					<p>Classificatórias para o Kickoff 2027.</p>
+					<h3>VCT Kickoff 2027</h3>
+					<p>Americas e EMEA, a partir de 14 de janeiro.</p>
+					<Link
+						to="/simulacoes/kickoff"
+						className="text-brand-text mt-3 inline-flex items-center gap-1 text-sm font-bold hover:underline"
+					>
+						Simular o Kickoff <ChevronRight size={14} aria-hidden="true" />
+					</Link>
 					<Link
 						to="/simulacoes/brasil"
-						className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#144e42] hover:underline"
+						className="text-brand-text mt-3 inline-flex items-center gap-1 text-sm font-bold hover:underline"
 					>
 						Simular qualificatório brasileiro{" "}
 						<ChevronRight size={14} aria-hidden="true" />
 					</Link>
 					<Link
 						to="/simulacoes/americas"
-						className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#144e42] hover:underline"
+						className="text-brand-text mt-3 inline-flex items-center gap-1 text-xs font-semibold hover:underline"
 					>
 						Simular classificatórias{" "}
 						<ChevronRight size={14} aria-hidden="true" />
@@ -186,7 +192,7 @@ export function TournamentSidebar() {
 					<Link
 						to="/calendario"
 						search={{ game: "valorant" }}
-						className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#144e42] hover:underline"
+						className="text-brand-text mt-3 inline-flex items-center gap-1 text-xs font-semibold hover:underline"
 					>
 						Ver calendário de Valorant{" "}
 						<ChevronRight size={14} aria-hidden="true" />
