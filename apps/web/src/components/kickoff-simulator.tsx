@@ -1,9 +1,11 @@
 import {
+	type BracketResults,
 	parseBracketPicks,
 	type SeriesSlot,
 	setBracketPick,
 	simulateBracket,
 } from "@esports-simulator/api/formats/bracket";
+import { confirmShared } from "@esports-simulator/api/formats/share";
 import {
 	type Kickoff,
 	type KickoffRegion,
@@ -11,13 +13,22 @@ import {
 } from "@esports-simulator/api/vct/kickoff";
 import { resolveKickoff } from "@esports-simulator/api/vct/kickoff-results";
 import { kickoffPollInterval } from "@esports-simulator/api/vct/kickoff-schedule";
+import {
+	openSharedKickoff,
+	shareKickoff,
+} from "@esports-simulator/api/vct/kickoff-share";
 import type { Score } from "@esports-simulator/api/worlds/model";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+import { Link, linkOptions, useNavigate } from "@tanstack/react-router";
 import { Dices, RotateCcw, Undo2 } from "lucide-react";
 import { useState } from "react";
 import { usePicksDraft } from "@/lib/use-picks-draft";
 import { orpc } from "@/utils/orpc";
+import {
+	BrokenShare,
+	SharedToolbar,
+	ShareSimulation,
+} from "./share-simulation";
 import {
 	PickLegend,
 	Places,
@@ -27,6 +38,7 @@ import {
 	SeriesRounds,
 	StorageNotice,
 	toastLostPicks,
+	toastUsedShared,
 	UnplacedNotice,
 } from "./simulator-parts";
 import { EventHeader } from "./site-shell";
@@ -87,14 +99,21 @@ function slotLabel(slot: SeriesSlot | undefined) {
 export function KickoffSimulator({
 	region,
 	info,
+	code,
 }: {
 	region: KickoffRegion;
 	info: Kickoff;
+	code: string | undefined;
 }) {
 	const draft = usePicksDraft(
 		`vct-kickoff-2027-${region}-picks-v1`,
 		parseBracketPicks,
 	);
+	const navigate = useNavigate();
+	const id = `kickoff-${region}` as const;
+	const regionSearch = region === "emea" ? { region } : {};
+	const shared =
+		code === undefined ? undefined : openSharedKickoff(region, code);
 	const [lane, setLane] = useState<(typeof lanes)[number]["id"]>("upper");
 	const results = useQuery({
 		...orpc.vct.kickoff.queryOptions(),
@@ -105,11 +124,16 @@ export function KickoffSimulator({
 	const official = resolveKickoff(region, snapshot?.matches ?? []);
 	const state = {
 		entrants: official.entrants,
-		real: official.real,
-		picks: draft.picks,
+		...(shared
+			? confirmShared(shared, official.real)
+			: { real: official.real, picks: draft.picks }),
 	};
 	const { series, picks, placements } = simulateBracket(kickoffFormat, state);
 	const teams = new Map(official.teams.map((team) => [team.id, team]));
+	const places = prizes.map((prize, index) => ({
+		...prize,
+		team: teams.get(placements[index] ?? ""),
+	}));
 	const decided = series.filter(({ winner }) => winner).length;
 
 	function pick(key: string, score: Score | null) {
@@ -120,6 +144,11 @@ export function KickoffSimulator({
 		draft.change(next, picks);
 		if (lost) toastLostPicks(lost, () => draft.restore(picks));
 	}
+	function adoptShared(next: BracketResults) {
+		draft.change(next, draft.picks);
+		toastUsedShared(() => draft.restore(draft.picks));
+		navigate({ to: "/simulacoes/kickoff", search: regionSearch });
+	}
 	function simulateRest() {
 		draft.change(
 			simulateBracket(kickoffFormat, { ...state, picks }, randomScore).picks,
@@ -129,18 +158,21 @@ export function KickoffSimulator({
 
 	return (
 		<>
-			<EventHeader id={`kickoff-${region}`} place={info.city}>
+			<EventHeader id={id} place={info.city}>
 				<nav className="tabs" aria-label="Região do Kickoff">
 					<Link
 						to="/simulacoes/kickoff"
-						search={{}}
+						search={region === "americas" ? { palpite: code } : {}}
 						activeOptions={{ exact: true }}
 					>
 						Americas
 					</Link>
 					<Link
 						to="/simulacoes/kickoff"
-						search={{ region: "emea" }}
+						search={{
+							region: "emea",
+							palpite: region === "emea" ? code : undefined,
+						}}
 						activeOptions={{ exact: true }}
 					>
 						EMEA
@@ -148,103 +180,127 @@ export function KickoffSimulator({
 				</nav>
 			</EventHeader>
 			<main className="wrap">
-				<Places
-					label="Vagas no Masters Seul"
-					places={prizes.map((prize, index) => ({
-						...prize,
-						team: teams.get(placements[index] ?? ""),
-					}))}
-				/>
+				{shared === null ? (
+					<BrokenShare id={id} />
+				) : (
+					<>
+						<Places label="Vagas no Masters Seul" places={places} />
 
-				<div className="toolbar">
-					<p>
-						<strong>
-							{decided}/{series.length}
-						</strong>{" "}
-						séries decididas.{" "}
-						{decided === series.length
-							? "Sua chave está completa."
-							: "Toque em quem vence."}
-					</p>
-					<div className="toolbar-actions">
-						<PickLegend />
-						<button
-							type="button"
-							className="btn"
-							disabled={!draft.canUndo}
-							onClick={draft.undo}
-						>
-							<Undo2 size={15} aria-hidden="true" /> Desfazer
-						</button>
-						<button
-							type="button"
-							className="btn"
-							disabled={!Object.keys(picks).length}
-							onClick={() => draft.change({}, picks)}
-						>
-							<RotateCcw size={15} aria-hidden="true" /> Reiniciar
-						</button>
-						<button
-							type="button"
-							className="btn btn-primary"
-							disabled={decided === series.length}
-							onClick={simulateRest}
-						>
-							<Dices size={15} aria-hidden="true" /> Simular restantes
-						</button>
-					</div>
-				</div>
-
-				{draft.storageError && <StorageNotice />}
-				<UnplacedNotice count={official.unplaced} />
-
-				<fieldset
-					className="tabs tabs-ruled sim-lane-tabs"
-					aria-label="Chave exibida"
-				>
-					{lanes.map(({ id, short }) => (
-						<button
-							key={id}
-							type="button"
-							aria-pressed={lane === id}
-							onClick={() => setLane(id)}
-						>
-							{short}
-						</button>
-					))}
-				</fieldset>
-
-				{lanes.map(({ id, name, rule, brackets }) => {
-					const inLane = series.filter(({ bracket }) =>
-						brackets.some((item) => item === bracket),
-					);
-					return (
-						<section
-							key={id}
-							className={`sim-lane ${lane === id ? "is-active" : ""}`}
-							aria-labelledby={`lane-${id}`}
-						>
-							<header>
-								<h2 id={`lane-${id}`}>{name}</h2>
-								<p>{rule}</p>
-							</header>
-							<SeriesRounds
-								series={inLane}
-								renderCard={(match) => (
-									<SeriesCard
-										series={match}
-										label={seriesLabel(match.key)}
-										waiting={(side) => slotLabel(slots.get(match.key)?.[side])}
-										teams={teams}
-										scheduled={official.scheduled[match.key]}
-										onPick={(score) => pick(match.key, score)}
-									/>
-								)}
+						{shared ? (
+							<SharedToolbar
+								id={id}
+								ownPicks={Object.keys(draft.picks).length}
+								onUse={() => adoptShared(shared.picks)}
 							/>
-						</section>
-					);
-				})}
+						) : (
+							<div className="toolbar">
+								<p>
+									<strong>
+										{decided}/{series.length}
+									</strong>{" "}
+									séries decididas.{" "}
+									{decided === series.length
+										? "Sua chave está completa."
+										: "Toque em quem vence."}
+								</p>
+								<div className="toolbar-actions">
+									<PickLegend />
+									<ShareSimulation
+										id={id}
+										link={linkOptions({
+											to: "/simulacoes/kickoff",
+											search: {
+												...regionSearch,
+												palpite: shareKickoff(region, series),
+											},
+										})}
+										places={places}
+										disabled={!Object.keys(picks).length}
+									/>
+									<button
+										type="button"
+										className="btn"
+										disabled={!draft.canUndo}
+										onClick={draft.undo}
+									>
+										<Undo2 size={15} aria-hidden="true" /> Desfazer
+									</button>
+									<button
+										type="button"
+										className="btn"
+										disabled={!Object.keys(picks).length}
+										onClick={() => draft.change({}, picks)}
+									>
+										<RotateCcw size={15} aria-hidden="true" /> Reiniciar
+									</button>
+									<button
+										type="button"
+										className="btn btn-primary"
+										disabled={decided === series.length}
+										onClick={simulateRest}
+									>
+										<Dices size={15} aria-hidden="true" /> Simular restantes
+									</button>
+								</div>
+							</div>
+						)}
 
+						{draft.storageError && <StorageNotice />}
+						<UnplacedNotice count={official.unplaced} />
+
+						<fieldset
+							className="tabs tabs-ruled sim-lane-tabs"
+							aria-label="Chave exibida"
+						>
+							{lanes.map(({ id, short }) => (
+								<button
+									key={id}
+									type="button"
+									aria-pressed={lane === id}
+									onClick={() => setLane(id)}
+								>
+									{short}
+								</button>
+							))}
+						</fieldset>
+
+						{lanes.map(({ id, name, rule, brackets }) => {
+							const inLane = series.filter(({ bracket }) =>
+								brackets.some((item) => item === bracket),
+							);
+							return (
+								<section
+									key={id}
+									className={`sim-lane ${lane === id ? "is-active" : ""}`}
+									aria-labelledby={`lane-${id}`}
+								>
+									<header>
+										<h2 id={`lane-${id}`}>{name}</h2>
+										<p>{rule}</p>
+									</header>
+									<SeriesRounds
+										series={inLane}
+										renderCard={(match) => (
+											<SeriesCard
+												series={match}
+												label={seriesLabel(match.key)}
+												waiting={(side) =>
+													slotLabel(slots.get(match.key)?.[side])
+												}
+												teams={teams}
+												scheduled={
+													shared ? undefined : official.scheduled[match.key]
+												}
+												locked={Boolean(shared)}
+												onPick={(score) => pick(match.key, score)}
+											/>
+										)}
+									/>
+								</section>
+							);
+						})}
+					</>
+				)}
 				<footer className="sources">
 					<p role="status">
 						<ResultsStatus

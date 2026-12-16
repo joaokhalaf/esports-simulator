@@ -6,6 +6,12 @@ import type {
 import { resolveLec } from "@esports-simulator/api/lec/results";
 import { lecPollInterval } from "@esports-simulator/api/lec/schedule";
 import {
+	openSharedLec,
+	sharedLecPicks,
+	sharedLecState,
+	shareLec,
+} from "@esports-simulator/api/lec/share";
+import {
 	emptyLecPicks,
 	type LecPicks,
 	lecOpponents,
@@ -20,12 +26,17 @@ import {
 } from "@esports-simulator/api/lec/winter";
 import type { Score } from "@esports-simulator/api/worlds/model";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+import { Link, linkOptions, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Dices, Lock, RotateCcw, Undo2 } from "lucide-react";
 import { useState } from "react";
 import { revealInRow } from "@/lib/reveal";
 import { usePicksDraft } from "@/lib/use-picks-draft";
 import { orpc } from "@/utils/orpc";
+import {
+	BrokenShare,
+	SharedToolbar,
+	ShareSimulation,
+} from "./share-simulation";
 import {
 	formatMatchDate,
 	PickLegend,
@@ -37,6 +48,7 @@ import {
 	StorageNotice,
 	TeamLogo,
 	toastLostPicks,
+	toastUsedShared,
 	UnplacedNotice,
 } from "./simulator-parts";
 import { EventHeader } from "./site-shell";
@@ -97,8 +109,16 @@ function slotLabel(slot: SeriesSlot | undefined) {
 const picksCount = ({ regular, playoffs }: LecPicks) =>
 	Object.keys(regular).length + Object.keys(playoffs).length;
 
-export function LecSimulator({ stage }: { stage: LecStage }) {
+export function LecSimulator({
+	stage,
+	code,
+}: {
+	stage: LecStage;
+	code: string | undefined;
+}) {
 	const draft = usePicksDraft("lec-winter-2027-picks-v1", parseLecPicks);
+	const navigate = useNavigate();
+	const shared = code === undefined ? undefined : openSharedLec(code);
 	const [chosenWeek, setWeek] = useState<string>();
 	const [panel, setPanel] = useState<"matches" | "table">("matches");
 	const [lane, setLane] = useState<(typeof lanes)[number]["id"]>("upper");
@@ -109,9 +129,15 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 	});
 	const snapshot = results.data?.snapshot;
 	const official = resolveLec(snapshot?.matches ?? []);
-	const state = { real: official.real, picks: draft.picks };
+	const state = shared
+		? sharedLecState(shared, official.real)
+		: { real: official.real, picks: draft.picks };
 	const season = simulateLec(state);
 	const { picks, complete, standings } = season;
+	const places = podium.map((place, index) => ({
+		...place,
+		team: teams.get(season.placements[index] ?? ""),
+	}));
 
 	const week =
 		chosenWeek ??
@@ -130,6 +156,14 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 	}
 	const pick = (key: string, score: Score | null) =>
 		change(setLecPick(state, key, score), score ? 0 : 1);
+	function adoptShared(next: LecPicks) {
+		draft.change(next, draft.picks);
+		toastUsedShared(() => draft.restore(draft.picks));
+		navigate({
+			to: "/simulacoes/lec",
+			search: stage === "playoffs" ? { etapa: stage } : {},
+		});
+	}
 	function simulateRegular() {
 		const { regular } = simulateLec(state, randomScore).picks;
 		change({ ...picks, regular });
@@ -150,14 +184,14 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 				<nav className="tabs" aria-label="Etapa da LEC">
 					<Link
 						to="/simulacoes/lec"
-						search={{}}
+						search={{ palpite: code }}
 						activeOptions={{ exact: true }}
 					>
 						1. Fase de pontos
 					</Link>
 					<Link
 						to="/simulacoes/lec"
-						search={{ etapa: "playoffs" }}
+						search={{ etapa: "playoffs", palpite: code }}
 						activeOptions={{ exact: true }}
 					>
 						2. Playoffs
@@ -165,233 +199,269 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 				</nav>
 			</EventHeader>
 			<main className="wrap">
-				{stage === "playoffs" && (
-					<Places
-						label="Pódio da LEC"
-						places={podium.map((place, index) => ({
-							...place,
-							team: teams.get(season.placements[index] ?? ""),
-						}))}
-					/>
-				)}
-
-				<div className="toolbar">
-					<p>
-						<strong>
-							{decided}/{current.length}
-						</strong>{" "}
-						{stage === "regular" ? "jogos decididos." : "séries decididas."}{" "}
-						{decided === current.length
-							? stage === "regular"
-								? "Sua tabela está completa."
-								: "Sua chave está completa."
-							: stage === "playoffs" && !complete
-								? "Complete a fase de pontos primeiro."
-								: "Toque em quem vence."}
-					</p>
-					<div className="toolbar-actions">
-						<PickLegend />
-						<button
-							type="button"
-							className="btn"
-							disabled={!draft.canUndo}
-							onClick={draft.undo}
-						>
-							<Undo2 size={15} aria-hidden="true" /> Desfazer
-						</button>
-						<button
-							type="button"
-							className="btn"
-							disabled={!Object.keys(stagePicks).length}
-							onClick={reset}
-						>
-							<RotateCcw size={15} aria-hidden="true" /> Reiniciar
-						</button>
-						{stage === "regular" && complete ? (
-							<Link
-								className="btn btn-primary"
-								to="/simulacoes/lec"
-								search={{ etapa: "playoffs" }}
-							>
-								Ir para os playoffs <ArrowRight size={15} aria-hidden="true" />
-							</Link>
-						) : (
-							<button
-								type="button"
-								className="btn btn-primary"
-								disabled={
-									decided === current.length ||
-									(stage === "playoffs" && !complete)
-								}
-								onClick={simulateRest}
-							>
-								<Dices size={15} aria-hidden="true" /> Simular restantes
-							</button>
-						)}
-					</div>
-				</div>
-
-				{draft.storageError && <StorageNotice />}
-				<UnplacedNotice count={official.unplaced} />
-
-				{stage === "regular" ? (
-					<div className="lec-regular" data-panel={panel}>
-						<fieldset
-							className="tabs tabs-ruled sim-lane-tabs"
-							aria-label="Painel exibido"
-						>
-							<button
-								type="button"
-								aria-pressed={panel === "matches"}
-								onClick={() => setPanel("matches")}
-							>
-								Jogos
-							</button>
-							<button
-								type="button"
-								aria-pressed={panel === "table"}
-								onClick={() => setPanel("table")}
-							>
-								Tabela
-							</button>
-						</fieldset>
-						<section className="lec-games" aria-labelledby="lec-matches">
-							<h2 id="lec-matches" className="section-title">
-								Jogos
-							</h2>
-							<fieldset
-								className="tabs tabs-ruled lec-weeks"
-								aria-label="Semana exibida"
-							>
-								{weeks.map((name) => {
-									const open = season.regular.filter(
-										({ round, winner }) => round === name && !winner,
-									).length;
-									return (
-										<button
-											key={name}
-											ref={week === name ? revealInRow : undefined}
-											type="button"
-											aria-pressed={week === name}
-											onClick={() => setWeek(name)}
-										>
-											{name}
-											<small>{open ? `faltam ${open}` : "completa"}</small>
-										</button>
-									);
-								})}
-							</fieldset>
-							<div className="lec-matches">
-								{season.regular
-									.filter(({ round }) => round === week)
-									.map((match) => {
-										const scheduled = official.scheduled[match.key];
-										return (
-											<SeriesCard
-												key={match.key}
-												series={match}
-												label={formatMatchDate(
-													scheduled?.startTime ??
-														lecSchedule.get(match.key) ??
-														"",
-												)}
-												waiting={() => "A definir"}
-												teams={teams}
-												scheduled={scheduled}
-												onPick={(score) => pick(match.key, score)}
-											/>
-										);
-									})}
-							</div>
-							{nextWeek && (
-								<button
-									type="button"
-									className="btn lec-next"
-									onClick={() => setWeek(nextWeek)}
-								>
-									Próxima: {nextWeek}{" "}
-									<ArrowRight size={15} aria-hidden="true" />
-								</button>
-							)}
-						</section>
-						<StandingsTable standings={standings} complete={complete} />
-					</div>
+				{shared === null ? (
+					<BrokenShare id="lec" />
 				) : (
 					<>
-						{missing > 0 ? (
-							<div className="notice" role="status">
+						{stage === "playoffs" && (
+							<Places label="Pódio da LEC" places={places} />
+						)}
+
+						{shared ? (
+							<SharedToolbar
+								id="lec"
+								ownPicks={picksCount(draft.picks)}
+								onUse={() => adoptShared(sharedLecPicks(shared))}
+							/>
+						) : (
+							<div className="toolbar">
 								<p>
-									{missing === 1
-										? "Falta 1 jogo da fase de pontos."
-										: `Faltam ${missing} jogos da fase de pontos.`}{" "}
-									A chave abaixo mostra quem se enfrentaria com a tabela de
-									agora.
+									<strong>
+										{decided}/{current.length}
+									</strong>{" "}
+									{stage === "regular"
+										? "jogos decididos."
+										: "séries decididas."}{" "}
+									{decided === current.length
+										? stage === "regular"
+											? "Sua tabela está completa."
+											: "Sua chave está completa."
+										: stage === "playoffs" && !complete
+											? "Complete a fase de pontos primeiro."
+											: "Toque em quem vence."}
 								</p>
-								<button type="button" className="btn" onClick={simulateRegular}>
-									<Dices size={15} aria-hidden="true" /> Simular jogos que
-									faltam
-								</button>
+								<div className="toolbar-actions">
+									<PickLegend />
+									<ShareSimulation
+										id="lec"
+										link={linkOptions({
+											to: "/simulacoes/lec",
+											search: {
+												...(complete && { etapa: "playoffs" }),
+												palpite: shareLec(season),
+											},
+										})}
+										places={places}
+										disabled={!picksCount(picks)}
+									/>
+									<button
+										type="button"
+										className="btn"
+										disabled={!draft.canUndo}
+										onClick={draft.undo}
+									>
+										<Undo2 size={15} aria-hidden="true" /> Desfazer
+									</button>
+									<button
+										type="button"
+										className="btn"
+										disabled={!Object.keys(stagePicks).length}
+										onClick={reset}
+									>
+										<RotateCcw size={15} aria-hidden="true" /> Reiniciar
+									</button>
+									{stage === "regular" && complete ? (
+										<Link
+											className="btn btn-primary"
+											to="/simulacoes/lec"
+											search={{ etapa: "playoffs" }}
+										>
+											Ir para os playoffs{" "}
+											<ArrowRight size={15} aria-hidden="true" />
+										</Link>
+									) : (
+										<button
+											type="button"
+											className="btn btn-primary"
+											disabled={
+												decided === current.length ||
+												(stage === "playoffs" && !complete)
+											}
+											onClick={simulateRest}
+										>
+											<Dices size={15} aria-hidden="true" /> Simular restantes
+										</button>
+									)}
+								</div>
+							</div>
+						)}
+
+						{draft.storageError && <StorageNotice />}
+						<UnplacedNotice count={official.unplaced} />
+
+						{stage === "regular" ? (
+							<div className="lec-regular" data-panel={panel}>
+								<fieldset
+									className="tabs tabs-ruled sim-lane-tabs"
+									aria-label="Painel exibido"
+								>
+									<button
+										type="button"
+										aria-pressed={panel === "matches"}
+										onClick={() => setPanel("matches")}
+									>
+										Jogos
+									</button>
+									<button
+										type="button"
+										aria-pressed={panel === "table"}
+										onClick={() => setPanel("table")}
+									>
+										Tabela
+									</button>
+								</fieldset>
+								<section className="lec-games" aria-labelledby="lec-matches">
+									<h2 id="lec-matches" className="section-title">
+										Jogos
+									</h2>
+									<fieldset
+										className="tabs tabs-ruled lec-weeks"
+										aria-label="Semana exibida"
+									>
+										{weeks.map((name) => {
+											const open = season.regular.filter(
+												({ round, winner }) => round === name && !winner,
+											).length;
+											return (
+												<button
+													key={name}
+													ref={week === name ? revealInRow : undefined}
+													type="button"
+													aria-pressed={week === name}
+													onClick={() => setWeek(name)}
+												>
+													{name}
+													<small>{open ? `faltam ${open}` : "completa"}</small>
+												</button>
+											);
+										})}
+									</fieldset>
+									<div className="lec-matches">
+										{season.regular
+											.filter(({ round }) => round === week)
+											.map((match) => {
+												const scheduled = shared
+													? undefined
+													: official.scheduled[match.key];
+												return (
+													<SeriesCard
+														key={match.key}
+														series={match}
+														label={formatMatchDate(
+															scheduled?.startTime ??
+																lecSchedule.get(match.key) ??
+																"",
+														)}
+														waiting={() => "A definir"}
+														teams={teams}
+														scheduled={scheduled}
+														locked={Boolean(shared)}
+														onPick={(score) => pick(match.key, score)}
+													/>
+												);
+											})}
+									</div>
+									{nextWeek && (
+										<button
+											type="button"
+											className="btn lec-next"
+											onClick={() => setWeek(nextWeek)}
+										>
+											Próxima: {nextWeek}{" "}
+											<ArrowRight size={15} aria-hidden="true" />
+										</button>
+									)}
+								</section>
+								<StandingsTable standings={standings} complete={complete} />
 							</div>
 						) : (
-							<OpponentChoice
-								seeds={season.bracket.entrants}
-								opponent={season.opponent}
-								official={official.real.opponent !== null}
-								onChoose={(opponent) => change(setLecOpponent(state, opponent))}
-							/>
-						)}
-						<fieldset
-							className="tabs tabs-ruled sim-lane-tabs"
-							aria-label="Chave exibida"
-						>
-							{lanes.map(({ id, short }) => (
-								<button
-									key={id}
-									type="button"
-									aria-pressed={lane === id}
-									onClick={() => setLane(id)}
+							<>
+								{missing > 0 ? (
+									<div className="notice" role="status">
+										<p>
+											{missing === 1
+												? "Falta 1 jogo da fase de pontos."
+												: `Faltam ${missing} jogos da fase de pontos.`}{" "}
+											A chave abaixo mostra quem se enfrentaria com a tabela de
+											agora.
+										</p>
+										{!shared && (
+											<button
+												type="button"
+												className="btn"
+												onClick={simulateRegular}
+											>
+												<Dices size={15} aria-hidden="true" /> Simular jogos que
+												faltam
+											</button>
+										)}
+									</div>
+								) : (
+									<OpponentChoice
+										seeds={season.bracket.entrants}
+										opponent={season.opponent}
+										official={!shared && official.real.opponent !== null}
+										locked={Boolean(shared)}
+										onChoose={(opponent) =>
+											change(setLecOpponent(state, opponent))
+										}
+									/>
+								)}
+								<fieldset
+									className="tabs tabs-ruled sim-lane-tabs"
+									aria-label="Chave exibida"
 								>
-									{short}
-								</button>
-							))}
-						</fieldset>
-						{lanes.map(({ id, name, rule, brackets }) => (
-							<section
-								key={id}
-								className={`sim-lane lec-lane ${lane === id ? "is-active" : ""}`}
-								aria-labelledby={`lane-${id}`}
-							>
-								<header>
-									<h2 id={`lane-${id}`}>{name}</h2>
-									<p>{rule}</p>
-								</header>
-								<SeriesRounds
-									series={season.playoffs.filter(({ bracket }) =>
-										brackets.some((item) => item === bracket),
-									)}
-									renderCard={(match) => (
-										<SeriesCard
-											series={match}
-											label={labels[match.key] ?? match.round}
-											waiting={(side) =>
-												slotLabel(
-													season.format.series.find(
-														({ key }) => key === match.key,
-													)?.slots[side],
-												)
-											}
-											teams={teams}
-											scheduled={official.scheduled[match.key]}
-											locked={!complete}
-											onPick={(score) => pick(match.key, score)}
+									{lanes.map(({ id, short }) => (
+										<button
+											key={id}
+											type="button"
+											aria-pressed={lane === id}
+											onClick={() => setLane(id)}
+										>
+											{short}
+										</button>
+									))}
+								</fieldset>
+								{lanes.map(({ id, name, rule, brackets }) => (
+									<section
+										key={id}
+										className={`sim-lane lec-lane ${lane === id ? "is-active" : ""}`}
+										aria-labelledby={`lane-${id}`}
+									>
+										<header>
+											<h2 id={`lane-${id}`}>{name}</h2>
+											<p>{rule}</p>
+										</header>
+										<SeriesRounds
+											series={season.playoffs.filter(({ bracket }) =>
+												brackets.some((item) => item === bracket),
+											)}
+											renderCard={(match) => (
+												<SeriesCard
+													series={match}
+													label={labels[match.key] ?? match.round}
+													waiting={(side) =>
+														slotLabel(
+															season.format.series.find(
+																({ key }) => key === match.key,
+															)?.slots[side],
+														)
+													}
+													teams={teams}
+													scheduled={
+														shared ? undefined : official.scheduled[match.key]
+													}
+													locked={!complete || Boolean(shared)}
+													onPick={(score) => pick(match.key, score)}
+												/>
+											)}
 										/>
-									)}
-								/>
-							</section>
-						))}
+									</section>
+								))}
+							</>
+						)}
 					</>
 				)}
-
 				<footer className="sources">
 					<p role="status">
 						<ResultsStatus
@@ -427,11 +497,13 @@ function OpponentChoice({
 	seeds,
 	opponent,
 	official,
+	locked,
 	onChoose,
 }: {
 	seeds: readonly string[];
 	opponent: (typeof lecOpponents)[number];
 	official: boolean;
+	locked: boolean;
 	onChoose: (opponent: (typeof lecOpponents)[number]) => void;
 }) {
 	return (
@@ -445,7 +517,7 @@ function OpponentChoice({
 					<button
 						key={seed}
 						type="button"
-						disabled={official}
+						disabled={official || locked}
 						aria-pressed={opponent === seed}
 						onClick={() => onChoose(seed)}
 					>
@@ -531,7 +603,7 @@ function StandingsTable({
 			<p>
 				{started
 					? complete
-						? "Classificação final da sua simulação."
+						? "Classificação final da simulação."
 						: "Parcial. Destino se a fase terminasse agora."
 					: "Na ordem do último split até o primeiro jogo."}
 			</p>
