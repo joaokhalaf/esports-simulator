@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 
+import { revealInRow } from "@/lib/reveal";
+
 export type RoundTab = { id: string; label: string; count?: string };
 export function useRoundNavigation(preferred: string, minimumWidth: number) {
 	const ref = useRef<HTMLDivElement>(null);
@@ -42,7 +44,7 @@ export function RoundNavigation({
 }) {
 	return (
 		<div
-			className="round-tabs"
+			className="tabs tabs-ruled round-tabs"
 			role="tablist"
 			aria-label={label}
 			onKeyDown={(event) => {
@@ -79,6 +81,7 @@ export function RoundNavigation({
 					type="button"
 					role="tab"
 					key={item.id}
+					ref={active === item.id ? revealInRow : undefined}
 					id={`${id}-${item.id}`}
 					data-round={item.id}
 					aria-controls={`${id}-panel`}

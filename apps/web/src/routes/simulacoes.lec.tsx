@@ -5,7 +5,7 @@ export const Route = createFileRoute("/simulacoes/lec")({
 	component: LecPage,
 	validateSearch: (search: Record<string, unknown>): { etapa?: "playoffs" } =>
 		search.etapa === "playoffs" ? { etapa: "playoffs" } : {},
-	head: () => ({ meta: [{ title: "bracket. · Simulador LEC Winter 2027" }] }),
+	head: () => ({ meta: [{ title: "Simulador LEC Winter 2027 · bracket" }] }),
 });
 
 function LecPage() {

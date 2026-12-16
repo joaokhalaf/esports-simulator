@@ -1,0 +1,168 @@
+.lec-regular {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+	align-items: start;
+	gap: 40px;
+	padding-top: 24px;
+}
+.lec-weeks {
+	min-width: 0;
+	margin-top: 4px;
+}
+.lec-matches {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px 20px;
+	margin-top: 12px;
+}
+.lec-next {
+	margin-top: 20px;
+}
+.lec-table {
+	position: sticky;
+	top: 88px;
+}
+.lec-table table {
+	width: 100%;
+	margin-top: 12px;
+	border: 1px solid var(--line);
+	border-collapse: collapse;
+	background: var(--surface);
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+}
+.lec-table :is(th, td) {
+	padding: 0 10px;
+	text-align: center;
+	white-space: nowrap;
+}
+.lec-table thead th {
+	height: 32px;
+	color: var(--text-muted);
+	font-size: 12px;
+	font-weight: 500;
+}
+.lec-table thead th:nth-child(2) {
+	text-align: left;
+}
+.lec-table abbr {
+	text-decoration: none;
+}
+.lec-table tbody :is(th, td) {
+	height: 46px;
+	border-top: 1px solid var(--line);
+}
+.lec-table tbody td:first-child {
+	border-left: 4px solid transparent;
+	font-weight: 700;
+}
+.lec-table tr[data-zone="upper"] td:first-child {
+	border-left-color: var(--text);
+}
+.lec-table tr[data-zone="lower"] td:first-child {
+	border-left-color: var(--line-strong);
+}
+.lec-table tbody td:nth-child(3) {
+	font-weight: 700;
+}
+.lec-table tbody td:last-child {
+	font-weight: 600;
+}
+.lec-table tbody th {
+	padding-left: 4px;
+	font-weight: 650;
+	text-align: left;
+}
+.lec-team {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.lec-team > div {
+	display: grid;
+	min-width: 0;
+}
+.lec-team > div > * {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.lec-table tbody th small {
+	color: var(--text-muted);
+	font-size: 12px;
+	font-weight: 450;
+}
+.lec-table tr[data-zone="out"] :is(th, td) {
+	background: var(--surface-2);
+	color: var(--text-muted);
+}
+.lec-table tbody tr:nth-child(7) :is(th, td) {
+	border-top: 2px solid var(--text);
+}
+.lec-table > p {
+	margin-top: 10px;
+	color: var(--text-muted);
+	font-size: 13px;
+}
+.lec-opponent {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 16px;
+	margin-top: 16px;
+}
+.lec-lane .sim-rounds {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	min-width: 0;
+}
+
+@media (max-width: 1100px) {
+	.lec-regular {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.lec-table {
+		position: static;
+	}
+}
+@media (max-width: 800px) {
+	.lec-regular {
+		gap: 14px;
+		padding-top: 0;
+	}
+	.lec-regular[data-panel="matches"] .lec-table,
+	.lec-regular[data-panel="table"] .lec-games,
+	.lec-regular .section-title {
+		display: none;
+	}
+	.lec-matches {
+		--head: 40px;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.lec-next,
+	.notice .btn {
+		width: 100%;
+	}
+	.lec-table :is(th, td) {
+		padding: 0 7px;
+	}
+	.lec-table tbody :is(th, td) {
+		height: 64px;
+	}
+	.lec-table tbody th {
+		max-width: 46vw;
+	}
+	.lec-table tbody th small {
+		white-space: normal;
+	}
+	.lec-opponent .segmented {
+		width: 100%;
+		flex-direction: column;
+	}
+	.lec-opponent .segmented button + button {
+		border-top: 1px solid var(--line-strong);
+		border-left: 0;
+	}
+	.lec-lane .sim-rounds {
+		grid-template-columns: none;
+		min-width: max-content;
+	}
+}

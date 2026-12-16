@@ -8,6 +8,7 @@ import {
 	useState,
 } from "react";
 import { RoundNavigation, useRoundNavigation } from "./round-navigation";
+import { TeamLogo } from "./simulator-parts";
 import { MatchCard } from "./tournament-bracket";
 
 type RoundGroup = { id: string; label: string; matches: SimMatch[] };
@@ -135,7 +136,7 @@ function SwissRound({
 }: {
 	teams: Map<string, Team>;
 	group: ReturnType<typeof swissPools>[number];
-	renderMatch: (match: SimMatch, index: number) => ReactNode;
+	renderMatch: (match: SimMatch) => ReactNode;
 }) {
 	return (
 		<div className="swiss-pools">
@@ -147,7 +148,12 @@ function SwissRound({
 					data-record={`${pool.wins}-${pool.losses}`}
 				>
 					<header className="swiss-pool-heading">
-						<h4>{group.label}</h4>
+						<h4>
+							{pool.wins}–{pool.losses}
+						</h4>
+						<small>
+							{pool.wins === 2 || pool.losses === 2 ? "MD3" : "MD1"}
+						</small>
 						<span
 							className="swiss-record-squares"
 							role="img"
@@ -167,9 +173,6 @@ function SwissRound({
 							))}
 						</span>
 					</header>
-					<div className="swiss-pool-caption">
-						<span>{pool.wins === 2 || pool.losses === 2 ? "MD3" : "MD1"}</span>
-					</div>
 					<div className="round-column-matches">
 						{pool.arrivals.length > 0 && (
 							<section
@@ -181,7 +184,7 @@ function SwissRound({
 									const team = teams.get(teamId);
 									return (
 										<div className="swiss-advancing-team" key={teamId}>
-											{team && <img src={team.image} alt="" />}
+											<TeamLogo team={team} />
 											<strong>{team?.code}</strong>
 											<span>Adversário a definir</span>
 										</div>
@@ -227,11 +230,9 @@ export function TournamentRounds({
 		(group) => group.id === navigation.active,
 	);
 	const selected = groups.find((group) => group.id === navigation.active);
-	const renderMatch = (match: SimMatch, index: number) => (
+	const renderMatch = (match: SimMatch) => (
 		<MatchCard
 			key={`${match.id}:${match.teams.join(":")}:${match.score?.join(":")}`}
-			compact
-			index={index}
 			match={match}
 			teams={teams}
 			onPick={(score) => onPick(match, score)}
@@ -272,6 +273,7 @@ export function TournamentRounds({
 										key={group.id}
 										aria-label={group.label}
 									>
+										<h3>{group.label}</h3>
 										<SwissRound
 											group={group}
 											renderMatch={renderMatch}
@@ -329,7 +331,7 @@ function PlayInBracket({
 	renderMatch,
 }: {
 	matches: SimMatch[];
-	renderMatch: (match: SimMatch, index: number) => ReactNode;
+	renderMatch: (match: SimMatch) => ReactNode;
 }) {
 	const ref = useRef<HTMLDivElement>(null);
 	const [paths, setPaths] = useState<
@@ -419,7 +421,7 @@ function PlayInBracket({
 					className={`playin-slot playin-slot-${index}`}
 				>
 					<h3>{labels[index]}</h3>
-					{renderMatch(match, index)}
+					{renderMatch(match)}
 				</section>
 			))}
 		</div>

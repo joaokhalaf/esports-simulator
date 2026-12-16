@@ -3,5 +3,5 @@ import { WorldsSimulator } from "@/components/worlds-simulator";
 
 export const Route = createFileRoute("/simulacoes/worlds")({
 	component: WorldsSimulator,
-	head: () => ({ meta: [{ title: "bracket. · Simulador Worlds 2026" }] }),
+	head: () => ({ meta: [{ title: "Simulador Worlds 2026 · bracket" }] }),
 });

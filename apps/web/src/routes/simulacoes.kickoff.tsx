@@ -9,7 +9,7 @@ export const Route = createFileRoute("/simulacoes/kickoff")({
 	component: KickoffPage,
 	validateSearch: (search: Record<string, unknown>): { region?: "emea" } =>
 		search.region === "emea" ? { region: "emea" } : {},
-	head: () => ({ meta: [{ title: "bracket. · Simulador VCT Kickoff 2027" }] }),
+	head: () => ({ meta: [{ title: "Simulador VCT Kickoff 2027 · bracket" }] }),
 });
 
 function KickoffPage() {

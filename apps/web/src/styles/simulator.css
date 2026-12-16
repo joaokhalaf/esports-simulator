@@ -1,0 +1,266 @@
+.sim-lane-tabs {
+	display: none;
+	min-width: 0;
+}
+.sim-lane {
+	padding-block: 28px 4px;
+}
+.sim-lane + .sim-lane {
+	margin-top: 20px;
+	border-top: 1px solid var(--line);
+}
+.sim-lane > header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 2px 14px;
+	margin-bottom: 16px;
+}
+.sim-lane h2 {
+	font-size: 19px;
+	font-stretch: 108%;
+	font-weight: 750;
+	letter-spacing: -0.015em;
+}
+.sim-lane > header p {
+	color: var(--text-muted);
+	font-size: 13px;
+}
+.sim-scroll {
+	overflow-x: auto;
+	padding-bottom: 10px;
+}
+.sim-rounds {
+	--head: 28px;
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 24px;
+	min-width: 1240px;
+}
+.sim-round {
+	display: flex;
+	flex-direction: column;
+}
+.sim-round h3 {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 4px;
+	padding-bottom: 6px;
+	border-bottom: 2px solid var(--text);
+	font-size: 13px;
+	font-weight: 700;
+}
+.sim-round h3 span {
+	color: var(--text-muted);
+	font-weight: 500;
+}
+.sim-round > div {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+}
+.sim-cell {
+	position: relative;
+	display: flex;
+	flex: 1;
+	align-items: center;
+	padding-bottom: 8px;
+}
+
+/* Connectors meet the line between the two teams, below the caption. */
+.sim-round[data-link] .sim-cell::after,
+.sim-round[data-link="merge"] + .sim-round .sim-cell::before {
+	--middle: calc(50% + var(--head) / 2 - 4px);
+	--rest: calc(50% - var(--head) / 2 + 4px);
+	position: absolute;
+	width: 12px;
+	border: 0 solid var(--line-strong);
+	content: "";
+}
+.sim-round[data-link] .sim-cell::after {
+	left: 100%;
+}
+.sim-round[data-link="straight"] .sim-cell::after {
+	top: var(--middle);
+	width: 24px;
+	border-top-width: 1px;
+}
+.sim-round[data-link="merge"] .sim-cell:nth-child(odd)::after {
+	top: var(--middle);
+	bottom: calc(4px - var(--head) / 2);
+	border-top-width: 1px;
+	border-right-width: 1px;
+}
+.sim-round[data-link="merge"] .sim-cell:nth-child(even)::after {
+	top: calc(var(--head) / 2 - 4px);
+	bottom: var(--rest);
+	border-right-width: 1px;
+	border-bottom-width: 1px;
+}
+.sim-round[data-link="merge"] + .sim-round .sim-cell::before {
+	top: var(--middle);
+	right: 100%;
+	border-top-width: 1px;
+}
+
+.sim-card {
+	width: 100%;
+	min-width: 0;
+}
+.sim-card > header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	height: var(--head, 28px);
+	color: var(--text-muted);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.sim-live {
+	color: var(--loss);
+	font-weight: 700;
+}
+.sim-official {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--text);
+	font-weight: 600;
+}
+.sim-card fieldset {
+	display: flex;
+	min-width: 0;
+	height: 100%;
+}
+.sim-card fieldset button {
+	min-width: 32px;
+	border-bottom: 2px solid transparent;
+	color: var(--text-muted);
+	font-weight: 600;
+}
+.sim-card fieldset button:hover {
+	color: var(--text);
+}
+.sim-card fieldset button[aria-pressed="true"] {
+	border-bottom-color: var(--text);
+	color: var(--text);
+}
+.sim-card > div {
+	border: 1px solid var(--line-strong);
+	background: var(--surface);
+}
+.sim-team {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	height: 34px;
+	color: var(--text);
+	font-size: 13px;
+	font-weight: 650;
+	text-align: left;
+}
+.sim-team + .sim-team {
+	border-top: 1px solid var(--line);
+}
+.sim-team:focus-visible {
+	position: relative;
+	outline-offset: 0;
+}
+.sim-team:not(:disabled):hover {
+	background: var(--pick-soft);
+}
+.sim-team strong {
+	display: grid;
+	width: 32px;
+	height: 100%;
+	flex-shrink: 0;
+	place-items: center;
+	border-left: 1px solid var(--line);
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 750;
+}
+.sim-name,
+.sim-waiting {
+	flex: 1;
+	overflow: hidden;
+	padding: 0 9px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.sim-waiting {
+	color: var(--text-muted);
+	font-size: 12px;
+	font-weight: 450;
+}
+.sim-card:has([aria-pressed="true"]) .sim-team[aria-pressed="false"] {
+	color: var(--text-muted);
+}
+.sim-team[aria-pressed="true"],
+.sim-team[aria-pressed="true"]:not(:disabled):hover {
+	background: var(--pick);
+	color: var(--on-pick);
+}
+.sim-team[aria-pressed="true"] strong {
+	border-left-color: rgb(0 0 0 / 18%);
+}
+.sim-card.is-real .sim-team[aria-pressed="true"] {
+	background: var(--solid);
+	color: var(--on-solid);
+}
+.sim-card.is-real .sim-team[aria-pressed="true"] strong {
+	border-left-color: transparent;
+}
+
+@media (max-width: 800px) {
+	.sim-lane-tabs {
+		display: flex;
+		margin-top: 4px;
+	}
+	.sim-lane {
+		display: none;
+		padding-top: 16px;
+	}
+	.sim-lane + .sim-lane {
+		margin-top: 0;
+		border-top: 0;
+	}
+	.sim-lane.is-active {
+		display: block;
+	}
+	.sim-scroll {
+		margin-right: -16px;
+		padding-right: 16px;
+		scroll-snap-type: x proximity;
+	}
+	.sim-rounds {
+		--head: 40px;
+		grid-auto-columns: 74vw;
+		grid-auto-flow: column;
+		grid-template-columns: none;
+		min-width: max-content;
+	}
+	.sim-round {
+		scroll-snap-align: start;
+	}
+	.sim-team {
+		height: 46px;
+		font-size: 15px;
+	}
+	.sim-team .team-mark {
+		width: 46px;
+		height: 46px;
+	}
+	.sim-team strong {
+		width: 42px;
+		font-size: 16px;
+	}
+	.sim-card > header {
+		font-size: 13px;
+	}
+	.sim-card fieldset button {
+		min-width: 46px;
+	}
+}
