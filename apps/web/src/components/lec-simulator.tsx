@@ -21,20 +21,15 @@ import {
 import type { Score } from "@esports-simulator/api/worlds/model";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import {
-	ArrowRight,
-	ArrowUpRight,
-	Dices,
-	Lock,
-	RotateCcw,
-	Trophy,
-	Undo2,
-} from "lucide-react";
+import { ArrowRight, Dices, Lock, RotateCcw, Undo2 } from "lucide-react";
 import { useState } from "react";
+import { revealInRow } from "@/lib/reveal";
 import { usePicksDraft } from "@/lib/use-picks-draft";
 import { orpc } from "@/utils/orpc";
 import {
 	formatMatchDate,
+	PickLegend,
+	Places,
 	ResultsStatus,
 	randomScore,
 	SeriesCard,
@@ -44,9 +39,7 @@ import {
 	toastLostPicks,
 	UnplacedNotice,
 } from "./simulator-parts";
-import { SiteHeader } from "./site-header";
-import "./simulator.css";
-import "./lec-simulator.css";
+import { EventHeader } from "./site-shell";
 
 export type LecStage = "regular" | "playoffs";
 
@@ -152,57 +145,37 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 		);
 
 	return (
-		<div className="sim">
-			<SiteHeader current="simulator" />
-			<main className="sim-main">
-				<header className="sim-heading">
-					<div>
-						<p>
-							LEAGUE OF LEGENDS · {lecWinter.region} · {lecWinter.dates}
-						</p>
-						<h1>{lecWinter.name}</h1>
-					</div>
-					<nav className="sim-regions" aria-label="Etapa da LEC">
-						<Link
-							to="/simulacoes/lec"
-							search={{}}
-							activeOptions={{ exact: true }}
-						>
-							1. Fase de pontos
-						</Link>
-						<Link
-							to="/simulacoes/lec"
-							search={{ etapa: "playoffs" }}
-							activeOptions={{ exact: true }}
-						>
-							2. Playoffs
-						</Link>
-					</nav>
-				</header>
-
+		<>
+			<EventHeader id="lec" place={lecWinter.region}>
+				<nav className="tabs" aria-label="Etapa da LEC">
+					<Link
+						to="/simulacoes/lec"
+						search={{}}
+						activeOptions={{ exact: true }}
+					>
+						1. Fase de pontos
+					</Link>
+					<Link
+						to="/simulacoes/lec"
+						search={{ etapa: "playoffs" }}
+						activeOptions={{ exact: true }}
+					>
+						2. Playoffs
+					</Link>
+				</nav>
+			</EventHeader>
+			<main className="wrap">
 				{stage === "playoffs" && (
-					<ol className="sim-places" aria-label="Pódio da LEC">
-						{podium.map(({ title, detail }, index) => {
-							const team = teams.get(season.placements[index] ?? "");
-							return (
-								<li key={title} className={team ? "is-filled" : undefined}>
-									{team ? (
-										<TeamLogo key={team.id} team={team} />
-									) : (
-										<Trophy size={22} strokeWidth={1.4} aria-hidden="true" />
-									)}
-									<div>
-										<span>{title}</span>
-										<strong>{team?.name ?? "A definir"}</strong>
-										<small>{detail}</small>
-									</div>
-								</li>
-							);
-						})}
-					</ol>
+					<Places
+						label="Pódio da LEC"
+						places={podium.map((place, index) => ({
+							...place,
+							team: teams.get(season.placements[index] ?? ""),
+						}))}
+					/>
 				)}
 
-				<div className="sim-toolbar">
+				<div className="toolbar">
 					<p>
 						<strong>
 							{decided}/{current.length}
@@ -216,9 +189,11 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 								? "Complete a fase de pontos primeiro."
 								: "Toque em quem vence."}
 					</p>
-					<div>
+					<div className="toolbar-actions">
+						<PickLegend />
 						<button
 							type="button"
+							className="btn"
 							disabled={!draft.canUndo}
 							onClick={draft.undo}
 						>
@@ -226,6 +201,7 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 						</button>
 						<button
 							type="button"
+							className="btn"
 							disabled={!Object.keys(stagePicks).length}
 							onClick={reset}
 						>
@@ -233,7 +209,7 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 						</button>
 						{stage === "regular" && complete ? (
 							<Link
-								className="is-primary"
+								className="btn btn-primary"
 								to="/simulacoes/lec"
 								search={{ etapa: "playoffs" }}
 							>
@@ -242,7 +218,7 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 						) : (
 							<button
 								type="button"
-								className="is-primary"
+								className="btn btn-primary"
 								disabled={
 									decided === current.length ||
 									(stage === "playoffs" && !complete)
@@ -260,7 +236,10 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 
 				{stage === "regular" ? (
 					<div className="lec-regular" data-panel={panel}>
-						<fieldset className="sim-lane-tabs" aria-label="Painel exibido">
+						<fieldset
+							className="tabs tabs-ruled sim-lane-tabs"
+							aria-label="Painel exibido"
+						>
 							<button
 								type="button"
 								aria-pressed={panel === "matches"}
@@ -277,10 +256,13 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 							</button>
 						</fieldset>
 						<section className="lec-games" aria-labelledby="lec-matches">
-							<h2 id="lec-matches" className="lec-title">
+							<h2 id="lec-matches" className="section-title">
 								Jogos
 							</h2>
-							<fieldset className="lec-weeks" aria-label="Semana exibida">
+							<fieldset
+								className="tabs tabs-ruled lec-weeks"
+								aria-label="Semana exibida"
+							>
 								{weeks.map((name) => {
 									const open = season.regular.filter(
 										({ round, winner }) => round === name && !winner,
@@ -288,6 +270,7 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 									return (
 										<button
 											key={name}
+											ref={week === name ? revealInRow : undefined}
 											type="button"
 											aria-pressed={week === name}
 											onClick={() => setWeek(name)}
@@ -323,7 +306,7 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 							{nextWeek && (
 								<button
 									type="button"
-									className="lec-next"
+									className="btn lec-next"
 									onClick={() => setWeek(nextWeek)}
 								>
 									Próxima: {nextWeek}{" "}
@@ -336,7 +319,7 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 				) : (
 					<>
 						{missing > 0 ? (
-							<div className="sim-notice lec-locked" role="status">
+							<div className="notice" role="status">
 								<p>
 									{missing === 1
 										? "Falta 1 jogo da fase de pontos."
@@ -344,7 +327,7 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 									A chave abaixo mostra quem se enfrentaria com a tabela de
 									agora.
 								</p>
-								<button type="button" onClick={simulateRegular}>
+								<button type="button" className="btn" onClick={simulateRegular}>
 									<Dices size={15} aria-hidden="true" /> Simular jogos que
 									faltam
 								</button>
@@ -357,7 +340,10 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 								onChoose={(opponent) => change(setLecOpponent(state, opponent))}
 							/>
 						)}
-						<fieldset className="sim-lane-tabs" aria-label="Chave exibida">
+						<fieldset
+							className="tabs tabs-ruled sim-lane-tabs"
+							aria-label="Chave exibida"
+						>
 							{lanes.map(({ id, short }) => (
 								<button
 									key={id}
@@ -406,7 +392,7 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 					</>
 				)}
 
-				<footer className="sim-footer">
+				<footer className="sources">
 					<p role="status">
 						<ResultsStatus
 							loading={results.isPending}
@@ -418,18 +404,22 @@ export function LecSimulator({ stage }: { stage: LecStage }) {
 						/>
 					</p>
 					<p>
-						Projeto independente, sem vínculo com a Riot Games. Desempates e
-						chave seguem o regulamento de 2026, o último publicado:{" "}
+						Desempates e chave seguem o regulamento de 2026, o último publicado:{" "}
 						{lecWinter.sources.map(({ name, url }) => (
-							<a key={url} href={url} target="_blank" rel="noreferrer">
+							<a
+								key={url}
+								href={url}
+								target="_blank"
+								rel="noreferrer"
+								className="link"
+							>
 								{name}
-								<ArrowUpRight size={12} aria-hidden="true" />
 							</a>
 						))}
 					</p>
 				</footer>
 			</main>
-		</div>
+		</>
 	);
 }
 
@@ -450,7 +440,7 @@ function OpponentChoice({
 				<strong>{teams.get(seeds[0] ?? "")?.name}</strong> terminou em 1º e
 				escolhe quem enfrenta:
 			</p>
-			<fieldset className="sim-regions" aria-labelledby="lec-opponent">
+			<fieldset className="segmented" aria-labelledby="lec-opponent">
 				{lecOpponents.map((seed) => (
 					<button
 						key={seed}
@@ -482,7 +472,7 @@ function StandingsTable({
 	const started = standings.some(({ wins }) => wins);
 	return (
 		<section className="lec-table" aria-labelledby="lec-standings">
-			<h2 id="lec-standings" className="lec-title">
+			<h2 id="lec-standings" className="section-title">
 				Tabela
 			</h2>
 			<table>
@@ -512,10 +502,12 @@ function StandingsTable({
 							<tr key={row.team} data-zone={zone}>
 								<td>{row.position}</td>
 								<th scope="row">
-									<TeamLogo team={team} />
-									<div>
-										<span>{team?.name}</span>
-										{reason && <small>Atrás por {reason}</small>}
+									<div className="lec-team">
+										<TeamLogo team={team} />
+										<div>
+											<span>{team?.name}</span>
+											{reason && <small>Atrás por {reason}</small>}
+										</div>
 									</div>
 								</th>
 								<td>

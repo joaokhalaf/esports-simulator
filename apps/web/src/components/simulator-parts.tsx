@@ -36,7 +36,7 @@ export function toastLostPicks(count: number, restore: () => void) {
 
 export function StorageNotice() {
 	return (
-		<p role="alert" className="sim-notice">
+		<p role="alert" className="notice">
 			Não foi possível salvar neste navegador. Seus palpites continuam valendo
 			até você fechar a página.
 		</p>
@@ -46,7 +46,7 @@ export function StorageNotice() {
 export function UnplacedNotice({ count }: { count: number }) {
 	if (!count) return null;
 	return (
-		<p role="status" className="sim-notice">
+		<p role="status" className="notice">
 			{count === 1
 				? "1 resultado oficial ainda não aparece na chave."
 				: `${count} resultados oficiais ainda não aparecem na chave.`}{" "}
@@ -83,11 +83,16 @@ export function ResultsStatus({
 export function TeamLogo({ team }: { team: SimulatorTeam | undefined }) {
 	const [failed, setFailed] = useState(false);
 	return (
-		<span className="sim-logo" aria-hidden="true">
+		<span
+			className={team ? "team-mark" : "team-mark is-empty"}
+			aria-hidden="true"
+		>
 			{team?.image && !failed ? (
 				<img src={team.image} alt="" onError={() => setFailed(true)} />
+			) : team ? (
+				team.code.slice(0, team.code.length > 4 ? 2 : 4)
 			) : (
-				<Shield size={18} strokeWidth={1.4} />
+				<Shield size={17} strokeWidth={1.5} />
 			)}
 		</span>
 	);
@@ -171,38 +176,18 @@ export function SeriesCard({
 			className={`sim-card ${real ? "is-real" : ""}`}
 			aria-label={`${label}: ${names.join(" contra ")}`}
 		>
-			{series.teams.map((id, side) => {
-				const team = teams.get(id ?? "");
-				const chosen = won === side;
-				return (
-					<button
-						key={side === 0 ? "first" : "second"}
-						type="button"
-						className="sim-team"
-						disabled={!ready || real}
-						aria-pressed={chosen}
-						aria-label={`${names[side]} vence`}
-						onClick={() => onPick(chosen ? null : scoreFor(side, 0))}
-					>
-						{team && <TeamLogo key={team.image} team={team} />}
-						<span
-							title={names[side]}
-							className={team ? "sim-name" : "sim-waiting"}
-						>
-							{names[side]}
-						</span>
-						<strong>{series.score?.[side] ?? ""}</strong>
-					</button>
-				);
-			})}
-			<footer>
-				<span>
-					{scheduled?.state === "inProgress"
-						? `Ao vivo · ${scheduled.score.join("–")}`
-						: scheduled && !series.score
+			<header>
+				{scheduled?.state === "inProgress" ? (
+					<span className="sim-live">
+						Ao vivo · {scheduled.score.join("–")}
+					</span>
+				) : (
+					<span>
+						{scheduled && !series.score
 							? formatMatchDate(scheduled.startTime)
 							: label}
-				</span>
+					</span>
+				)}
 				{real ? (
 					<span className="sim-official">
 						<Lock size={11} aria-hidden="true" /> Oficial
@@ -223,7 +208,71 @@ export function SeriesCard({
 							))}
 					</fieldset>
 				)}
-			</footer>
+			</header>
+			<div>
+				{series.teams.map((id, side) => {
+					const team = teams.get(id ?? "");
+					const chosen = won === side;
+					return (
+						<button
+							key={side === 0 ? "first" : "second"}
+							type="button"
+							className="sim-team"
+							disabled={!ready || real}
+							aria-pressed={chosen}
+							aria-label={`${names[side]} vence`}
+							onClick={() => onPick(chosen ? null : scoreFor(side, 0))}
+						>
+							{team && <TeamLogo key={team.image} team={team} />}
+							<span
+								title={names[side]}
+								className={team ? "sim-name" : "sim-waiting"}
+							>
+								{names[side]}
+							</span>
+							<strong>{series.score?.[side] ?? ""}</strong>
+						</button>
+					);
+				})}
+			</div>
 		</article>
+	);
+}
+
+export function Places({
+	label,
+	places,
+}: {
+	label: string;
+	places: readonly {
+		title: string;
+		detail: string;
+		team: SimulatorTeam | undefined;
+	}[];
+}) {
+	return (
+		<section className="places">
+			<ol aria-label={label}>
+				{places.map(({ title, detail, team }) => (
+					<li key={title} className={team ? "is-filled" : "is-open"}>
+						<TeamLogo key={team?.image} team={team} />
+						<div>
+							<span>{title}</span>
+							<strong title={team?.name}>{team?.name ?? "A definir"}</strong>
+							<small>{detail}</small>
+						</div>
+					</li>
+				))}
+			</ol>
+		</section>
+	);
+}
+
+export function PickLegend() {
+	return (
+		<p className="legend">
+			<span className="is-pick">Seu palpite</span>
+			<span className="is-official">Resultado oficial</span>
+		</p>
 	);
 }

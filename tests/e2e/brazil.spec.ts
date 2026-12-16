@@ -6,7 +6,8 @@ test("Brazil is reachable from home and calendar; confirmed results are not edit
 	page,
 }) => {
 	await page.goto("/");
-	await page.getByRole("link", { name: /^Planeje sua torcida/ }).click();
+	await page.getByRole("button", { name: "Valorant", exact: true }).click();
+	await page.getByRole("link", { name: "Calendário completo" }).click();
 	await page
 		.getByRole("link", { name: "Simular qualificatório brasileiro" })
 		.click();
@@ -55,7 +56,7 @@ test("Brazil Swiss and playoffs finish, persist, and undo without changing real 
 		name: "Etapas do qualificatório brasileiro",
 	});
 	const fill = page.getByRole("button", { name: "Simular etapa", exact: true });
-	const slots = page.getByRole("region", { name: "Vagas brasileiras" });
+	const slots = page.getByRole("list", { name: "Vagas brasileiras" });
 	await expect(slots.getByText("A definir", { exact: true })).toHaveCount(2);
 	await fill.click();
 	await expect(
@@ -64,13 +65,13 @@ test("Brazil Swiss and playoffs finish, persist, and undo without changing real 
 	await stages.getByRole("button", { name: "Playoffs", exact: true }).click();
 	await fill.click();
 	await expect(slots.getByText("A definir", { exact: true })).toHaveCount(0);
-	const champion = await slots.locator("p.text-xl").first().textContent();
+	const champion = await slots.locator("strong").first().textContent();
 	await page.getByRole("button", { name: "Desfazer", exact: true }).click();
 	await expect(slots.getByText("A definir", { exact: true })).toHaveCount(2);
 	await fill.click();
 	await page.reload();
 	await expect(slots.getByText("A definir", { exact: true })).toHaveCount(0);
-	await expect(slots.locator("p.text-xl").first()).toHaveText(champion ?? "");
+	await expect(slots.locator("strong").first()).toHaveText(champion ?? "");
 	await page
 		.getByRole("button", { name: "Reiniciar simulação", exact: true })
 		.click();

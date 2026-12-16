@@ -15,6 +15,7 @@
 	"dependencies": {
 		"@esports-simulator/api": "workspace:*",
 		"@esports-simulator/ui": "workspace:*",
+		"@fontsource-variable/archivo": "^5.3.1",
 		"@orpc/client": "catalog:",
 		"@orpc/server": "catalog:",
 		"@orpc/tanstack-query": "^1.15.6",

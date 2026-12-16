@@ -5,11 +5,11 @@ test("home filters tournaments, handles no results and links to official sources
 }) => {
 	await page.goto("/");
 	await expect(page.getByRole("heading", { level: 1 })).toContainText(
-		"O próximo capítulo",
+		"Simule os campeonatos de LoL e Valorant",
 	);
 	const search = page.getByRole("textbox", { name: "Buscar campeonato" });
 	await page
-		.getByRole("button", { name: "L League of Legends", exact: true })
+		.getByRole("button", { name: "League of Legends", exact: true })
 		.click();
 	await search.fill("CBLOL");
 	await expect(page.locator(".home-event")).toHaveCount(1);
@@ -22,7 +22,7 @@ test("home filters tournaments, handles no results and links to official sources
 	await expect(page.getByText("Nenhum campeonato encontrado")).toBeVisible();
 	await page.getByRole("button", { name: "Limpar filtros" }).click();
 	await expect(search).toHaveValue("");
-	await page.getByRole("button", { name: "V VALORANT", exact: true }).click();
+	await page.getByRole("button", { name: "Valorant", exact: true }).click();
 	await page.getByRole("combobox", { name: "Região" }).selectOption("Américas");
 	await expect(page.locator(".home-event")).toHaveCount(1);
 	await expect(page.locator(".home-event")).toContainText("Kickoff Americas");
@@ -31,11 +31,8 @@ test("home filters tournaments, handles no results and links to official sources
 		page.getByRole("heading", { level: 1, name: "VCT Americas Kickoff 2027" }),
 	).toBeVisible();
 	await page.goBack();
-	await page
-		.getByRole("link", {
-			name: "Planeje sua torcida Explore o calendário completo",
-		})
-		.click();
+	await page.getByRole("button", { name: "Valorant", exact: true }).click();
+	await page.getByRole("link", { name: "Calendário completo" }).click();
 	await expect(page).toHaveURL(/\/calendario\?game=valorant$/);
 });
 
@@ -50,10 +47,49 @@ test("mobile home fits the screen and preserves access to the Worlds simulator",
 		),
 	).toBe(true);
 	await page
-		.getByRole("link", { name: "Abrir simulador", exact: true })
+		.getByRole("main")
+		.getByRole("link", { name: /^Worlds 2026/ })
 		.click();
 	await expect(page).toHaveURL(/\/simulacoes\/worlds$/);
 	await expect(
 		page.getByRole("button", { name: "Fase suíça", exact: true }),
 	).toBeVisible();
+});
+
+test("every page keeps the championship strip and the home resumes saved picks", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto("/simulacoes/kickoff");
+	await page.getByRole("button", { name: "LEVIATÁN vence" }).first().click();
+	const strip = page.getByRole("navigation", { name: "Simuladores" });
+	for (const name of [
+		"LEC Winter",
+		"Kickoff EMEA",
+		"Qualificatório BR",
+		"Classificatórias",
+		"Worlds 2026",
+	]) {
+		await strip.getByRole("link", { name, exact: true }).click();
+		const current = strip.locator('[aria-current="page"]');
+		await expect(current).toHaveText(name);
+		await expect(current).toBeInViewport({ ratio: 0.9 });
+	}
+	await page.getByRole("link", { name: "bracket", exact: true }).click();
+	await expect(
+		page.getByRole("main").getByRole("link", { name: /^VCT Americas Kickoff/ }),
+	).toContainText("Continuar · 1");
+});
+
+test("the theme toggle switches and survives a reload", async ({ page }) => {
+	await page.goto("/");
+	const html = page.locator("html");
+	const wasDark = await html.evaluate((node) =>
+		node.classList.contains("dark"),
+	);
+	await page.getByRole("button", { name: "Alternar tema" }).click();
+	const expected = wasDark ? /light/ : /dark/;
+	await expect(html).toHaveClass(expected);
+	await page.reload();
+	await expect(html).toHaveClass(expected);
 });

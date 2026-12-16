@@ -6,6 +6,7 @@ import {
 	Outlet,
 } from "@tanstack/react-router";
 
+import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import { ThemeProvider } from "@/components/theme-provider";
 import type { orpc } from "@/utils/orpc";
 
@@ -21,18 +22,19 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
 	head: () => ({
 		meta: [
 			{
-				title: "bracket. · Próximos campeonatos",
+				title: "bracket · Simulador de campeonatos de LoL e Valorant",
 			},
 			{
 				name: "description",
 				content:
-					"Explore os próximos campeonatos de LoL e VALORANT, consulte o calendário e simule seus resultados.",
+					"Escolha quem vence e veja a tabela e a chave mudarem. LEC, VCT Kickoff, Worlds e classificatórias.",
 			},
 		],
 		links: [
 			{
 				rel: "icon",
-				href: "/favicon.ico",
+				type: "image/svg+xml",
+				href: "/favicon.svg",
 			},
 		],
 	}),
@@ -49,8 +51,12 @@ function RootComponent() {
 				disableTransitionOnChange
 				storageKey="bracket-theme"
 			>
-				<div className="min-h-svh">
-					<Outlet />
+				<div className="flex min-h-svh flex-col">
+					<SiteHeader />
+					<div className="flex-1">
+						<Outlet />
+					</div>
+					<SiteFooter />
 				</div>
 				<Toaster richColors />
 			</ThemeProvider>
