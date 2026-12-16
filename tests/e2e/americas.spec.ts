@@ -19,7 +19,7 @@ test("Valorant qualifiers are reachable from the calendar and the four spots per
 	});
 	const stages = page.getByRole("navigation", { name: "Fases da região" });
 	const fill = page.getByRole("button", { name: "Simular etapa" });
-	const slots = page.getByRole("region", { name: "Vagas no Kickoff" });
+	const slots = page.getByRole("list", { name: "Vagas no Kickoff" });
 	for (const region of [
 		"Brasil",
 		"América do Norte",

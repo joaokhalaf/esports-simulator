@@ -83,3 +83,18 @@ export function validateVctSnapshot(input: unknown): VctSnapshot {
 	}
 	return snapshot;
 }
+
+export function vctPollInterval(now: Date) {
+	return now.getTime() >= Date.parse("2026-11-05T00:00:00Z") &&
+		now.getTime() <= Date.parse("2026-12-07T00:00:00Z")
+		? 5 * 60_000
+		: 24 * 60 * 60_000;
+}
+
+const collectionGrace = 15 * 60_000;
+export function vctIsStale(collectedAt: string, now = new Date()) {
+	return (
+		now.getTime() - Date.parse(collectedAt) >
+		vctPollInterval(now) + collectionGrace
+	);
+}

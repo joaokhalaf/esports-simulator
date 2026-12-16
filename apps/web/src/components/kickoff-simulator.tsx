@@ -14,22 +14,22 @@ import { kickoffPollInterval } from "@esports-simulator/api/vct/kickoff-schedule
 import type { Score } from "@esports-simulator/api/worlds/model";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Dices, RotateCcw, Trophy, Undo2 } from "lucide-react";
+import { Dices, RotateCcw, Undo2 } from "lucide-react";
 import { useState } from "react";
 import { usePicksDraft } from "@/lib/use-picks-draft";
 import { orpc } from "@/utils/orpc";
 import {
+	PickLegend,
+	Places,
 	ResultsStatus,
 	randomScore,
 	SeriesCard,
 	SeriesRounds,
 	StorageNotice,
-	TeamLogo,
 	toastLostPicks,
 	UnplacedNotice,
 } from "./simulator-parts";
-import { SiteHeader } from "./site-header";
-import "./simulator.css";
+import { EventHeader } from "./site-shell";
 
 const lanes = [
 	{
@@ -128,55 +128,35 @@ export function KickoffSimulator({
 	}
 
 	return (
-		<div className="sim">
-			<SiteHeader current="simulator" />
-			<main className="sim-main">
-				<header className="sim-heading">
-					<div>
-						<p>
-							VALORANT · {info.city} · {info.dates}
-						</p>
-						<h1>{info.name}</h1>
-					</div>
-					<nav className="sim-regions" aria-label="Região do Kickoff">
-						<Link
-							to="/simulacoes/kickoff"
-							search={{}}
-							activeOptions={{ exact: true }}
-						>
-							Americas
-						</Link>
-						<Link
-							to="/simulacoes/kickoff"
-							search={{ region: "emea" }}
-							activeOptions={{ exact: true }}
-						>
-							EMEA
-						</Link>
-					</nav>
-				</header>
+		<>
+			<EventHeader id={`kickoff-${region}`} place={info.city}>
+				<nav className="tabs" aria-label="Região do Kickoff">
+					<Link
+						to="/simulacoes/kickoff"
+						search={{}}
+						activeOptions={{ exact: true }}
+					>
+						Americas
+					</Link>
+					<Link
+						to="/simulacoes/kickoff"
+						search={{ region: "emea" }}
+						activeOptions={{ exact: true }}
+					>
+						EMEA
+					</Link>
+				</nav>
+			</EventHeader>
+			<main className="wrap">
+				<Places
+					label="Vagas no Masters Seul"
+					places={prizes.map((prize, index) => ({
+						...prize,
+						team: teams.get(placements[index] ?? ""),
+					}))}
+				/>
 
-				<ol className="sim-places" aria-label="Vagas no Masters Seul">
-					{prizes.map(({ title, detail }, index) => {
-						const team = teams.get(placements[index] ?? "");
-						return (
-							<li key={title} className={team ? "is-filled" : undefined}>
-								{team ? (
-									<TeamLogo team={team} />
-								) : (
-									<Trophy size={22} strokeWidth={1.4} aria-hidden="true" />
-								)}
-								<div>
-									<span>{title}</span>
-									<strong>{team?.name ?? "A definir"}</strong>
-									<small>{detail}</small>
-								</div>
-							</li>
-						);
-					})}
-				</ol>
-
-				<div className="sim-toolbar">
+				<div className="toolbar">
 					<p>
 						<strong>
 							{decided}/{series.length}
@@ -186,9 +166,11 @@ export function KickoffSimulator({
 							? "Sua chave está completa."
 							: "Toque em quem vence."}
 					</p>
-					<div>
+					<div className="toolbar-actions">
+						<PickLegend />
 						<button
 							type="button"
+							className="btn"
 							disabled={!draft.canUndo}
 							onClick={draft.undo}
 						>
@@ -196,6 +178,7 @@ export function KickoffSimulator({
 						</button>
 						<button
 							type="button"
+							className="btn"
 							disabled={!Object.keys(picks).length}
 							onClick={() => draft.change({}, picks)}
 						>
@@ -203,7 +186,7 @@ export function KickoffSimulator({
 						</button>
 						<button
 							type="button"
-							className="is-primary"
+							className="btn btn-primary"
 							disabled={decided === series.length}
 							onClick={simulateRest}
 						>
@@ -215,7 +198,10 @@ export function KickoffSimulator({
 				{draft.storageError && <StorageNotice />}
 				<UnplacedNotice count={official.unplaced} />
 
-				<fieldset className="sim-lane-tabs" aria-label="Chave exibida">
+				<fieldset
+					className="tabs tabs-ruled sim-lane-tabs"
+					aria-label="Chave exibida"
+				>
 					{lanes.map(({ id, short }) => (
 						<button
 							key={id}
@@ -259,7 +245,7 @@ export function KickoffSimulator({
 					);
 				})}
 
-				<footer className="sim-footer">
+				<footer className="sources">
 					<p role="status">
 						<ResultsStatus
 							loading={results.isPending}
@@ -271,17 +257,21 @@ export function KickoffSimulator({
 						/>
 					</p>
 					<p>
-						Projeto independente, sem vínculo com a Riot Games. Formato e
-						sorteio:{" "}
+						Formato e sorteio:{" "}
 						{info.sources.map((source) => (
-							<a key={source} href={source} target="_blank" rel="noreferrer">
+							<a
+								key={source}
+								href={source}
+								target="_blank"
+								rel="noreferrer"
+								className="link"
+							>
 								{new URL(source).hostname.replace("www.", "")}
-								<ArrowUpRight size={12} aria-hidden="true" />
 							</a>
 						))}
 					</p>
 				</footer>
 			</main>
-		</div>
+		</>
 	);
 }

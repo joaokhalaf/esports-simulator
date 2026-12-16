@@ -165,10 +165,11 @@ test("reference layout supports connected playoffs, inline score editing and und
 	await page.setViewportSize({ width: 1366, height: 768 });
 	await page.goto("/simulacoes/worlds");
 	await expect(
-		page.locator(".championship-sidebar .sidebar-header"),
-	).toBeVisible();
+		page
+			.getByRole("navigation", { name: "Simuladores" })
+			.locator('[aria-current="page"]'),
+	).toHaveText("Worlds 2026");
 	await expect(page.getByText("PT-BR", { exact: true })).toHaveCount(0);
-	await expect(page.locator(".app-header")).toHaveCount(0);
 	await expect
 		.poll(async () =>
 			page.locator(".simulation-actions").evaluate((actions) => {
@@ -176,7 +177,7 @@ test("reference layout supports connected playoffs, inline score editing and und
 					.querySelector(".scenario-count")
 					?.getBoundingClientRect();
 				const button = actions
-					.querySelector(".outline-button")
+					.querySelector(".btn-primary")
 					?.getBoundingClientRect();
 				return count && button
 					? Math.abs(
@@ -243,7 +244,7 @@ test("reference layout supports connected playoffs, inline score editing and und
 	]);
 });
 
-test("mobile contains the bracket scroll and the championship catalog works", async ({
+test("mobile contains the bracket scroll and old shared links open the home", async ({
 	page,
 }, testInfo) => {
 	await page.setViewportSize({ width: 390, height: 844 });
@@ -271,14 +272,6 @@ test("mobile contains the bracket scroll and the championship catalog works", as
 		path: testInfo.outputPath("mobile.png"),
 		fullPage: true,
 	});
-	await expect(
-		page.getByRole("textbox", { name: "Buscar campeonato" }),
-	).toHaveCount(0);
-	await expect(page.locator(".championship-item")).toHaveCount(7);
-	await page.getByRole("tab", { name: "Valorant", exact: true }).click();
-	await expect(
-		page.getByRole("heading", { name: "VCT Kickoff 2027" }),
-	).toBeVisible();
 	await page.goto("/?scenario=00000000-0000-4000-8000-000000000000");
 	await expect(
 		page.getByRole("heading", { name: "Worlds 2026", exact: true }),
@@ -297,14 +290,9 @@ test("round tabs preserve choices and show both Play-In brackets when they fit",
 	).toHaveAttribute("aria-selected", "true");
 	await expect(page.locator(".round-column")).toHaveCount(5);
 	await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
-	await expect
-		.poll(async () =>
-			page.locator(".championship-sidebar").evaluate((sidebar) => {
-				const bounds = sidebar.getBoundingClientRect();
-				return bounds.top <= 1 && bounds.bottom >= innerHeight - 1;
-			}),
-		)
-		.toBe(true);
+	await expect(
+		page.getByRole("region", { name: "Controles da simulação" }),
+	).toBeInViewport({ ratio: 1 });
 	await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
 
 	await expect(page.locator(".swiss-board .match-card")).toHaveCount(33);

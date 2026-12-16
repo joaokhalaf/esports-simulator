@@ -1,31 +1,19 @@
 import type { SimMatch } from "@esports-simulator/api/worlds/engine";
 import type { Score, Team } from "@esports-simulator/api/worlds/model";
-import { ArrowRight, CircleCheck, Shield, Trophy } from "lucide-react";
+import { Lock } from "lucide-react";
 import { useId, useState } from "react";
 import { RoundNavigation, useRoundNavigation } from "./round-navigation";
-
-const regions: Record<string, string> = {
-	kr: "Coreia",
-	cn: "China",
-	emea: "Europa",
-	na: "América do Norte",
-	pac: "Ásia-Pacífico",
-	br: "Brasil",
-};
+import { TeamLogo } from "./simulator-parts";
 
 export function MatchCard({
 	match,
 	teams,
 	onPick,
-	compact = false,
-	index,
 	placeholders,
 }: {
 	match: Pick<SimMatch, "teams" | "bestOf" | "score" | "origin">;
 	teams: Map<string, Team>;
 	onPick: (score: Score | null) => void;
-	compact?: boolean;
-	index?: number;
 	placeholders?: [string, string];
 }) {
 	const target = Math.ceil(match.bestOf / 2);
@@ -49,16 +37,9 @@ export function MatchCard({
 	}
 	return (
 		<article
-			className={`match-card ${match.origin === "simulated" ? "is-simulated" : ""} ${editing ? "is-editing" : ""} ${compact ? "compact-match" : ""}`}
+			className={`match-card ${match.origin === "simulated" ? "is-simulated" : ""} ${editing ? "is-editing" : ""}`}
 			aria-label={`Confronto ${teams.get(match.teams[0] ?? "")?.code ?? "a definir"} contra ${teams.get(match.teams[1] ?? "")?.code ?? "a definir"}`}
 		>
-			{editing && (
-				<p className="pick-prompt">
-					{compact && index !== undefined
-						? `Confronto ${String(index + 1).padStart(2, "0")}`
-						: "Escolha quem avança"}
-				</p>
-			)}
 			<div className="match-rows">
 				{([0, 1] as const).map((index) => {
 					const team = teams.get(match.teams[index] ?? "");
@@ -73,52 +54,18 @@ export function MatchCard({
 							aria-label={`Escolher ${team?.code ?? "equipe a definir"}`}
 							aria-pressed={selected}
 						>
-							<span
-								className={`team-logo ${team && !team.image ? "logo-failed" : ""} ${team && ["G2", "DK", "TSW"].includes(team.code) ? "logo-monochrome" : ""}`}
-							>
-								{team ? (
-									<>
-										<span className="team-monogram">
-											{team.code.slice(0, 2)}
-										</span>
-										{team.image && (
-											<img
-												src={team.image}
-												alt=""
-												onError={(e) => {
-													e.currentTarget.style.display = "none";
-													e.currentTarget.parentElement?.classList.add(
-														"logo-failed",
-													);
-												}}
-											/>
-										)}
-									</>
-								) : (
-									<Shield size={26} strokeWidth={1.3} />
-								)}
-							</span>
+							{team?.image && <TeamLogo key={team.image} team={team} />}
 							<span className="team-details" title={team?.name}>
-								<span className="team-code">
+								<span className={team ? "team-code" : "team-waiting"}>
 									{team?.code ?? placeholders?.[index] ?? "A definir"}
 								</span>
-								{team && (
-									<small className="team-region">
-										{regions[team.region] ?? team.region}
-									</small>
-								)}
+								{team && team.name !== team.code && <small>{team.name}</small>}
 							</span>
-							{editing && (
-								<span
-									className={`pick-indicator ${selected ? "selected" : ""}`}
-									aria-hidden="true"
-								/>
-							)}
-							{winner === index && !editing && (
-								<CircleCheck size={16} className="winner-check" />
+							{locked && winner === index && (
+								<Lock size={12} aria-hidden="true" />
 							)}
 							<strong className="match-score">
-								{match.score?.[index] ?? "-"}
+								{match.score?.[index] ?? ""}
 							</strong>
 						</button>
 					);
@@ -143,7 +90,6 @@ export function MatchCard({
 					</fieldset>
 					<button type="button" className="confirm-pick" onClick={confirm}>
 						Confirmar
-						<ArrowRight size={14} />
 					</button>
 					<button
 						type="button"
@@ -158,13 +104,13 @@ export function MatchCard({
 				</div>
 			)}
 			{!editing && (
-				<span className="match-state">
+				<span className="sr-only">
 					{locked
 						? "Resultado real"
 						: match.score
-							? "Definido"
+							? "Seu palpite"
 							: ready
-								? "Clique em uma equipe"
+								? "Aberta para palpite"
 								: "Aguardando classificação"}
 				</span>
 			)}
@@ -233,24 +179,14 @@ export function TournamentBracket({
 								key={column.phase}
 							>
 								<div className="bracket-stage-heading">
-									<h2>
-										<span className="stage-index">
-											{String(columns.indexOf(column) + 1).padStart(2, "0")}
-										</span>
-										{column.name}
-									</h2>
-									{column.phase !== "final" && <span>MD5</span>}
+									<h2>{column.name}</h2>
+									<span>MD5</span>
 								</div>
 								<div className="bracket-stage-matches">
 									{column.phase === "final" && (
-										<div className="champion-heading">
-											<Trophy size={30} strokeWidth={1.1} />
-											<span>
-												{champion
-													? `${champion.code} · Seu campeão`
-													: "Seu campeão"}
-											</span>
-										</div>
+										<p className="champion-heading">
+											Campeão: <strong>{champion?.name ?? "A definir"}</strong>
+										</p>
 									)}
 									{matches
 										.filter((match) => match.phase === column.phase)
@@ -258,8 +194,6 @@ export function TournamentBracket({
 											<div className="bracket-slot" key={match.id}>
 												<MatchCard
 													key={`${match.id}:${match.teams.join(":")}:${match.score?.join(":")}`}
-													compact
-													index={index}
 													placeholders={
 														column.phase === "semi"
 															? ([0, 1].map((side) => {
@@ -285,14 +219,14 @@ export function TournamentBracket({
 								{navigation.active === "all" && column.phase !== "final" && (
 									<svg
 										className="bracket-connectors"
-										viewBox="0 0 64 472"
+										viewBox="0 0 32 800"
 										preserveAspectRatio="none"
 										aria-hidden="true"
 									>
 										{column.phase === "quarter" ? (
-											<path d="M0 43 H32 V102 H64 M0 161 H32 V102 M0 279 H32 V338 H64 M0 397 H32 V338" />
+											<path d="M0 100 H16 V300 H0 M16 200 H32 M0 500 H16 V700 H0 M16 600 H32" />
 										) : (
-											<path d="M0 102 H32 V220 H64 M0 338 H32 V220" />
+											<path d="M0 200 H16 V600 H0 M16 400 H32" />
 										)}
 									</svg>
 								)}

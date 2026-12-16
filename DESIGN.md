@@ -1,6 +1,6 @@
-# bracket. · guia de design
+# bracket · guia de design
 
-Registro do que já existe no código em 15/12/2026. O que aparece como "(assumido)" ainda não foi confirmado.
+Registro do que existe no código em 16/12/2026. O que aparece como "(assumido)" ainda não foi confirmado.
 
 ## Product
 
@@ -12,15 +12,25 @@ Jogadores e fãs brasileiros. Português do Brasil, frases curtas. Termos do cen
 
 ## Mood
 
-Escuro, competitivo e limpo (assumido, a partir do redesign). Segue o tema do sistema: claro e escuro.
+Tabela de campeonato impressa, marcada com caneta marca-texto. Denso, direto, sem enfeite. Claro e escuro seguem o sistema, com botão para trocar.
 
 ## Brand
 
-Design system source: `apps/web/src/theme.css` (tokens) e `apps/web/src/index.css` (peças). Marca: "bracket." com troféu. Destaque ciano, fonte Inter.
+- Design system source: `apps/web/src/styles/`. `theme.css` tem os tokens, `site.css` as peças comuns (cabeçalho, abas, botões, vagas, tabela), `simulator.css` a chave de um toque, `worlds.css` o card com confirmação, as classificatórias e o calendário.
+- Marca: "bracket" com o desenho de uma chave em amarelo.
+- **Amarelo (`--pick`) significa só uma coisa: escolha da pessoa.** Palpite, progresso salvo, campeão da simulação e onde ela está no menu. Nunca enfeite.
+- Preto cheio (`--solid`, branco no escuro) é resultado oficial, com cadeado. Também é o botão principal e o filtro ativo.
+- O resto é neutro. As outras cores vêm dos logos, sempre sobre quadrado preto, porque os arquivos oficiais são feitos para fundo escuro.
+- Fonte: Archivo variável, servida pelo próprio site. Títulos largos e pesados (`font-stretch` 108 a 118%), números tabulares.
+- Linhas finas, cantos retos ou de 4px, sombra só em menu flutuante.
 
 ## References
 
-A confirmar. A evitar: cara de portal de notícias.
+- VLR.gg: pegar a densidade e o card de chave em linhas; evitar o texto minúsculo.
+- FotMob: pegar o cabeçalho único do campeonato com abas; evitar os cards arredondados.
+- Strafe: pegar a faixa de campeonatos sempre visível.
+- LoL Esports e VCT: pegar logos e datas como protagonistas; evitar banners.
+- Evitar sempre: slogan, troféu decorativo, rótulo em maiúsculas espaçadas, brilho ciano em azul-marinho, confete, cara de portal de notícias.
 
 ## Constraints
 
@@ -40,8 +50,14 @@ A confirmar. A evitar: cara de portal de notícias.
 - 2026-12-16 — Playoffs da LEC só aceitam palpite com os 45 jogos decididos; antes, a chave mostra a projeção da tabela de agora.
 - 2026-12-16 — A tabela da LEC diz qual critério deixou o time atrás, para o desempate não parecer erro.
 - 2026-12-16 — Card de série, escudo, avisos e rascunho viram peças comuns (`simulator-parts.tsx`, `simulator.css`) para os próximos campeonatos.
+- 2026-12-16 — Redesign completo a pedido do dono do projeto, que achou o visual anterior genérico. Direção: tabela impressa com marca-texto amarelo. As decisões de 15/12 sobre fluxo continuam; as visuais foram substituídas.
+- 2026-12-16 — Todas as páginas usam a mesma casca: faixa de campeonatos, cabeçalho do campeonato com abas e barra de ações. A barra lateral do Worlds saiu.
+- 2026-12-16 — A home mostra primeiro os campeonatos abertos, com os times, e o botão vira "Continuar" quando há palpites salvos. Substitui abrir em Valorant.
+- 2026-12-16 — `lib/championships.ts` é a lista única de simuladores. Campeonato novo entra ali e aparece na faixa, na home e no cabeçalho.
+- 2026-12-16 — Confete e halo do campeão deram lugar a uma faixa amarela com o nome do time.
+- 2026-12-16 — Qualificatório brasileiro abre no resultado oficial, travado, quando o torneio termina. "Do início" guarda os palpites; quem já tem palpites salvos abre neles.
 
 ## Open questions
 
 - O regulamento da LEC 2027 ainda não saiu. Desempates e chave seguem o de 2026.
-- Referências visuais.
+- O card do Worlds e das classificatórias ainda pede confirmação do placar; Kickoff e LEC resolvem em um toque. Unificar?

@@ -1,0 +1,458 @@
+{
+	"id": "vlr-br-fac7fc781c6ae2bf156e0dfb81c0b1a77c1e4e0ab078b89c74172a2cbd7aae74",
+	"collectedAt": "2026-12-16T04:05:14.590Z",
+	"events": [
+		{
+			"id": 3187,
+			"count": 0
+		},
+		{
+			"id": 3183,
+			"count": 34
+		}
+	],
+	"matches": [
+		{
+			"id": "vlr-791701",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/791701/fluxo-w7m-vs-0-intelecto-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r1-0-0",
+			"teams": ["Fluxo W7M", "0 intelecto"],
+			"stage": "Swiss Stage",
+			"round": "Round 1 (0-0)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 0]
+			}
+		},
+		{
+			"id": "vlr-791702",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/791702/2game-esports-vs-master-bank-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r1",
+			"teams": ["2Game Esports", "Master Bank"],
+			"stage": "Swiss Stage",
+			"round": "Round 1 (0-0)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 0]
+			}
+		},
+		{
+			"id": "vlr-791703",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/791703/team-solid-vs-arranca-dreams-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r1-0-0",
+			"teams": ["Team Solid", "ARRANCA DREAMS"],
+			"stage": "Swiss Stage",
+			"round": "Round 1 (0-0)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 1]
+			}
+		},
+		{
+			"id": "vlr-791704",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/791704/next-vs-s-tem-velho-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r1-0-0",
+			"teams": ["Next", "SÓ TEM VELHO"],
+			"stage": "Swiss Stage",
+			"round": "Round 1 (0-0)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [0, 2]
+			}
+		},
+		{
+			"id": "vlr-791705",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/791705/elevate-vs-piranhas-do-caribe-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r1-0-0",
+			"teams": ["ELEVATE", "Piranhas do Caribe"],
+			"stage": "Swiss Stage",
+			"round": "Round 1 (0-0)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 0]
+			}
+		},
+		{
+			"id": "vlr-791706",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/791706/manticore-vs-arashi-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r1-0-0",
+			"teams": ["Manticore", "Arashi"],
+			"stage": "Swiss Stage",
+			"round": "Round 1 (0-0)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 0]
+			}
+		},
+		{
+			"id": "vlr-791707",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/791707/brasil2002-vs-time-do-b3m-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r1-0-0",
+			"teams": ["BRASIL2002", "TIME DO B3M"],
+			"stage": "Swiss Stage",
+			"round": "Round 1 (0-0)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 1]
+			}
+		},
+		{
+			"id": "vlr-791708",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/791708/gangue-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r1-0-0",
+			"teams": ["GANGUE", "Mafiosos"],
+			"stage": "Swiss Stage",
+			"round": "Round 1 (0-0)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [0, 2]
+			}
+		},
+		{
+			"id": "vlr-792029",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792029/2game-esports-vs-brasil2002-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r2-1-0",
+			"teams": ["2Game Esports", "BRASIL2002"],
+			"stage": "Swiss Stage",
+			"round": "Round 2 (1-0)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 1]
+			}
+		},
+		{
+			"id": "vlr-792030",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792030/elevate-vs-team-solid-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r2-1-0",
+			"teams": ["ELEVATE", "Team Solid"],
+			"stage": "Swiss Stage",
+			"round": "Round 2 (1-0)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [1, 2]
+			}
+		},
+		{
+			"id": "vlr-792031",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792031/mafiosos-vs-s-tem-velho-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r2-1-0",
+			"teams": ["Mafiosos", "SÓ TEM VELHO"],
+			"stage": "Swiss Stage",
+			"round": "Round 2 (1-0)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [0, 2]
+			}
+		},
+		{
+			"id": "vlr-792032",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792032/fluxo-w7m-vs-manticore-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r2-1-0",
+			"teams": ["Fluxo W7M", "Manticore"],
+			"stage": "Swiss Stage",
+			"round": "Round 2 (1-0)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 1]
+			}
+		},
+		{
+			"id": "vlr-792033",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792033/time-do-b3m-vs-master-bank-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r2-0-1",
+			"teams": ["TIME DO B3M", "Master Bank"],
+			"stage": "Swiss Stage",
+			"round": "Round 2 (0-1)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [0, 2]
+			}
+		},
+		{
+			"id": "vlr-792034",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792034/arranca-dreams-vs-piranhas-do-caribe-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r2-0-1",
+			"teams": ["ARRANCA DREAMS", "Piranhas do Caribe"],
+			"stage": "Swiss Stage",
+			"round": "Round 2 (0-1)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 1]
+			}
+		},
+		{
+			"id": "vlr-792035",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792035/next-vs-gangue-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r2-0-1",
+			"teams": ["Next", "GANGUE"],
+			"stage": "Swiss Stage",
+			"round": "Round 2 (0-1)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 1]
+			}
+		},
+		{
+			"id": "vlr-792036",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792036/arashi-vs-0-intelecto-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r2-0-1",
+			"teams": ["Arashi", "0 intelecto"],
+			"stage": "Swiss Stage",
+			"round": "Round 2 (0-1)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 0]
+			}
+		},
+		{
+			"id": "vlr-792038",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792038/manticore-vs-next-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r3-1-1",
+			"teams": ["Manticore", "Next"],
+			"stage": "Swiss Stage",
+			"round": "Round 3 (1-1)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [1, 2]
+			}
+		},
+		{
+			"id": "vlr-792039",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792039/elevate-vs-arashi-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r3-1-1",
+			"teams": ["ELEVATE", "Arashi"],
+			"stage": "Swiss Stage",
+			"round": "Round 3 (1-1)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 1]
+			}
+		},
+		{
+			"id": "vlr-792040",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792040/brasil2002-vs-arranca-dreams-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r3-1-1",
+			"teams": ["BRASIL2002", "ARRANCA DREAMS"],
+			"stage": "Swiss Stage",
+			"round": "Round 3 (1-1)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 0]
+			}
+		},
+		{
+			"id": "vlr-792041",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792041/mafiosos-vs-master-bank-vct-2027-america-kickoff-brazil-qualifier-playoffs-swiss-stage-r3-1-1",
+			"teams": ["Mafiosos", "Master Bank"],
+			"stage": "Swiss Stage",
+			"round": "Round 3 (1-1)",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 0]
+			}
+		},
+		{
+			"id": "vlr-792042",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792042/s-tem-velho-vs-next-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubqf",
+			"teams": ["SÓ TEM VELHO", "Next"],
+			"stage": "Playoffs",
+			"round": "Upper Quarterfinals",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [1, 2]
+			}
+		},
+		{
+			"id": "vlr-792043",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792043/fluxo-w7m-vs-elevate-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubqf",
+			"teams": ["Fluxo W7M", "ELEVATE"],
+			"stage": "Playoffs",
+			"round": "Upper Quarterfinals",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [0, 2]
+			}
+		},
+		{
+			"id": "vlr-792044",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792044/team-solid-vs-brasil2002-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubqf",
+			"teams": ["Team Solid", "BRASIL2002"],
+			"stage": "Playoffs",
+			"round": "Upper Quarterfinals",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 1]
+			}
+		},
+		{
+			"id": "vlr-792045",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792045/2game-esports-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubqf",
+			"teams": ["2Game Esports", "Mafiosos"],
+			"stage": "Playoffs",
+			"round": "Upper Quarterfinals",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 0]
+			}
+		},
+		{
+			"id": "vlr-792046",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792046/s-tem-velho-vs-fluxo-w7m-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr1",
+			"teams": ["SÓ TEM VELHO", "Fluxo W7M"],
+			"stage": "Playoffs",
+			"round": "Lower Round 1",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [1, 2]
+			}
+		},
+		{
+			"id": "vlr-792047",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792047/brasil2002-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr1",
+			"teams": ["BRASIL2002", "Mafiosos"],
+			"stage": "Playoffs",
+			"round": "Lower Round 1",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [0, 2]
+			}
+		},
+		{
+			"id": "vlr-792048",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792048/next-vs-elevate-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubsf",
+			"teams": ["Next", "ELEVATE"],
+			"stage": "Playoffs",
+			"round": "Upper Semifinals",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [0, 2]
+			}
+		},
+		{
+			"id": "vlr-792049",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792049/team-solid-vs-2game-esports-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubsf",
+			"teams": ["Team Solid", "2Game Esports"],
+			"stage": "Playoffs",
+			"round": "Upper Semifinals",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [0, 2]
+			}
+		},
+		{
+			"id": "vlr-792050",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792050/team-solid-vs-fluxo-w7m-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr2",
+			"teams": ["Team Solid", "Fluxo W7M"],
+			"stage": "Playoffs",
+			"round": "Lower Round 2",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [2, 0]
+			}
+		},
+		{
+			"id": "vlr-792051",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792051/next-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr2",
+			"teams": ["Next", "Mafiosos"],
+			"stage": "Playoffs",
+			"round": "Lower Round 2",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [1, 2]
+			}
+		},
+		{
+			"id": "vlr-792052",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792052/elevate-vs-2game-esports-vct-2027-america-kickoff-brazil-qualifier-playoffs-ubf",
+			"teams": ["ELEVATE", "2Game Esports"],
+			"stage": "Playoffs",
+			"round": "Upper Final",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [1, 2]
+			}
+		},
+		{
+			"id": "vlr-792053",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792053/team-solid-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-lr3",
+			"teams": ["Team Solid", "Mafiosos"],
+			"stage": "Playoffs",
+			"round": "Lower Round 3",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [0, 2]
+			}
+		},
+		{
+			"id": "vlr-792054",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792054/elevate-vs-mafiosos-vct-2027-america-kickoff-brazil-qualifier-playoffs-lbf",
+			"teams": ["ELEVATE", "Mafiosos"],
+			"stage": "Playoffs",
+			"round": "Lower Final",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [3, 2]
+			}
+		},
+		{
+			"id": "vlr-792055",
+			"eventId": 3183,
+			"url": "https://www.vlr.gg/792055/2game-esports-vs-elevate-vct-2027-america-kickoff-brazil-qualifier-playoffs-gf",
+			"teams": ["2Game Esports", "ELEVATE"],
+			"stage": "Playoffs",
+			"round": "Grand Final",
+			"status": "completed",
+			"outcome": {
+				"kind": "reported-score",
+				"score": [3, 1]
+			}
+		}
+	]
+}

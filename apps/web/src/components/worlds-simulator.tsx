@@ -19,15 +19,12 @@ import seed from "@esports-simulator/api/worlds/seed.json";
 import { useQuery } from "@tanstack/react-query";
 import {
 	ArrowDownToLine,
-	ArrowUpRight,
-	Check,
 	ChevronRight,
 	Dices,
-	Info,
 	LoaderCircle,
 	MoreHorizontal,
 	RotateCcw,
-	ShieldCheck,
+	Shuffle,
 	Undo2,
 } from "lucide-react";
 import {
@@ -41,10 +38,11 @@ import {
 import { toast } from "sonner";
 import { ENV } from "@/env.public";
 import { client, orpc } from "@/utils/orpc";
-import { ChampionCelebration } from "./champion-celebration";
+import { ChampionBanner } from "./champion-banner";
+import { PickLegend, TeamLogo } from "./simulator-parts";
+import { EventHeader } from "./site-shell";
 import { TournamentBracket } from "./tournament-bracket";
 import { TournamentRounds } from "./tournament-rounds";
-import { TournamentSidebar } from "./tournament-sidebar";
 
 const DRAFT_KEY = "worlds-2026-draft-v1";
 const phases = [
@@ -89,7 +87,7 @@ export function WorldsSimulator() {
 		return (
 			<div className="worlds-loading">
 				<LoaderCircle className="animate-spin" />
-				Preparando o Mundial…
+				Carregando o Worlds…
 			</div>
 		);
 	return (
@@ -145,10 +143,6 @@ function Editor({
 			: getDrawTarget(simulation, phase === "swiss" ? "swiss" : "quarter");
 	const teams = new Map(snapshot.teams.map((t) => [t.id, t]));
 	const champion = teams.get(simulation.champion ?? "");
-	const completed = simulation.matches.filter((m) => m.score).length;
-	const simulated = simulation.matches.filter(
-		(m) => m.origin === "simulated",
-	).length;
 	const available = candidate ?? latestSnapshot ?? snapshot;
 	const matches = simulation.matches.filter((m) =>
 		phase === "knockout"
@@ -449,63 +443,64 @@ function Editor({
 		setScenario(updated);
 	}
 	return (
-		<div className="lab-layout">
-			<main className="worlds-app">
-				<h1 className="sr-only">Worlds 2026</h1>
-				<nav className="phase-tabs" aria-label="Fases do campeonato">
+		<>
+			<EventHeader id="worlds" place="Estados Unidos">
+				<nav className="tabs" aria-label="Fases do campeonato">
 					{phases.map((item) => (
 						<button
 							type="button"
 							key={item.id}
 							onClick={() => setPhase(item.id)}
 							aria-current={phase === item.id ? "page" : undefined}
-							className={phase === item.id ? "active" : ""}
 						>
 							{item.label}
 						</button>
 					))}
-					<span className="phase-format">
-						Formato: <strong>{phase === "swiss" ? "MD1 / MD3" : "MD5"}</strong>
-					</span>
 				</nav>
+			</EventHeader>
+			<main className="wrap worlds">
 				<section
-					className="simulation-controls"
+					className="toolbar simulation-controls"
 					aria-label="Controles da simulação"
 				>
-					<div className="mode-actions">
-						<button
-							type="button"
-							className={scenario.mode === "beginning" ? "active" : ""}
-							aria-pressed={scenario.mode === "beginning"}
-							onClick={() => start("beginning")}
-						>
-							Do início
-						</button>
-						<button
-							type="button"
-							className={scenario.mode === "current" ? "active" : ""}
-							aria-pressed={scenario.mode === "current"}
-							onClick={() => start("current")}
-						>
-							Situação atual
-						</button>
+					<div className="toolbar-actions">
+						<div className="segmented mode-actions">
+							<button
+								type="button"
+								aria-pressed={scenario.mode === "beginning"}
+								onClick={() => start("beginning")}
+							>
+								Do início
+							</button>
+							<button
+								type="button"
+								aria-pressed={scenario.mode === "current"}
+								onClick={() => start("current")}
+							>
+								Situação atual
+							</button>
+						</div>
+						<PickLegend />
 					</div>
-					<div className="simulation-actions">
-						<span className="scenario-count">
-							{phaseCompleted} de {totalPhaseMatches} definidos
-						</span>
+					<div className="toolbar-actions simulation-actions">
+						<p className="scenario-count">
+							<strong>
+								{phaseCompleted}/{totalPhaseMatches}
+							</strong>{" "}
+							séries
+						</p>
 						<button
 							type="button"
-							className="clear-button"
+							className="btn"
 							onClick={clearPicks}
 							disabled={!Object.keys(scenario.picks).length}
 						>
-							<RotateCcw size={16} />
+							<RotateCcw size={15} aria-hidden="true" />
 							Reiniciar
 						</button>
 						<button
 							type="button"
-							className="draw-button"
+							className="btn draw-button"
 							onClick={redraw}
 							disabled={!drawTarget}
 							title={
@@ -514,21 +509,21 @@ function Editor({
 									: "O sorteio fica disponível quando os participantes de uma rodada sem resultados reais estão definidos."
 							}
 						>
-							<Dices size={17} />
-							<span>
-								Refazer sorteio{drawTarget && <small>{drawTarget.label}</small>}
-							</span>
+							<Shuffle size={15} aria-hidden="true" />
+							Refazer sorteio{drawTarget && `: ${drawTarget.label}`}
 						</button>
 						<button
 							type="button"
-							className="outline-button"
+							className="btn btn-primary"
+							disabled={!!champion}
 							onClick={() => simulateRest()}
 						>
+							<Dices size={15} aria-hidden="true" />
 							Simular restantes
 						</button>
 						<details className="scenario-options">
-							<summary aria-label="Opções do cenário">
-								<MoreHorizontal size={19} />
+							<summary className="btn" aria-label="Opções do cenário">
+								<MoreHorizontal size={18} />
 							</summary>
 							<div>
 								<button
@@ -555,8 +550,12 @@ function Editor({
 				)}
 				{available.id !== snapshot.id && (
 					<div className="notice">
-						Há uma nova versão dos dados.{" "}
-						<button type="button" onClick={() => applyResults(available)}>
+						<p>Há resultados oficiais novos.</p>
+						<button
+							type="button"
+							className="btn"
+							onClick={() => applyResults(available)}
+						>
 							Aplicar resultados reais <ChevronRight size={14} />
 						</button>
 					</div>
@@ -564,17 +563,15 @@ function Editor({
 				{phase === "knockout" ? (
 					<>
 						<h2 className="sr-only">Playoffs</h2>
-						{champion && (
-							<ChampionCelebration key={champion.id} team={champion} />
-						)}
+						{champion && <ChampionBanner key={champion.id} team={champion} />}
 						{!playoffMatches.some((match) => match.teams.some(Boolean)) && (
-							<div className="qualification-hint">
-								<Info size={16} />
-								<span>
-									Os classificados serão definidos pelos resultados das fases
-									anteriores.
-								</span>
-								<button type="button" onClick={() => simulateRest(true)}>
+							<div className="notice">
+								<p>Os oito times saem dos resultados das fases anteriores.</p>
+								<button
+									type="button"
+									className="btn"
+									onClick={() => simulateRest(true)}
+								>
 									Simular fases anteriores <ChevronRight size={14} />
 								</button>
 							</div>
@@ -588,56 +585,21 @@ function Editor({
 					</>
 				) : (
 					<>
-						<div className={phase === "swiss" ? "sr-only" : "section-heading"}>
-							<div>
-								<h2>{phase === "playin" ? "Fase de entrada" : "Fase Suíça"}</h2>
-								{phase === "playin" && (
-									<p>19 equipes. Três fases. Um campeão.</p>
-								)}
-							</div>
-						</div>
-						{phase === "playin" && (
-							<>
-								<div className="overview-stats">
-									<div>
-										<span>Participantes</span>
-										<strong>19 equipes</strong>
-									</div>
-									<div>
-										<span>Séries definidas</span>
-										<strong>{completed} / 46</strong>
-									</div>
-									<div>
-										<span>Suas escolhas</span>
-										<strong>{simulated} resultados</strong>
-									</div>
-									<div>
-										<span>Campeão</span>
-										<strong>{champion?.code ?? "A definir"}</strong>
-									</div>
-								</div>
-								<h3 className="stage-label">
-									Fase de Entrada <span>Dupla eliminação · MD5</span>
-								</h3>
-							</>
-						)}
-						<div
-							className={
-								phase === "swiss" ? "swiss-layout" : "overview-matches"
-							}
-						>
+						<h2 className="sr-only">
+							{phase === "playin" ? "Fase de entrada" : "Fase Suíça"}
+						</h2>
+						<div>
 							<div>
 								{!matches.length && (
 									<div className="empty-stage">
-										<ShieldCheck size={30} />
-										<h3>Complete o Play-In</h3>
+										<h3>Complete a fase de entrada</h3>
 										<p>
-											Defina os resultados da Fase de Entrada para conhecer as
-											equipes do suíço.
+											As equipes do suíço aparecem quando as seis séries
+											estiverem decididas.
 										</p>
 										<button
 											type="button"
-											className="outline-button"
+											className="btn"
 											onClick={() => setPhase("playin")}
 										>
 											Ir para a fase de entrada
@@ -657,16 +619,17 @@ function Editor({
 								/>
 							</div>
 							{phase === "swiss" && (
-								<details className="standings-card">
+								<details className="standings-card" open>
 									<summary>
 										<h3>Classificação do suíço</h3>
 									</summary>
-									<table>
+									<table className="stat-table">
 										<thead>
 											<tr>
 												<th scope="col">Equipe</th>
 												<th scope="col">V</th>
 												<th scope="col">D</th>
+												<th scope="col">Situação</th>
 											</tr>
 										</thead>
 										<tbody>
@@ -684,12 +647,20 @@ function Editor({
 														}
 													>
 														<th scope="row">
-															{team?.image && <img src={team.image} alt="" />}
-															{team?.code}
-															{standing.wins === 3 && <Check size={12} />}
+															<div>
+																<TeamLogo key={team?.image} team={team} />
+																{team?.name}
+															</div>
 														</th>
 														<td>{standing.wins}</td>
 														<td>{standing.losses}</td>
+														<td>
+															{standing.wins === 3
+																? "Classificada"
+																: standing.losses === 3
+																	? "Eliminada"
+																	: "Em disputa"}
+														</td>
 													</tr>
 												);
 											})}
@@ -704,13 +675,12 @@ function Editor({
 						</div>
 						{phase === "playin" && (
 							<section className="participants">
-								<h3 className="stage-label">Participantes</h3>
+								<h3 className="section-title">Participantes</h3>
 								<div>
 									{snapshot.teams.map((team) => (
 										<span key={team.id}>
-											<img src={team.image} alt="" />
-											{team.code}
-											<small>{team.region.toUpperCase()}</small>
+											<TeamLogo team={team} />
+											{team.name}
 										</span>
 									))}
 								</div>
@@ -724,29 +694,23 @@ function Editor({
 					</p>
 				)}
 
-				<div className="source-line">
-					<span>
-						LoL Esports · Dados importados em {date(snapshot.importedAt)}
-					</span>
-					<span>
+				<footer className="sources">
+					<p>
+						LoL Esports. Dados importados em {date(snapshot.importedAt)}.{" "}
 						{scenario.mode === "beginning"
-							? "Cenário livre · atualização opcional"
-							: syncStatus}
-					</span>
-				</div>
-				<footer className="worlds-footer">
-					Projeto independente, não endossado pela Riot Games. League of Legends
-					e suas marcas pertencem à Riot Games.
+							? "Cenário livre, sem atualização automática."
+							: `${syncStatus}.`}
+					</p>
 					<a
 						href="https://lolesports.com/en-GB/news/worlds-2026-primer"
 						target="_blank"
 						rel="noreferrer"
+						className="link"
 					>
-						Formato oficial <ArrowUpRight size={12} />
+						Formato oficial
 					</a>
 				</footer>
 			</main>
-			<TournamentSidebar />
-		</div>
+		</>
 	);
 }

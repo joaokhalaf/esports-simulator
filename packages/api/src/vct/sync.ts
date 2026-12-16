@@ -1,14 +1,8 @@
 import * as repository from "@esports-simulator/db/vct";
 import type { WorldsDatabase } from "@esports-simulator/db/worlds";
-import { validateVctSnapshot } from "./results";
+import { validateVctSnapshot, vctPollInterval } from "./results";
 import { collectVlrBrazil } from "./vlr";
 
-export function vctPollInterval(now: Date) {
-	return now.getTime() >= Date.parse("2026-11-05T00:00:00Z") &&
-		now.getTime() <= Date.parse("2026-12-07T00:00:00Z")
-		? 5 * 60_000
-		: 24 * 60 * 60_000;
-}
 export async function syncBrazilResults(
 	db: WorldsDatabase,
 	collect = collectVlrBrazil,

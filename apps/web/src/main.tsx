@@ -3,6 +3,7 @@ import { createRouter, RouterProvider } from "@tanstack/react-router";
 import ReactDOM from "react-dom/client";
 
 import Loader from "./components/loader";
+import { revealInRow } from "./lib/reveal";
 import { routeTree } from "./routeTree.gen";
 import { orpc, queryClient } from "./utils/orpc";
 
@@ -18,6 +19,11 @@ const router = createRouter({
 		);
 	},
 });
+
+// After the router restores scroll, which also covers the championship strip.
+router.subscribe("onRendered", () =>
+	revealInRow(document.querySelector(".site-events [aria-current]")),
+);
 
 declare module "@tanstack/react-router" {
 	interface Register {
