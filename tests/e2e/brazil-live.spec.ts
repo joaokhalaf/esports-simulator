@@ -4,45 +4,45 @@ import { expect, test } from "@playwright/test";
 test("VLR cache shows partial, unavailable and forfeit outcomes without changing predictions", async ({
 	page,
 }) => {
-	await page.route("**/rpc/vct/brazil", (route) =>
+	await page.route("**/rpc/vct/americas", (route) =>
 		route.fulfill({
 			json: {
 				json: {
 					storageAvailable: true,
 					snapshot: {
-						id: `vlr-br-${"a".repeat(64)}`,
+						id: `vlr-americas-${"a".repeat(64)}`,
 						collectedAt: new Date().toISOString(),
-						events: [
-							{ id: 3187, count: 3 },
-							{ id: 3183, count: 0 },
-						],
+						events: [3183, 3179, 3184, 3185, 3188, 3180].map((id) => ({
+							id,
+							count: id === 3183 ? 3 : 0,
+						})),
 						matches: [
 							{
 								id: "vlr-1",
-								eventId: 3187,
+								eventId: 3183,
 								url: "https://www.vlr.gg/1/test",
 								teams: ["Equipe A", "Equipe B"],
-								stage: "Qualifier #2",
+								stage: "Playoffs",
 								round: "Final",
 								status: "live",
 								outcome: { kind: "reported-score", score: [1, 0] },
 							},
 							{
 								id: "vlr-2",
-								eventId: 3187,
+								eventId: 3183,
 								url: "https://www.vlr.gg/2/test",
 								teams: ["Equipe C", "Equipe D"],
-								stage: "Qualifier #2",
+								stage: "Playoffs",
 								round: "Semifinal",
 								status: "completed",
 								outcome: { kind: "unavailable" },
 							},
 							{
 								id: "vlr-3",
-								eventId: 3187,
+								eventId: 3183,
 								url: "https://www.vlr.gg/3/test",
 								teams: ["Equipe E", "Equipe F"],
-								stage: "Qualifier #2",
+								stage: "Playoffs",
 								round: "Semifinal",
 								status: "completed",
 								outcome: { kind: "forfeit", winner: 1 },
@@ -72,12 +72,6 @@ test("VLR cache shows partial, unavailable and forfeit outcomes without changing
 	await expect(
 		page.getByText("W.O. · Equipe F", { exact: true }),
 	).toBeVisible();
-	await expect(
-		page.getByText(
-			"O VLR ainda não publicou partidas da fase suíça/playoffs.",
-			{ exact: true },
-		),
-	).toBeVisible();
 	expect(
 		await page.evaluate(() => localStorage.getItem("vct-brazil-2027-draft-v1")),
 	).toBe(before);
@@ -89,7 +83,7 @@ test("VLR cache shows partial, unavailable and forfeit outcomes without changing
 test("missing or unavailable cache keeps curated data and simulation available", async ({
 	page,
 }) => {
-	await page.route("**/rpc/vct/brazil", (route) =>
+	await page.route("**/rpc/vct/americas", (route) =>
 		route.fulfill({
 			json: { json: { snapshot: null, storageAvailable: false } },
 		}),
@@ -117,7 +111,7 @@ test("missing or unavailable cache keeps curated data and simulation available",
 test("the official bracket opens locked and leaves saved picks in their own scenario", async ({
 	page,
 }) => {
-	await page.route("**/rpc/vct/brazil", (route) =>
+	await page.route("**/rpc/vct/americas", (route) =>
 		route.fulfill({
 			json: {
 				json: {
@@ -125,11 +119,11 @@ test("the official bracket opens locked and leaves saved picks in their own scen
 					snapshot: {
 						...JSON.parse(
 							readFileSync(
-								"packages/api/test/fixtures/vlr-brazil-final.json",
+								"packages/api/test/fixtures/vlr-americas.json",
 								"utf8",
 							),
 						),
-						collectedAt: new Date(Date.now() - 6 * 3_600_000).toISOString(),
+						collectedAt: new Date(Date.now() - 60_000).toISOString(),
 					},
 				},
 			},

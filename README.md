@@ -104,12 +104,12 @@ flowchart TD
 
 |                               | Worlds                                                                                                                | VCT Americas                                                    |
 | :---------------------------- | :-------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
-| **Origem dos dados**          | Adaptador do LoL Esports e cópia de dados incluída no projeto.                                                        | Base curada com fontes de classificados, convidados e placares. |
-| **Atualização**               | Coleta automática a cada cinco minutos; mudanças chegam pelo `/api/stream`. O menu `⋯` permite atualizar manualmente. | Atualização manual da base incluída no projeto.                 |
+| **Origem dos dados**          | Adaptador do LoL Esports e cópia de dados incluída no projeto.                                                        | VLR para suíço, playoffs, final LATAM e LCQ; seletiva 1 curada. |
+| **Atualização**               | Coleta automática a cada cinco minutos; mudanças chegam pelo `/api/stream`. O menu `⋯` permite atualizar manualmente. | Coleta automática do VLR a cada cinco minutos.                  |
 | **Se houver falha ou lacuna** | A versão anterior continua disponível para simular.                                                                   | Vagas e equipes ainda desconhecidas ficam sinalizadas.          |
 | **Confrontos futuros**        | Usa os sorteios oficiais quando compatíveis; permite sorteios simulados.                                              | Pareamentos e seeds futuros são cenários de simulação.          |
 
-No Worlds, o modo **Situação atual** recebe novos resultados automaticamente e preserva os palpites compatíveis. O modo **Do início** permanece livre: novas versões ficam disponíveis para aplicação explícita. A conexão se restabelece após uma queda e recupera a versão mais recente. No VCT Americas, a base ainda é manual. O agendamento remoto é ativado pelo deploy; os testes locais de cron estão descritos no guia Cloudflare.
+No Worlds, o modo **Situação atual** recebe novos resultados automaticamente e preserva os palpites compatíveis. O modo **Do início** permanece livre: novas versões ficam disponíveis para aplicação explícita. A conexão se restabelece após uma queda e recupera a versão mais recente. No VCT Americas, as etapas decisivas das quatro regiões, a final LATAM e o LCQ vêm do VLR e substituem a simulação assim que cada série termina. O agendamento remoto é ativado pelo deploy; os testes locais de cron estão descritos no guia Cloudflare.
 
 Os palpites são locais: outro navegador ou dispositivo terá seu próprio cenário. Limpar os dados do site pode apagar suas escolhas.
 

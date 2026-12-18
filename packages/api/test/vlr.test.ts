@@ -6,21 +6,25 @@ import { latestVctResults, publishVctResults } from "@esports-simulator/db/vct";
 import { createRouterClient } from "@orpc/server";
 import { vctRouter } from "../src/routers/vct";
 import { validateVctSnapshot } from "../src/vct/results";
-import { collectVlrBrazil, parseVlrEvent, VLR_MAX_BYTES } from "../src/vct/vlr";
+import {
+	collectVlrAmericas,
+	parseVlrEvent,
+	VLR_MAX_BYTES,
+} from "../src/vct/vlr";
 
-const open = readFileSync(
-	new URL("./fixtures/vlr-brazil-open.html.txt", import.meta.url),
-	"utf8",
-);
-const playoffs = readFileSync(
-	new URL("./fixtures/vlr-brazil-playoffs.html.txt", import.meta.url),
-	"utf8",
-);
-const now = new Date("2026-11-17T21:00:00Z");
+const page = (id: number) =>
+	readFileSync(
+		new URL(`./fixtures/vlr-americas-${id}.html.txt`, import.meta.url),
+		"utf8",
+	);
+const brazil = page(3183);
+const now = new Date("2026-12-18T02:50:00Z");
 const fixtureFetch = (async (url: string | URL | Request) =>
-	new Response(String(url).includes("/3187/") ? open : playoffs, {
+	new Response(page(Number(String(url).match(/matches\/(\d+)\//)?.[1])), {
 		headers: { "Content-Type": "text/html" },
 	})) as typeof fetch;
+const firstStatus = '<div class="ml-status">Completed</div>';
+const emptyNote = /<div class="match-item-note">\s*<\/div>/;
 
 test("PostgreSQL migration, conditional cache write and public read adapter", {
 	skip: !process.env.TEST_DATABASE_URL,
@@ -33,87 +37,96 @@ test("PostgreSQL migration, conditional cache write and public read adapter", {
 	);
 	const db = createDb({ DATABASE_URL: url });
 	try {
-		const snapshot = await collectVlrBrazil(fixtureFetch, now);
-		await publishVctResults(db, "brazil", snapshot);
-		await publishVctResults(db, "brazil", {
+		const snapshot = await collectVlrAmericas(fixtureFetch, now);
+		await publishVctResults(db, "americas", snapshot);
+		await publishVctResults(db, "americas", {
 			...snapshot,
 			collectedAt: new Date(now.getTime() - 1000).toISOString(),
 		});
-		assert.deepEqual(await latestVctResults(db, "brazil"), snapshot);
+		assert.deepEqual(await latestVctResults(db, "americas"), snapshot);
 		const client = createRouterClient(vctRouter, {
 			context: { db, session: null, isAdmin: false },
 		});
-		assert.deepEqual((await client.brazil()).snapshot, snapshot);
+		assert.deepEqual((await client.americas()).snapshot, snapshot);
 	} finally {
-		await db.$client.query("DELETE FROM vct_results WHERE id = $1", ["brazil"]);
+		await db.$client.query("DELETE FROM vct_results WHERE id = $1", [
+			"americas",
+		]);
 		await db.$client.end();
 	}
 });
 
-test("real VLR fixtures preserve all 429 records, qualifiers and missing outcomes", () => {
-	const page = parseVlrEvent(open, 3187);
-	assert.equal(page.count, 429);
-	assert.equal(
-		page.matches.find((m) => m.id === "vlr-791184")?.outcome.kind,
-		"unavailable",
+test("real VLR pages keep every series, finished scores and pending finals", () => {
+	const swiss = parseVlrEvent(brazil, 3183);
+	assert.equal(swiss.count, 34);
+	assert.ok(
+		swiss.matches.every(
+			(m) => m.status === "completed" && m.outcome.kind === "reported-score",
+		),
 	);
-	assert.equal(
-		page.matches.find((m) => m.id === "vlr-789281")?.outcome.kind,
-		"unavailable",
+	assert.deepEqual(
+		parseVlrEvent(page(3188), 3188).matches.map(({ teams, outcome }) => ({
+			teams,
+			outcome,
+		})),
+		[
+			{
+				teams: ["9z Globant", "LEONES"],
+				outcome: { kind: "reported-score", score: [3, 0] },
+			},
+		],
 	);
-	assert.ok(page.matches.some((m) => m.stage === "Qualifier #1"));
-	assert.ok(page.matches.some((m) => m.stage === "Qualifier #2"));
-	assert.deepEqual(parseVlrEvent(playoffs, 3183), {
-		id: 3183,
-		count: 0,
-		matches: [],
-	});
+	const lcq = parseVlrEvent(page(3180), 3180).matches;
+	assert.deepEqual(
+		lcq.map(({ round, status }) => [round, status]),
+		[
+			["Round Robin", "completed"],
+			["Round Robin", "completed"],
+			["Round Robin", "completed"],
+			["Grand Final", "upcoming"],
+		],
+	);
+	assert.equal(lcq[3]?.outcome.kind, "unavailable");
 });
 test("wrong event, changed count, duplicate matches, invalid scores/status/links fail closed", () => {
-	assert.throws(() => parseVlrEvent(open, 3183));
-	assert.throws(() => parseVlrEvent(open.replace("(429)", "(430)"), 3187));
+	assert.throws(() => parseVlrEvent(brazil, 3179));
+	assert.throws(() => parseVlrEvent(brazil.replace("(34)", "(35)"), 3183));
 	assert.throws(() =>
-		parseVlrEvent(open.replace("/787276/", "/787275/"), 3187),
+		parseVlrEvent(brazil.replace("/791702/", "/791701/"), 3183),
 	);
 	assert.throws(() =>
 		parseVlrEvent(
-			open.replace('href="/787275/', 'href="https://evil.invalid/787275/'),
-			3187,
+			brazil.replace('href="/791701/', 'href="https://evil.invalid/791701/'),
+			3183,
 		),
-	);
-	assert.throws(() =>
-		parseVlrEvent(open.replace("Completed", "Unknown"), 3187),
 	);
 	assert.throws(() =>
 		parseVlrEvent(
-			open.replace(/(match-item-vs-team-score[^>]*>\s*)2/, "$1bogus"),
-			3187,
+			brazil.replace(firstStatus, '<div class="ml-status">Unknown</div>'),
+			3183,
 		),
 	);
-	assert.throws(() => parseVlrEvent("<h1>Challenge</h1>", 3187));
+	assert.throws(() =>
+		parseVlrEvent(
+			brazil.replace(/(match-item-vs-team-score[^>]*>\s*)2/, "$1bogus"),
+			3183,
+		),
+	);
+	assert.throws(() => parseVlrEvent("<h1>Challenge</h1>", 3183));
 });
 test("live scores remain partial; explicit forfeits have a winner and no map score", () => {
-	const live = parseVlrEvent(open.replace("Completed", "LIVE"), 3187)
-		.matches[0];
-	assert.equal(live?.status, "live");
-	const forfeit = parseVlrEvent(
-		open.replace(
-			'<div class="match-item-note"> </div>',
-			'<div class="match-item-note">forfeit</div>',
-		),
-		3187,
+	const live = parseVlrEvent(
+		brazil.replace(firstStatus, '<div class="ml-status">LIVE</div>'),
+		3183,
 	).matches[0];
-	assert.deepEqual(forfeit?.outcome, { kind: "forfeit", winner: 0 });
-	assert.equal(
+	assert.equal(live?.status, "live");
+	const note = (text: string) =>
 		parseVlrEvent(
-			open.replace(
-				'<div class="match-item-note"> </div>',
-				'<div class="match-item-note">won the series</div>',
-			),
-			3187,
-		).matches[0]?.outcome.kind,
-		"reported-score",
-	);
+			brazil.replace(emptyNote, `<div class="match-item-note">${text}</div>`),
+			3183,
+		).matches[0]?.outcome;
+	assert.deepEqual(note("forfeit"), { kind: "forfeit", winner: 0 });
+	assert.equal(note("won the series")?.kind, "reported-score");
 });
 test("collector uses fixed HTTPS URLs, rejects redirects and produces stable content versions", async () => {
 	const requests: string[] = [];
@@ -123,14 +136,14 @@ test("collector uses fixed HTTPS URLs, rejects redirects and produces stable con
 		assert.ok(options?.signal);
 		return fixtureFetch(url, options);
 	}) as typeof fetch;
-	const first = await collectVlrBrazil(fetcher, now);
-	const next = await collectVlrBrazil(
+	const first = await collectVlrAmericas(fetcher, now);
+	const next = await collectVlrAmericas(
 		fixtureFetch,
 		new Date(now.getTime() + 300_000),
 	);
 	assert.equal(first.id, next.id);
 	assert.notEqual(first.collectedAt, next.collectedAt);
-	assert.equal(requests.length, 2);
+	assert.equal(requests.length, 6);
 	assert.ok(
 		requests.every(
 			(u) =>
@@ -159,13 +172,13 @@ test("upstream errors, non-HTML, oversized bodies and partial event failures rej
 		}),
 	]) {
 		await assert.rejects(
-			collectVlrBrazil((async () => response) as typeof fetch, now),
+			collectVlrAmericas((async () => response) as typeof fetch, now),
 		);
 	}
 	await assert.rejects(
-		collectVlrBrazil(
+		collectVlrAmericas(
 			(async (url) =>
-				String(url).includes("/3187/")
+				String(url).includes("/3183/")
 					? fixtureFetch(url)
 					: new Response("offline", { status: 503 })) as typeof fetch,
 			now,

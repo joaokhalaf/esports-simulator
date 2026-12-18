@@ -1,14 +1,14 @@
 import * as repository from "@esports-simulator/db/vct";
 import type { WorldsDatabase } from "@esports-simulator/db/worlds";
 import { validateVctSnapshot, vctPollInterval } from "./results";
-import { collectVlrBrazil } from "./vlr";
+import { collectVlrAmericas } from "./vlr";
 
-export async function syncBrazilResults(
+export async function syncAmericasResults(
 	db: WorldsDatabase,
-	collect = collectVlrBrazil,
+	collect = collectVlrAmericas,
 	now = new Date(),
 ) {
-	const stored = await repository.latestVctResults(db, "brazil");
+	const stored = await repository.latestVctResults(db, "americas");
 	const current = stored ? validateVctSnapshot(stored) : undefined;
 	if (
 		current &&
@@ -32,9 +32,9 @@ export async function syncBrazilResults(
 				throw new Error("Regressive VLR snapshot");
 		}
 	}
-	await repository.publishVctResults(db, "brazil", snapshot);
+	await repository.publishVctResults(db, "americas", snapshot);
 	const published = validateVctSnapshot(
-		await repository.latestVctResults(db, "brazil"),
+		await repository.latestVctResults(db, "americas"),
 	);
 	return { changed: published.id !== current?.id, snapshot: published };
 }

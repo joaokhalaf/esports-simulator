@@ -94,7 +94,7 @@ export function parseVlrEvent(html: string, eventId: number) {
 	return { id: eventId, count, matches };
 }
 
-export async function collectVlrBrazil(
+export async function collectVlrAmericas(
 	fetcher: typeof fetch = fetch,
 	now = new Date(),
 ): Promise<VctSnapshot> {
@@ -155,7 +155,7 @@ export async function collectVlrBrazil(
 		"SHA-256",
 		new TextEncoder().encode(JSON.stringify({ events: coverage, matches })),
 	);
-	const id = `vlr-br-${Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, "0")).join("")}`;
+	const id = `vlr-americas-${Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, "0")).join("")}`;
 	return validateVctSnapshot({
 		id,
 		collectedAt: now.toISOString(),
