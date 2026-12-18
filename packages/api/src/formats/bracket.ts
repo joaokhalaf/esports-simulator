@@ -96,7 +96,7 @@ export function defineBracket(format: BracketFormat): BracketFormat {
 export function simulateBracket(
 	format: BracketFormat,
 	state: BracketState,
-	fillScore?: (series: BracketSeries) => Score,
+	fillScore?: (series: BracketSeries) => Score | undefined,
 ) {
 	if (
 		state.entrants.length !== format.entrants ||

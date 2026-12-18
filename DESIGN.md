@@ -56,6 +56,9 @@ Tabela de campeonato impressa, marcada com caneta marca-texto. Denso, direto, se
 - 2026-12-16 — `lib/championships.ts` é a lista única de simuladores. Campeonato novo entra ali e aparece na faixa, na home e no cabeçalho.
 - 2026-12-16 — Confete e halo do campeão deram lugar a uma faixa amarela com o nome do time.
 - 2026-12-16 — Qualificatório brasileiro abre no resultado oficial, travado, quando o torneio termina. "Do início" guarda os palpites; quem já tem palpites salvos abre neles.
+- 2026-12-16 — Compartilhar começa pela LEC e pelos Kickoffs. O link leva a simulação inteira, sem login e sem banco, e quem abre vê a chave como estava no envio.
+- 2026-12-16 — A imagem mostra o pódio, não a chave: 31 séries não se leem no celular. Só existe com o pódio completo.
+- 2026-12-16 — "Usar este palpite" avisa quantos palpites salvos serão trocados e oferece desfazer.
 
 ## Open questions
 

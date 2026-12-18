@@ -264,3 +264,66 @@
 		min-width: 46px;
 	}
 }
+
+/* Sharing */
+.share-dialog {
+	width: min(440px, calc(100vw - 32px));
+	max-height: calc(100dvh - 32px);
+	margin: auto;
+	padding: 18px;
+	border: 1px solid var(--line-strong);
+	border-radius: var(--radius);
+	background: var(--bg);
+	color: var(--text);
+}
+.share-dialog::backdrop {
+	background: rgb(0 0 0 / 60%);
+}
+.share-dialog > header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin: -6px -8px 10px 0;
+}
+.share-close {
+	display: grid;
+	width: 44px;
+	height: 44px;
+	place-items: center;
+}
+.share-link {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+.share-link input {
+	flex: 1;
+	min-width: 0;
+	padding: 0 10px;
+	border: 1px solid var(--line-strong);
+	border-radius: var(--radius);
+	background: var(--surface);
+	font-size: 16px;
+	text-overflow: ellipsis;
+}
+.share-link .btn {
+	min-width: 136px;
+}
+.share-image {
+	display: grid;
+	aspect-ratio: 1;
+	margin-top: 16px;
+	overflow: hidden;
+	place-items: center;
+	background: var(--surface-3);
+	color: var(--text-muted);
+	text-align: center;
+}
+.share-actions {
+	display: flex;
+	gap: 8px;
+	margin-top: 8px;
+}
+.share-actions .btn {
+	flex: 1;
+}

@@ -34,6 +34,13 @@ export function toastLostPicks(count: number, restore: () => void) {
 	);
 }
 
+export function toastUsedShared(undo: () => void) {
+	toast("Agora esta simulação é sua.", {
+		id: "used-shared",
+		action: { label: "Desfazer", onClick: undo },
+	});
+}
+
 export function StorageNotice() {
 	return (
 		<p role="alert" className="notice">
@@ -192,7 +199,7 @@ export function SeriesCard({
 					<span className="sim-official">
 						<Lock size={11} aria-hidden="true" /> Oficial
 					</span>
-				) : won === null ? null : (
+				) : won === null || locked ? null : (
 					<fieldset aria-label={`Placar de ${label}`}>
 						{[0, 1, 2]
 							.filter((lost) => lost < target)
@@ -270,10 +277,10 @@ export function Places({
 	);
 }
 
-export function PickLegend() {
+export function PickLegend({ pick = "Seu palpite" }: { pick?: string }) {
 	return (
 		<p className="legend">
-			<span className="is-pick">Seu palpite</span>
+			<span className="is-pick">{pick}</span>
 			<span className="is-official">Resultado oficial</span>
 		</p>
 	);

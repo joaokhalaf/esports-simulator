@@ -9,6 +9,7 @@ import { cors } from "hono/cors";
 import { logger } from "hono/logger";
 import { type ApiServices, createContext } from "./context";
 import { resultsStream } from "./results-stream";
+import { teamLogo } from "./team-logo";
 
 export function createApp(
 	services: ApiServices,
@@ -28,6 +29,8 @@ export function createApp(
 	);
 
 	app.get("/api/stream", (c) => resultsStream(c, services.db));
+
+	app.get("/api/team-logo/:file", (c) => teamLogo(c.req.param("file")));
 
 	app.on(["POST", "GET"], "/api/auth/*", async (c) =>
 		services.auth.handler(c.req.raw),
