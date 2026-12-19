@@ -1,17 +1,40 @@
 import { z } from "zod";
 
+/** The decisive stages of the Americas Kickoff qualifiers; open qualifiers only feed them. */
 export const vctSources = [
-	{
-		id: 3187,
-		slug: "vct-2027-america-kickoff-brazil-open-qualifier",
-		title: "Brazil Open Qualifier",
-	},
 	{
 		id: 3183,
 		slug: "vct-2027-america-kickoff-brazil-qualifier-playoffs",
 		title: "Brazil Qualifier Playoffs",
 	},
+	{
+		id: 3179,
+		slug: "vct-2027-america-kickoff-north-america-qualifier-playoffs",
+		title: "North America Qualifier Playoffs",
+	},
+	{
+		id: 3184,
+		slug: "vct-2027-america-kickoff-latam-north-qualifier-playoffs",
+		title: "LATAM North Qualifier Playoffs",
+	},
+	{
+		id: 3185,
+		slug: "vct-2027-america-kickoff-latam-south-qualifier-playoffs",
+		title: "LATAM South Qualifier Playoffs",
+	},
+	{
+		id: 3188,
+		slug: "vct-2027-america-kickoff-latam-final",
+		title: "LATAM Final",
+	},
+	{
+		id: 3180,
+		slug: "vct-2027-america-kickoff-last-chance-qualifier",
+		title: "Last Chance Qualifier",
+	},
 ] as const;
+export type VctEventId = (typeof vctSources)[number]["id"];
+const eventIds = vctSources.map(({ id }) => id);
 const team = z.string().trim().min(1).max(150);
 const score = z.tuple([
 	z.number().int().min(0).max(3),
@@ -20,7 +43,9 @@ const score = z.tuple([
 export const vctMatchSchema = z
 	.object({
 		id: z.string().regex(/^vlr-\d+$/),
-		eventId: z.union([z.literal(3187), z.literal(3183)]),
+		eventId: z
+			.number()
+			.refine((id): id is VctEventId => eventIds.includes(id as VctEventId)),
 		url: z.string().regex(/^https:\/\/www\.vlr\.gg\/\d+\/[a-z0-9-]+$/),
 		teams: z.tuple([team, team]),
 		stage: z.string().min(1).max(200),
@@ -50,7 +75,7 @@ export const vctMatchSchema = z
 			ctx.addIssue({ code: "custom", message: "Unfinished forfeit" });
 	});
 export const vctSnapshotSchema = z.object({
-	id: z.string().regex(/^vlr-br-[a-f0-9]{64}$/),
+	id: z.string().regex(/^vlr-americas-[a-f0-9]{64}$/),
 	collectedAt: z.iso.datetime(),
 	events: z
 		.array(
@@ -59,7 +84,7 @@ export const vctSnapshotSchema = z.object({
 				count: z.number().int().min(0).max(1000),
 			}),
 		)
-		.length(2),
+		.length(vctSources.length),
 	matches: z.array(vctMatchSchema).max(2000),
 });
 export type VctMatch = z.infer<typeof vctMatchSchema>;
@@ -70,7 +95,7 @@ export function validateVctSnapshot(input: unknown): VctSnapshot {
 		new Set(snapshot.matches.map((m) => m.id)).size !== snapshot.matches.length
 	)
 		throw new Error("Duplicate VLR match");
-	if (new Set(snapshot.events.map((e) => e.id)).size !== 2)
+	if (new Set(snapshot.events.map((e) => e.id)).size !== vctSources.length)
 		throw new Error("Duplicate VLR event");
 	for (const source of vctSources) {
 		const event = snapshot.events.find((e) => e.id === source.id);
@@ -86,7 +111,7 @@ export function validateVctSnapshot(input: unknown): VctSnapshot {
 
 export function vctPollInterval(now: Date) {
 	return now.getTime() >= Date.parse("2026-11-05T00:00:00Z") &&
-		now.getTime() <= Date.parse("2026-12-07T00:00:00Z")
+		now.getTime() <= Date.parse("2026-12-20T00:00:00Z")
 		? 5 * 60_000
 		: 24 * 60 * 60_000;
 }

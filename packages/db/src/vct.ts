@@ -8,7 +8,7 @@ function isD1(db: WorldsDatabase): db is D1Store {
 }
 
 export type VctResultsId =
-	| "brazil"
+	| "americas"
 	| "kickoff"
 	| "lec-winter-2027"
 	| "cblol-cup-2027";

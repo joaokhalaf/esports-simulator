@@ -59,7 +59,7 @@ test("automatic collection publishes changes, deduplicates and preserves data on
 	}
 });
 
-test("SSE sends latest database state, resumes by event id and isolates manual Americas coverage", async () => {
+test("SSE sends latest database state, resumes by event id and reports automatic Americas coverage", async () => {
 	const mf = await createTestRuntime();
 	try {
 		const db = createD1Store(
@@ -91,7 +91,7 @@ test("SSE sends latest database state, resumes by event id and isolates manual A
 		}
 		const initial = await firstEvent();
 		assert.match(initial, /event: coverage/);
-		assert.match(initial, /"americas":"manual"/);
+		assert.match(initial, /"americas":"automatic-vlr"/);
 		assert.ok(initial.includes(`id: ${seed.id}`));
 		const unchanged = await firstEvent(seed.id);
 		assert.match(unchanged, /event: heartbeat/);

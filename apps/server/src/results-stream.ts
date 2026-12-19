@@ -11,7 +11,7 @@ import { streamSSE } from "hono/streaming";
 export function resultsStream(c: Context, db: repository.WorldsDatabase) {
 	const response = streamSSE(c, async (stream) => {
 		let last = c.req.header("Last-Event-ID") ?? "";
-		let lastBrazil = "";
+		let lastAmericas = "";
 		let wake: (() => void) | undefined;
 		let timer: ReturnType<typeof setTimeout> | undefined;
 		stream.onAbort(() => {
@@ -22,9 +22,8 @@ export function resultsStream(c: Context, db: repository.WorldsDatabase) {
 			event: "coverage",
 			data: JSON.stringify({
 				worlds: "automatic",
-				americas: "manual",
+				americas: "automatic-vlr",
 				americasVersion: americasSnapshotVersion,
-				brazil: "automatic-vlr",
 			}),
 			retry: 3000,
 		});
@@ -58,20 +57,23 @@ export function resultsStream(c: Context, db: repository.WorldsDatabase) {
 			}
 			if (tick < 3 && !stream.aborted)
 				try {
-					const payload = await latestVctResults(db, "brazil");
+					const payload = await latestVctResults(db, "americas");
 					if (payload) {
 						const snapshot = validateVctSnapshot(payload);
-						if (snapshot.id !== lastBrazil) {
+						if (snapshot.id !== lastAmericas) {
 							await stream.writeSSE({
-								event: "brazil",
+								event: "americas",
 								data: JSON.stringify(snapshot),
 							});
-							lastBrazil = snapshot.id;
+							lastAmericas = snapshot.id;
 						}
 					}
 				} catch {
 					if (!stream.aborted)
-						await stream.writeSSE({ event: "brazil-unavailable", data: "{}" });
+						await stream.writeSSE({
+							event: "americas-unavailable",
+							data: "{}",
+						});
 				}
 			if (tick < 3 && !stream.aborted)
 				await new Promise<void>((resolve) => {

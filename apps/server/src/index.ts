@@ -1,7 +1,7 @@
 import { syncCblolResults } from "@esports-simulator/api/cblol/sync";
 import { syncLecResults } from "@esports-simulator/api/lec/sync";
 import { syncKickoffResults } from "@esports-simulator/api/vct/kickoff-sync";
-import { syncBrazilResults } from "@esports-simulator/api/vct/sync";
+import { syncAmericasResults } from "@esports-simulator/api/vct/sync";
 import { serve } from "@hono/node-server";
 import { createApp } from "./app";
 import { ENV } from "./env.server";
@@ -22,7 +22,7 @@ if (process.env.NODE_ENV !== "test") {
 		try {
 			const results = await Promise.allSettled([
 				syncWorldsResults(db),
-				syncBrazilResults(db),
+				syncAmericasResults(db),
 				syncKickoffResults(db),
 				syncLecResults(db),
 				syncCblolResults(db),

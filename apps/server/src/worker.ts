@@ -2,7 +2,7 @@ import type { D1Database, Fetcher } from "@cloudflare/workers-types";
 import { syncCblolResults } from "@esports-simulator/api/cblol/sync";
 import { syncLecResults } from "@esports-simulator/api/lec/sync";
 import { syncKickoffResults } from "@esports-simulator/api/vct/kickoff-sync";
-import { syncBrazilResults } from "@esports-simulator/api/vct/sync";
+import { syncAmericasResults } from "@esports-simulator/api/vct/sync";
 import { createCloudflareAuth } from "@esports-simulator/auth/cloudflare";
 import { createD1Store } from "@esports-simulator/db/d1/index";
 import { createApp } from "./app";
@@ -25,7 +25,7 @@ export default {
 			syncLecResults(db),
 			syncCblolResults(db),
 		]);
-		const heavier = await Promise.allSettled([syncBrazilResults(db)]);
+		const heavier = await Promise.allSettled([syncAmericasResults(db)]);
 		const failures = [...lighter, ...heavier].filter(
 			(result) => result.status === "rejected",
 		);
