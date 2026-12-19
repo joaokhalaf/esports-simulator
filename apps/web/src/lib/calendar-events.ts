@@ -3,7 +3,7 @@ export type CalendarEvent = {
 	date?: string;
 	detail: string;
 	source: string;
-	simulator?: "kickoff-americas" | "kickoff-emea" | "lec";
+	simulator?: "kickoff-americas" | "kickoff-emea" | "lec" | "cblol";
 };
 
 const riotHosts = "https://lolesports.com/en-US/news/lol-esports-in-2025";
@@ -52,9 +52,12 @@ export const lolRegionalEvents: CalendarEvent[] = [
 			"https://lolesports.com/en-PH/news/lcp-2026-promotion-series-everything-you-need-to-know",
 	},
 	{
-		name: "CBLOL 2027",
+		name: "Copa CBLOL 2027",
+		date: "23 jan. a 14 mar.",
+		simulator: "cblol",
 		detail: "Brasil",
-		source: "https://lolesports.com/pt-BR/leagues/cblol",
+		source:
+			"https://lolesports.com/pt-BR/news/copa-cblol-2027-tudo-que-voce-precisa-saber",
 	},
 	{
 		name: "LCS 2027",

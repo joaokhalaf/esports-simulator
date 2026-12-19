@@ -1,0 +1,2786 @@
+{
+	"data": {
+		"__typename": "Query",
+		"esports": {
+			"__typename": "EsportsData",
+			"events": [
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 1",
+					"id": "117710319785951532",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951533",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951532",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "LOS",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951532:109480204628225868",
+							"image": "http://static.lolesports.com/teams/1784013312149_LOS-OLaranja.png",
+							"lightImage": null,
+							"name": "LOS",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "109480204628225868"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "FUR",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951532:100205576309502431",
+							"image": "http://static.lolesports.com/teams/FURIA---black.png",
+							"lightImage": "http://static.lolesports.com/teams/FURIA---black.png",
+							"name": "FURIA",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "100205576309502431"
+						}
+					],
+					"startTime": "2027-01-23T16:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 1",
+					"id": "117710319785951566",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951567",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951566",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "KBM",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/1739883216140_CIRCUITO_DESAFIANTE_COLOR_ORANGE.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951566:105549995617170853",
+							"image": "http://static.lolesports.com/teams/1774199720854_kbm_c_w.png",
+							"lightImage": "http://static.lolesports.com/teams/1774199720854_kbm_w.png",
+							"name": "KaBuM! Eports",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "105549995617170853"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "PAIN",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951566:99566408217955692",
+							"image": "http://static.lolesports.com/teams/1674657011011_pain_logo_white.png",
+							"lightImage": null,
+							"name": "paiN Gaming",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408217955692"
+						}
+					],
+					"startTime": "2027-01-23T17:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 1",
+					"id": "117710319785951528",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951529",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951528",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "FX",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951528:109480056092207899",
+							"image": "http://static.lolesports.com/teams/1766161431111_LogoColorida.png",
+							"lightImage": null,
+							"name": "Fluxo W7M",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "109480056092207899"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "KEYD",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951528:99566408219409348",
+							"image": "http://static.lolesports.com/teams/1796663881885_elmo-keyd1.png",
+							"lightImage": null,
+							"name": "Keyd Stars",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408219409348"
+						}
+					],
+					"startTime": "2027-01-23T18:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 1",
+					"id": "117710319785951554",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951555",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951554",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "LOUD",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951554:105397404796640412",
+							"image": "http://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png",
+							"lightImage": "http://static.lolesports.com/teams/Logo-LOUD-Esports-FundoEscuro.png",
+							"name": "LOUD",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "105397404796640412"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "PAIN",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951554:99566408217955692",
+							"image": "http://static.lolesports.com/teams/1674657011011_pain_logo_white.png",
+							"lightImage": null,
+							"name": "paiN Gaming",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408217955692"
+						}
+					],
+					"startTime": "2027-01-23T19:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 1",
+					"id": "117710319785951568",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951569",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951568",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "RED",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951568:99566408221961358",
+							"image": "http://static.lolesports.com/teams/1631820575924_red-2021-worlds.png",
+							"lightImage": null,
+							"name": "RED Kalunga",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408221961358"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "KEYD",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951568:99566408219409348",
+							"image": "http://static.lolesports.com/teams/1796663881885_elmo-keyd1.png",
+							"lightImage": null,
+							"name": "Keyd Stars",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408219409348"
+						}
+					],
+					"startTime": "2027-01-23T20:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 1",
+					"id": "117710319785951534",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951535",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951534",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "FUR",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951534:100205576309502431",
+							"image": "http://static.lolesports.com/teams/FURIA---black.png",
+							"lightImage": "http://static.lolesports.com/teams/FURIA---black.png",
+							"name": "FURIA",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "100205576309502431"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "LOUD",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951534:105397404796640412",
+							"image": "http://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png",
+							"lightImage": "http://static.lolesports.com/teams/Logo-LOUD-Esports-FundoEscuro.png",
+							"name": "LOUD",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "105397404796640412"
+						}
+					],
+					"startTime": "2027-01-24T16:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 1",
+					"id": "117710319785951524",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951525",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951524",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "PAIN",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951524:99566408217955692",
+							"image": "http://static.lolesports.com/teams/1674657011011_pain_logo_white.png",
+							"lightImage": null,
+							"name": "paiN Gaming",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408217955692"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "FX",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951524:109480056092207899",
+							"image": "http://static.lolesports.com/teams/1766161431111_LogoColorida.png",
+							"lightImage": null,
+							"name": "Fluxo W7M",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "109480056092207899"
+						}
+					],
+					"startTime": "2027-01-24T17:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 1",
+					"id": "117710319785951556",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951557",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951556",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "LOUD",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951556:105397404796640412",
+							"image": "http://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png",
+							"lightImage": "http://static.lolesports.com/teams/Logo-LOUD-Esports-FundoEscuro.png",
+							"name": "LOUD",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "105397404796640412"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "RED",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951556:99566408221961358",
+							"image": "http://static.lolesports.com/teams/1631820575924_red-2021-worlds.png",
+							"lightImage": null,
+							"name": "RED Kalunga",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408221961358"
+						}
+					],
+					"startTime": "2027-01-24T18:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 1",
+					"id": "117710319785951550",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951551",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951550",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "KEYD",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951550:99566408219409348",
+							"image": "http://static.lolesports.com/teams/1796663881885_elmo-keyd1.png",
+							"lightImage": null,
+							"name": "Keyd Stars",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408219409348"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "LOS",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951550:109480204628225868",
+							"image": "http://static.lolesports.com/teams/1784013312149_LOS-OLaranja.png",
+							"lightImage": null,
+							"name": "LOS",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "109480204628225868"
+						}
+					],
+					"startTime": "2027-01-24T19:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 1",
+					"id": "117710319785951530",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951531",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951530",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "FX",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951530:109480056092207899",
+							"image": "http://static.lolesports.com/teams/1766161431111_LogoColorida.png",
+							"lightImage": null,
+							"name": "Fluxo W7M",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "109480056092207899"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "KBM",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/1739883216140_CIRCUITO_DESAFIANTE_COLOR_ORANGE.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951530:105549995617170853",
+							"image": "http://static.lolesports.com/teams/1774199720854_kbm_c_w.png",
+							"lightImage": "http://static.lolesports.com/teams/1774199720854_kbm_w.png",
+							"name": "KaBuM! Eports",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "105549995617170853"
+						}
+					],
+					"startTime": "2027-01-24T20:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 2",
+					"id": "117710319785951564",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951565",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951564",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "PAIN",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951564:99566408217955692",
+							"image": "http://static.lolesports.com/teams/1674657011011_pain_logo_white.png",
+							"lightImage": null,
+							"name": "paiN Gaming",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408217955692"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "KEYD",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951564:99566408219409348",
+							"image": "http://static.lolesports.com/teams/1796663881885_elmo-keyd1.png",
+							"lightImage": null,
+							"name": "Keyd Stars",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408219409348"
+						}
+					],
+					"startTime": "2027-01-30T16:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 2",
+					"id": "117710319785951538",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951539",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951538",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "RED",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951538:99566408221961358",
+							"image": "http://static.lolesports.com/teams/1631820575924_red-2021-worlds.png",
+							"lightImage": null,
+							"name": "RED Kalunga",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408221961358"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "FUR",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951538:100205576309502431",
+							"image": "http://static.lolesports.com/teams/FURIA---black.png",
+							"lightImage": "http://static.lolesports.com/teams/FURIA---black.png",
+							"name": "FURIA",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "100205576309502431"
+						}
+					],
+					"startTime": "2027-01-30T17:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 2",
+					"id": "117710319785951560",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951561",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951560",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "KBM",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/1739883216140_CIRCUITO_DESAFIANTE_COLOR_ORANGE.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951560:105549995617170853",
+							"image": "http://static.lolesports.com/teams/1774199720854_kbm_c_w.png",
+							"lightImage": "http://static.lolesports.com/teams/1774199720854_kbm_w.png",
+							"name": "KaBuM! Eports",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "105549995617170853"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "LOUD",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951560:105397404796640412",
+							"image": "http://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png",
+							"lightImage": "http://static.lolesports.com/teams/Logo-LOUD-Esports-FundoEscuro.png",
+							"name": "LOUD",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "105397404796640412"
+						}
+					],
+					"startTime": "2027-01-30T18:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 2",
+					"id": "117710319785951548",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951549",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951548",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "LOS",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951548:109480204628225868",
+							"image": "http://static.lolesports.com/teams/1784013312149_LOS-OLaranja.png",
+							"lightImage": null,
+							"name": "LOS",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "109480204628225868"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "RED",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951548:99566408221961358",
+							"image": "http://static.lolesports.com/teams/1631820575924_red-2021-worlds.png",
+							"lightImage": null,
+							"name": "RED Kalunga",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408221961358"
+						}
+					],
+					"startTime": "2027-01-30T19:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 2",
+					"id": "117710319785951518",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951519",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951518",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "FUR",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951518:100205576309502431",
+							"image": "http://static.lolesports.com/teams/FURIA---black.png",
+							"lightImage": "http://static.lolesports.com/teams/FURIA---black.png",
+							"name": "FURIA",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "100205576309502431"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "FX",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951518:109480056092207899",
+							"image": "http://static.lolesports.com/teams/1766161431111_LogoColorida.png",
+							"lightImage": null,
+							"name": "Fluxo W7M",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "109480056092207899"
+						}
+					],
+					"startTime": "2027-01-30T20:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 2",
+					"id": "117710319785951570",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951571",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951570",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "RED",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951570:99566408221961358",
+							"image": "http://static.lolesports.com/teams/1631820575924_red-2021-worlds.png",
+							"lightImage": null,
+							"name": "RED Kalunga",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408221961358"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "KBM",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/1739883216140_CIRCUITO_DESAFIANTE_COLOR_ORANGE.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951570:105549995617170853",
+							"image": "http://static.lolesports.com/teams/1774199720854_kbm_c_w.png",
+							"lightImage": "http://static.lolesports.com/teams/1774199720854_kbm_w.png",
+							"name": "KaBuM! Eports",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "105549995617170853"
+						}
+					],
+					"startTime": "2027-01-31T16:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 2",
+					"id": "117710319785951540",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951541",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951540",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "KEYD",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951540:99566408219409348",
+							"image": "http://static.lolesports.com/teams/1796663881885_elmo-keyd1.png",
+							"lightImage": null,
+							"name": "Keyd Stars",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408219409348"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "FUR",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951540:100205576309502431",
+							"image": "http://static.lolesports.com/teams/FURIA---black.png",
+							"lightImage": "http://static.lolesports.com/teams/FURIA---black.png",
+							"name": "FURIA",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "100205576309502431"
+						}
+					],
+					"startTime": "2027-01-31T17:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 2",
+					"id": "117710319785951552",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951553",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951552",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "KBM",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/1739883216140_CIRCUITO_DESAFIANTE_COLOR_ORANGE.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951552:105549995617170853",
+							"image": "http://static.lolesports.com/teams/1774199720854_kbm_c_w.png",
+							"lightImage": "http://static.lolesports.com/teams/1774199720854_kbm_w.png",
+							"name": "KaBuM! Eports",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "105549995617170853"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "LOS",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951552:109480204628225868",
+							"image": "http://static.lolesports.com/teams/1784013312149_LOS-OLaranja.png",
+							"lightImage": null,
+							"name": "LOS",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "109480204628225868"
+						}
+					],
+					"startTime": "2027-01-31T18:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 2",
+					"id": "117710319785951522",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951523",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951522",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "LOUD",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951522:105397404796640412",
+							"image": "http://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png",
+							"lightImage": "http://static.lolesports.com/teams/Logo-LOUD-Esports-FundoEscuro.png",
+							"name": "LOUD",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "105397404796640412"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "FX",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951522:109480056092207899",
+							"image": "http://static.lolesports.com/teams/1766161431111_LogoColorida.png",
+							"lightImage": null,
+							"name": "Fluxo W7M",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "109480056092207899"
+						}
+					],
+					"startTime": "2027-01-31T19:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 2",
+					"id": "117710319785951546",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951547",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951546",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "LOS",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951546:109480204628225868",
+							"image": "http://static.lolesports.com/teams/1784013312149_LOS-OLaranja.png",
+							"lightImage": null,
+							"name": "LOS",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "109480204628225868"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "PAIN",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951546:99566408217955692",
+							"image": "http://static.lolesports.com/teams/1674657011011_pain_logo_white.png",
+							"lightImage": null,
+							"name": "paiN Gaming",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408217955692"
+						}
+					],
+					"startTime": "2027-01-31T20:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 3",
+					"id": "117710319785951558",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951559",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951558",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "KEYD",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951558:99566408219409348",
+							"image": "http://static.lolesports.com/teams/1796663881885_elmo-keyd1.png",
+							"lightImage": null,
+							"name": "Keyd Stars",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408219409348"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "LOUD",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951558:105397404796640412",
+							"image": "http://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png",
+							"lightImage": "http://static.lolesports.com/teams/Logo-LOUD-Esports-FundoEscuro.png",
+							"name": "LOUD",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "105397404796640412"
+						}
+					],
+					"startTime": "2027-02-06T16:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 3",
+					"id": "117710319785951520",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951521",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951520",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "FX",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951520:109480056092207899",
+							"image": "http://static.lolesports.com/teams/1766161431111_LogoColorida.png",
+							"lightImage": null,
+							"name": "Fluxo W7M",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "109480056092207899"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "LOS",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951520:109480204628225868",
+							"image": "http://static.lolesports.com/teams/1784013312149_LOS-OLaranja.png",
+							"lightImage": null,
+							"name": "LOS",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "109480204628225868"
+						}
+					],
+					"startTime": "2027-02-06T17:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 3",
+					"id": "117710319785951562",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951563",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951562",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "PAIN",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951562:99566408217955692",
+							"image": "http://static.lolesports.com/teams/1674657011011_pain_logo_white.png",
+							"lightImage": null,
+							"name": "paiN Gaming",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408217955692"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "RED",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951562:99566408221961358",
+							"image": "http://static.lolesports.com/teams/1631820575924_red-2021-worlds.png",
+							"lightImage": null,
+							"name": "RED Kalunga",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408221961358"
+						}
+					],
+					"startTime": "2027-02-06T18:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 3",
+					"id": "117710319785951542",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951543",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951542",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "FUR",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951542:100205576309502431",
+							"image": "http://static.lolesports.com/teams/FURIA---black.png",
+							"lightImage": "http://static.lolesports.com/teams/FURIA---black.png",
+							"name": "FURIA",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "100205576309502431"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "KBM",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/1739883216140_CIRCUITO_DESAFIANTE_COLOR_ORANGE.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951542:105549995617170853",
+							"image": "http://static.lolesports.com/teams/1774199720854_kbm_c_w.png",
+							"lightImage": "http://static.lolesports.com/teams/1774199720854_kbm_w.png",
+							"name": "KaBuM! Eports",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "105549995617170853"
+						}
+					],
+					"startTime": "2027-02-06T19:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 3",
+					"id": "117710319785951526",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951527",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951526",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "RED",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951526:99566408221961358",
+							"image": "http://static.lolesports.com/teams/1631820575924_red-2021-worlds.png",
+							"lightImage": null,
+							"name": "RED Kalunga",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408221961358"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "FX",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951526:109480056092207899",
+							"image": "http://static.lolesports.com/teams/1766161431111_LogoColorida.png",
+							"lightImage": null,
+							"name": "Fluxo W7M",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "109480056092207899"
+						}
+					],
+					"startTime": "2027-02-07T16:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 3",
+					"id": "117710319785951544",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951545",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951544",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "LOUD",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951544:105397404796640412",
+							"image": "http://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png",
+							"lightImage": "http://static.lolesports.com/teams/Logo-LOUD-Esports-FundoEscuro.png",
+							"name": "LOUD",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "105397404796640412"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "LOS",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951544:109480204628225868",
+							"image": "http://static.lolesports.com/teams/1784013312149_LOS-OLaranja.png",
+							"lightImage": null,
+							"name": "LOS",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "109480204628225868"
+						}
+					],
+					"startTime": "2027-02-07T17:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 3",
+					"id": "117710319785951536",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951537",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951536",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "PAIN",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951536:99566408217955692",
+							"image": "http://static.lolesports.com/teams/1674657011011_pain_logo_white.png",
+							"lightImage": null,
+							"name": "paiN Gaming",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408217955692"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "FUR",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951536:100205576309502431",
+							"image": "http://static.lolesports.com/teams/FURIA---black.png",
+							"lightImage": "http://static.lolesports.com/teams/FURIA---black.png",
+							"name": "FURIA",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "100205576309502431"
+						}
+					],
+					"startTime": "2027-02-07T18:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Semana 3",
+					"id": "117710319785951572",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117710319785951573",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117710319785951572",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 1,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "KBM",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/1739883216140_CIRCUITO_DESAFIANTE_COLOR_ORANGE.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951572:105549995617170853",
+							"image": "http://static.lolesports.com/teams/1774199720854_kbm_c_w.png",
+							"lightImage": "http://static.lolesports.com/teams/1774199720854_kbm_w.png",
+							"name": "KaBuM! Eports",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "105549995617170853"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "KEYD",
+							"homeLeague": {
+								"__typename": "HomeLeague",
+								"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+								"regionSlug": "br"
+							},
+							"id": "117710319785951572:99566408219409348",
+							"image": "http://static.lolesports.com/teams/1796663881885_elmo-keyd1.png",
+							"lightImage": null,
+							"name": "Keyd Stars",
+							"result": {
+								"__typename": "TeamResult",
+								"gameWins": 0,
+								"outcome": null
+							},
+							"teamId": "99566408219409348"
+						}
+					],
+					"startTime": "2027-02-07T19:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Fase de Entrada",
+					"id": "117801901816856842",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117801901816856843",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							},
+							{
+								"__typename": "Game",
+								"id": "117801901816856844",
+								"number": 2,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							},
+							{
+								"__typename": "Game",
+								"id": "117801901816856845",
+								"number": 3,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117801901816856842",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 3,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "TBD",
+							"homeLeague": null,
+							"id": "117801901816856842:0",
+							"image": "https://static.lolesports.com/teams/team-tbd.png",
+							"lightImage": "https://static.lolesports.com/teams/team-tbd-light.png",
+							"name": "TBD",
+							"result": null,
+							"teamId": "0"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "TBD",
+							"homeLeague": null,
+							"id": "117801901816856842:0",
+							"image": "https://static.lolesports.com/teams/team-tbd.png",
+							"lightImage": "https://static.lolesports.com/teams/team-tbd-light.png",
+							"name": "TBD",
+							"result": null,
+							"teamId": "0"
+						}
+					],
+					"startTime": "2027-02-13T16:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Fase de Entrada",
+					"id": "117801901816856846",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117801901816856847",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							},
+							{
+								"__typename": "Game",
+								"id": "117801901816856848",
+								"number": 2,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							},
+							{
+								"__typename": "Game",
+								"id": "117801901816856849",
+								"number": 3,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117801901816856846",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 3,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "TBD",
+							"homeLeague": null,
+							"id": "117801901816856846:0",
+							"image": "https://static.lolesports.com/teams/team-tbd.png",
+							"lightImage": "https://static.lolesports.com/teams/team-tbd-light.png",
+							"name": "TBD",
+							"result": null,
+							"teamId": "0"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "TBD",
+							"homeLeague": null,
+							"id": "117801901816856846:0",
+							"image": "https://static.lolesports.com/teams/team-tbd.png",
+							"lightImage": "https://static.lolesports.com/teams/team-tbd-light.png",
+							"name": "TBD",
+							"result": null,
+							"teamId": "0"
+						}
+					],
+					"startTime": "2027-02-13T19:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				},
+				{
+					"__typename": "EventMatch",
+					"blockName": "Fase de Entrada",
+					"id": "117801901816856850",
+					"league": {
+						"__typename": "League",
+						"displayPriority": {
+							"__typename": "Priority",
+							"position": 0,
+							"status": "selected"
+						},
+						"id": "98767991332355509",
+						"image": "http://static.lolesports.com/leagues/cblol-logo-symbol-offwhite.png",
+						"name": "CBLOL",
+						"slug": "cblol-brazil"
+					},
+					"match": {
+						"__typename": "Match",
+						"flags": [],
+						"games": [
+							{
+								"__typename": "Game",
+								"id": "117801901816856851",
+								"number": 1,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							},
+							{
+								"__typename": "Game",
+								"id": "117801901816856852",
+								"number": 2,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							},
+							{
+								"__typename": "Game",
+								"id": "117801901816856853",
+								"number": 3,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							},
+							{
+								"__typename": "Game",
+								"id": "117801901816856854",
+								"number": 4,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							},
+							{
+								"__typename": "Game",
+								"id": "117801901816856855",
+								"number": 5,
+								"state": "unstarted",
+								"vods": [],
+								"recaps": []
+							}
+						],
+						"id": "117801901816856850",
+						"state": "unstarted",
+						"strategy": {
+							"__typename": "MatchStrategy",
+							"count": 5,
+							"type": "bestOf"
+						},
+						"type": "normal"
+					},
+					"matchTeams": [
+						{
+							"__typename": "MatchTeam",
+							"code": "TBD",
+							"homeLeague": null,
+							"id": "117801901816856850:0",
+							"image": "https://static.lolesports.com/teams/team-tbd.png",
+							"lightImage": "https://static.lolesports.com/teams/team-tbd-light.png",
+							"name": "TBD",
+							"result": null,
+							"teamId": "0"
+						},
+						{
+							"__typename": "MatchTeam",
+							"code": "TBD",
+							"homeLeague": null,
+							"id": "117801901816856850:0",
+							"image": "https://static.lolesports.com/teams/team-tbd.png",
+							"lightImage": "https://static.lolesports.com/teams/team-tbd-light.png",
+							"name": "TBD",
+							"result": null,
+							"teamId": "0"
+						}
+					],
+					"startTime": "2027-02-14T16:00:00Z",
+					"state": "unstarted",
+					"streams": [],
+					"tournament": {
+						"__typename": "Tournament",
+						"id": "117710290554180417",
+						"name": "Copa CBLOL 2027",
+						"state": "unstarted"
+					},
+					"type": "match"
+				}
+			],
+			"pages": { "__typename": "Pages", "newer": null, "older": null }
+		}
+	}
+}

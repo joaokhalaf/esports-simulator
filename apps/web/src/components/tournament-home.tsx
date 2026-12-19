@@ -1,3 +1,4 @@
+import { cblolTeams } from "@esports-simulator/api/cblol/cup";
 import {
 	lecRegular,
 	lecSchedule,
@@ -69,6 +70,7 @@ const games = [
 
 const lineups: Partial<Record<ChampionshipId, readonly { image: string }[]>> = {
 	lec: lecTeams,
+	cblol: cblolTeams,
 	"kickoff-americas": kickoffs.americas.teams,
 	"kickoff-emea": kickoffs.emea.teams,
 };

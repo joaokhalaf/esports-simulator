@@ -95,7 +95,7 @@
 	background: var(--surface-2);
 	color: var(--text-muted);
 }
-.lec-table tbody tr:nth-child(7) :is(th, td) {
+.lec-table tr[data-zone="lower"] + tr[data-zone="out"] :is(th, td) {
 	border-top: 2px solid var(--text);
 }
 .lec-table > p {
@@ -115,6 +115,11 @@
 	min-width: 0;
 }
 
+@media (min-width: 801px) {
+	.cblol-lane .sim-rounds {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
 @media (max-width: 1100px) {
 	.lec-regular {
 		grid-template-columns: minmax(0, 1fr);

@@ -11,9 +11,9 @@ test("home filters tournaments, handles no results and links to official sources
 	await page
 		.getByRole("button", { name: "League of Legends", exact: true })
 		.click();
-	await search.fill("CBLOL");
+	await search.fill("LCS");
 	await expect(page.locator(".home-event")).toHaveCount(1);
-	await expect(page.locator(".home-event")).toContainText("CBLOL 2027");
+	await expect(page.locator(".home-event")).toContainText("LCS 2027");
 	await expect(page.locator(".home-event")).toHaveAttribute(
 		"href",
 		/^https:\/\/lolesports.com\//,
