@@ -2,13 +2,17 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
-	americasRegionIds,
 	americasTeams,
-	applyAmericasPublished,
 	newAmericasDraft,
+	publishedAmericasDraft,
 	simulateAmericas,
 } from "../src/vct/americas";
-import { officialAmericas, officialBrazil } from "../src/vct/official-results";
+import { resolveKickoff } from "../src/vct/kickoff-results";
+import {
+	officialAmericas,
+	officialBrazil,
+	officialKickoffSlots,
+} from "../src/vct/official-results";
 import { validateVctSnapshot, vctIsStale } from "../src/vct/results";
 
 const snapshot = validateVctSnapshot(
@@ -75,14 +79,9 @@ test("collected results only look stale after a collection was missed", () => {
 	assert.equal(vctIsStale(during, new Date("2026-11-21T12:30:00Z")), true);
 });
 
-const publishedDraft = () =>
-	americasRegionIds.reduce(
-		(draft, region) => applyAmericasPublished(draft, region),
-		newAmericasDraft(),
-	);
 function simulateOfficial(
 	data = snapshot,
-	draft = publishedDraft(),
+	draft = publishedAmericasDraft(),
 	fill?: Parameters<typeof simulateAmericas>[1],
 ) {
 	const official = officialAmericas(data);
@@ -132,20 +131,21 @@ test("every finished Americas stage comes from VLR and the pending LCQ final sta
 	);
 });
 
-test("the LCQ final fills the last Kickoff slot as soon as VLR reports it", () => {
-	const matches = snapshot.matches.map((match) =>
+const withLcqFinal = (score: [number, number]) => ({
+	...snapshot,
+	matches: snapshot.matches.map((match) =>
 		match.eventId === 3180 && match.round === "Grand Final"
 			? {
 					...match,
 					status: "completed" as const,
-					outcome: {
-						kind: "reported-score" as const,
-						score: [1, 3] as [number, number],
-					},
+					outcome: { kind: "reported-score" as const, score },
 				}
 			: match,
-	);
-	const { result, name } = simulateOfficial({ ...snapshot, matches });
+	),
+});
+
+test("the LCQ final fills the last Kickoff slot as soon as VLR reports it", () => {
+	const { result, name } = simulateOfficial(withLcqFinal([1, 3]));
 	assert.equal(name(result.qualifiers.lcq), "LEONES");
 	assert.equal(result.confirmed.lcq, true);
 });
@@ -156,9 +156,11 @@ test("random simulation and example rosters never overwrite official results", (
 			.filter(({ origin }) => origin === "real")
 			.map(({ id, score }) => [id, score]);
 	const untouched = simulateOfficial().result;
-	const randomized = simulateOfficial(snapshot, publishedDraft(), () => [
-		0, 3,
-	]).result;
+	const randomized = simulateOfficial(
+		snapshot,
+		publishedAmericasDraft(),
+		() => [0, 3],
+	).result;
 	assert.ok(real(untouched).length > 100);
 	assert.deepEqual(real(randomized), real(untouched));
 	const examples = simulateOfficial(snapshot, newAmericasDraft()).result;
@@ -169,4 +171,21 @@ test("random simulation and example rosters never overwrite official results", (
 		latam: false,
 		lcq: false,
 	});
+});
+
+test("the Kickoff bracket names each qualified team before Riot publishes its match", () => {
+	const names = (data: typeof snapshot) => {
+		const { teams } = resolveKickoff(
+			"americas",
+			[],
+			officialKickoffSlots(data),
+		);
+		return [teams[2]?.name, teams[5]?.name];
+	};
+	assert.deepEqual(names(snapshot), ["9z Globant", "Vaga LCQ"]);
+	assert.deepEqual(names(withLcqFinal([3, 1])), ["9z Globant", "YFP"]);
+	assert.deepEqual(names({ ...snapshot, matches: [] }), [
+		"Vaga LATAM",
+		"Vaga LCQ",
+	]);
 });

@@ -17,11 +17,12 @@ import {
 	openSharedKickoff,
 	shareKickoff,
 } from "@esports-simulator/api/vct/kickoff-share";
+import { officialKickoffSlots } from "@esports-simulator/api/vct/official-results";
 import type { Score } from "@esports-simulator/api/worlds/model";
 import { useQuery } from "@tanstack/react-query";
 import { Link, linkOptions, useNavigate } from "@tanstack/react-router";
 import { Dices, RotateCcw, Undo2 } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { usePicksDraft } from "@/lib/use-picks-draft";
 import { orpc } from "@/utils/orpc";
 import {
@@ -121,7 +122,19 @@ export function KickoffSimulator({
 		staleTime: 30_000,
 	});
 	const snapshot = results.data?.snapshot;
-	const official = resolveKickoff(region, snapshot?.matches ?? []);
+	const qualifiers = useQuery({
+		...orpc.vct.americas.queryOptions(),
+		enabled: region === "americas",
+		refetchInterval: 60_000,
+		staleTime: 30_000,
+	});
+	const collected =
+		region === "americas" ? qualifiers.data?.snapshot : undefined;
+	const qualified = useMemo(
+		() => (collected ? officialKickoffSlots(collected) : undefined),
+		[collected],
+	);
+	const official = resolveKickoff(region, snapshot?.matches ?? [], qualified);
 	const state = {
 		entrants: official.entrants,
 		...(shared

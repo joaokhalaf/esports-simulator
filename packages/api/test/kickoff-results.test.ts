@@ -78,7 +78,10 @@ test("qualifier slots take the real team as soon as its opening match is publish
 			score: [0, 0],
 		}),
 	);
-	const { teams, real, scheduled } = resolveKickoff("americas", opening);
+	const { teams, real, scheduled } = resolveKickoff("americas", opening, {
+		latam: "9z Globant",
+		lcq: "YFP",
+	});
 	assert.equal(teams.find(({ id }) => id === "latam")?.name, "Real latam");
 	assert.equal(teams.find(({ id }) => id === "lcq")?.sourceId, "901");
 	assert.deepEqual(real, {});

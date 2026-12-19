@@ -192,6 +192,10 @@ export function applyAmericasPublished(
 	return { ...next, picks: result.picks, lcqEliminated: result.lcqEliminated };
 }
 
+/** The scenario where every region follows the published data. */
+export const publishedAmericasDraft = () =>
+	americasRegionIds.reduce(applyAmericasPublished, newAmericasDraft());
+
 function seedOrder(size: number): number[] {
 	let seeds = [1];
 	for (let length = 2; length <= size; length *= 2) {

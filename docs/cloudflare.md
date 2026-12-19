@@ -66,7 +66,7 @@ O Worker exporta `scheduled()` e o Alchemy configura o cron `*/5 * * * *`. A cad
 
 No modo **Situação atual**, a interface aplica as novidades sem recarregar e preserva palpites compatíveis. **Do início** continua livre, com aplicação explícita das novas versões. Dados atrasados e mensagens inválidas são ignorados. Abas ocultas pausam a conexão e consultam a versão atual ao retornar. O menu `⋯` mantém uma atualização manual para recuperação.
 
-O evento `coverage` informa que o Worlds usa coleta automática e que o VCT Americas ainda usa base manual. O stream não coleta resultados de Valorant nem presume que essas fontes já estejam integradas.
+O evento `coverage` informa que o Worlds e o VCT Americas usam coleta automática. O stream não coleta resultados; só envia o que o cron publicou no banco.
 
 No Node.js, o servidor também coleta ao iniciar e a cada cinco minutos; esse agendamento é desativado com `NODE_ENV=test`. No Wrangler local, o cron precisa ser disparado pelo mecanismo de testes de scheduled events. O deploy só ativa o cron remoto quando essa revisão da infraestrutura for publicada.
 

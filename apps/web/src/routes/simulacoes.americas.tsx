@@ -7,6 +7,7 @@ import {
 	applyAmericasPublished,
 	newAmericasDraft,
 	parseAmericasDraft,
+	publishedAmericasDraft,
 	type QualifierMatch,
 	type QualifierStage,
 	simulateAmericas,
@@ -49,19 +50,14 @@ const slots = [
 	{ id: "lcq", title: "Última vaga, via LCQ" },
 ] as const;
 
-function publishedDraft() {
-	return americasRegionIds.reduce(
-		(draft, region) => applyAmericasPublished(draft, region),
-		newAmericasDraft(),
-	);
-}
-
 function readDraft() {
 	try {
 		const raw = localStorage.getItem(draftKey);
-		return (raw && parseAmericasDraft(JSON.parse(raw))) || publishedDraft();
+		return (
+			(raw && parseAmericasDraft(JSON.parse(raw))) || publishedAmericasDraft()
+		);
 	} catch {
-		return publishedDraft();
+		return publishedAmericasDraft();
 	}
 }
 

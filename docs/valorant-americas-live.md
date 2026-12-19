@@ -39,6 +39,10 @@ das Américas usa esses resultados só nas regiões com dados publicados; um
 cenário com equipes de exemplo continua livre. Nomes do VLR que diferem da base
 curada passam pela tabela de apelidos em `official-results.ts`.
 
+O simulador do Kickoff Americas usa o mesmo snapshot para nomear as vagas LATAM e LCQ
+assim que cada final termina. Quando a Riot publica o confronto de estreia, os dados
+dela substituem o nome vindo do VLR.
+
 A aba Partidas · VLR da página do Brasil mostra só o evento 3183.
 
 As fixtures offline são as páginas reais dos seis eventos, salvas em 18/dez/2026,

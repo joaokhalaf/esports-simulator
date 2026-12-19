@@ -1,9 +1,12 @@
 import type { Score } from "../worlds/model";
 import {
 	type AmericasRegion,
+	americasTeams,
 	newStanding,
+	publishedAmericasDraft,
 	type QualifierMatch,
 	type Standing,
+	simulateAmericas,
 	standingsOrder,
 	updateStandings,
 } from "./americas";
@@ -253,4 +256,19 @@ export function officialAmericas(snapshot: VctSnapshot): OfficialAmericas {
 				: [found.score[1], found.score[0]];
 		},
 	};
+}
+
+/** Names of the teams that already won the Kickoff slots Riot still lists as open. */
+export function officialKickoffSlots(snapshot: VctSnapshot) {
+	const official = officialAmericas(snapshot);
+	const draft = publishedAmericasDraft();
+	const { qualifiers, confirmed } = simulateAmericas(
+		draft,
+		undefined,
+		official,
+	);
+	const teams = americasTeams(draft, official);
+	const winner = (slot: "latam" | "lcq") =>
+		confirmed[slot] ? teams.get(qualifiers[slot] ?? "")?.name : undefined;
+	return { latam: winner("latam"), lcq: winner("lcq") };
 }
