@@ -7,7 +7,7 @@ function isD1(db: WorldsDatabase): db is D1Store {
 	return "dialect" in db && db.dialect === "d1";
 }
 
-export type VctResultsId = "brazil" | "kickoff" | "lec-winter-2027";
+export type VctResultsId = "americas" | "kickoff" | "lec-winter-2027";
 
 export async function latestVctResults(
 	db: WorldsDatabase,

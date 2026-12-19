@@ -4,9 +4,9 @@ import { validateKickoffSnapshot } from "../vct/kickoff-results";
 import { validateVctSnapshot } from "../vct/results";
 
 export const vctRouter = {
-	brazil: publicProcedure.handler(async ({ context }) => {
+	americas: publicProcedure.handler(async ({ context }) => {
 		try {
-			const payload = await repository.latestVctResults(context.db, "brazil");
+			const payload = await repository.latestVctResults(context.db, "americas");
 			return {
 				snapshot: payload ? validateVctSnapshot(payload) : null,
 				storageAvailable: true,

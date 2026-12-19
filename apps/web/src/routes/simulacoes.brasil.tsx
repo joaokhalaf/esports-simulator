@@ -8,7 +8,7 @@ import {
 	simulateBrazil,
 	simulateBrazilStage,
 } from "@esports-simulator/api/vct/brazil";
-import { officialBrazil } from "@esports-simulator/api/vct/brazil-results";
+import { officialBrazil } from "@esports-simulator/api/vct/official-results";
 import { vctIsStale } from "@esports-simulator/api/vct/results";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
@@ -54,7 +54,7 @@ function BrazilQualifier() {
 	);
 	const [storageError, setStorageError] = useState(false);
 	const live = useQuery({
-		...orpc.vct.brazil.queryOptions(),
+		...orpc.vct.americas.queryOptions(),
 		refetchInterval: 60_000,
 		staleTime: 30_000,
 	});
@@ -64,6 +64,8 @@ function BrazilQualifier() {
 		[collected],
 	);
 	const official = mode === "current" ? finished : null;
+	const brazilMatches =
+		collected?.matches.filter(({ eventId }) => eventId === 3183) ?? [];
 	const result = official ?? simulateBrazil(draft);
 	const phase = tab === "swiss" || tab === "playoffs" ? tab : null;
 	const matches = result.matches.filter((match) => match.stage === phase);
@@ -371,7 +373,7 @@ function BrazilQualifier() {
 									<time dateTime={collected.collectedAt}>
 										{new Date(collected.collectedAt).toLocaleString("pt-BR")}
 									</time>
-									. {collected.matches.length} partidas.
+									. {brazilMatches.length} partidas.
 								</p>
 								{vctIsStale(collected.collectedAt) && (
 									<p className="notice">
@@ -385,7 +387,7 @@ function BrazilQualifier() {
 									</p>
 								)}
 								<div className="result-grid">
-									{collected.matches.map((match) => (
+									{brazilMatches.map((match) => (
 										<article
 											key={match.id}
 											className="result-card"
