@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import {
 	kickoffFormat,
@@ -153,4 +154,26 @@ test("mobile shows one bracket at a time without page overflow", async ({
 			() => document.documentElement.scrollWidth <= innerWidth,
 		),
 	).toBe(true);
+});
+
+test("qualified teams take the open slots as soon as their finals end", async ({
+	page,
+}) => {
+	const snapshot = JSON.parse(
+		readFileSync("packages/api/test/fixtures/vlr-americas.json", "utf8"),
+	);
+	for (const match of snapshot.matches)
+		if (match.eventId === 3180 && match.round === "Grand Final")
+			Object.assign(match, {
+				status: "completed",
+				outcome: { kind: "reported-score", score: [3, 1] },
+			});
+	await serveResults(page, null);
+	await page.route("**/rpc/vct/americas", (route) =>
+		route.fulfill({ json: { json: { snapshot, storageAvailable: true } } }),
+	);
+	await page.goto("/simulacoes/kickoff");
+	await expect(series(page, "S1·2")).toContainText("9z Globant");
+	await expect(series(page, "S1·3")).toContainText("YFP");
+	await expect(page.getByText("Vaga LCQ")).toHaveCount(0);
 });
