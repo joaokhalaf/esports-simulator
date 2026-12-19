@@ -11,6 +11,7 @@ const logos: readonly (readonly [prefix: string, file: string])[] = [
 	["LCP", "1733468139601_lcp-color-golden.png"],
 	["LCS", "1706356907418_LCSNew-01-FullonDark.png"],
 	["CBLOL", "cblol-logo-symbol-offwhite.png"],
+	["Copa CBLOL", "cblol-logo-symbol-offwhite.png"],
 	[
 		"Kickoff Americas",
 		"1757677856494_VCT23_INT_AMERICAS_Logo_MARK_RGB_Orange.png",
@@ -50,6 +51,19 @@ export const championships = [
 		storageKey: "lec-winter-2027-picks-v1",
 		count: (draft: { regular?: Picks; playoffs?: Picks }) =>
 			size(draft.regular) + size(draft.playoffs),
+	},
+	{
+		id: "cblol",
+		name: "Copa CBLOL 2027",
+		short: "Copa CBLOL",
+		game: "League of Legends",
+		dates: "23 jan. a 14 mar.",
+		format: "8 times, fase regular, entrada e playoffs",
+		logo: eventLogo("CBLOL"),
+		link: linkOptions({ to: "/simulacoes/cblol" }),
+		storageKey: "cblol-cup-2027-picks-v1",
+		count: (draft: { regular?: Picks; knockout?: Picks }) =>
+			size(draft.regular) + size(draft.knockout),
 	},
 	{
 		id: "kickoff-americas",

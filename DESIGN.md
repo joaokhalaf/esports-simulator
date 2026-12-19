@@ -59,8 +59,12 @@ Tabela de campeonato impressa, marcada com caneta marca-texto. Denso, direto, se
 - 2026-12-16 — Compartilhar começa pela LEC e pelos Kickoffs. O link leva a simulação inteira, sem login e sem banco, e quem abre vê a chave como estava no envio.
 - 2026-12-16 — A imagem mostra o pódio, não a chave: 31 séries não se leem no celular. Só existe com o pódio completo.
 - 2026-12-16 — "Usar este palpite" avisa quantos palpites salvos serão trocados e oferece desfazer.
+- 2026-12-18 — Copa CBLOL reaproveita a página da LEC; a fase de entrada vira uma terceira chave, antes da superior.
+- 2026-12-18 — Na Copa, sem escolha da pessoa, o 1º enfrenta o pior colocado que venceu as quartas. A escolha aparece acima da chave.
+- 2026-12-18 — Série MD1 não mostra seletor de placar: só existe 1–0.
 
 ## Open questions
 
 - O regulamento da LEC 2027 ainda não saiu. Desempates e chave seguem o de 2026.
+- O regulamento da Copa CBLOL 2027 não foi encontrado. A chave e os desempates foram deduzidos dos resultados da Copa 2026; o último desempate (ordem da Copa anterior) é escolha nossa.
 - O card do Worlds e das classificatórias ainda pede confirmação do placar; Kickoff e LEC resolvem em um toque. Unificar?

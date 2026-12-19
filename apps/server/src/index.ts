@@ -1,3 +1,4 @@
+import { syncCblolResults } from "@esports-simulator/api/cblol/sync";
 import { syncLecResults } from "@esports-simulator/api/lec/sync";
 import { syncKickoffResults } from "@esports-simulator/api/vct/kickoff-sync";
 import { syncAmericasResults } from "@esports-simulator/api/vct/sync";
@@ -24,6 +25,7 @@ if (process.env.NODE_ENV !== "test") {
 				syncAmericasResults(db),
 				syncKickoffResults(db),
 				syncLecResults(db),
+				syncCblolResults(db),
 			]);
 			if (results.some((result) => result.status === "rejected"))
 				console.error(

@@ -15,7 +15,7 @@ const teamSchema = z.object({
 export const officialMatchSchema = z.object({
 	id: z.string().min(1),
 	startTime: z.string().datetime(),
-	bestOf: z.union([z.literal(3), z.literal(5)]),
+	bestOf: z.union([z.literal(1), z.literal(3), z.literal(5)]),
 	state: z.enum(["unstarted", "inProgress", "completed"]),
 	teams: z.tuple([teamSchema.nullable(), teamSchema.nullable()]),
 	score: scoreSchema,
@@ -30,7 +30,7 @@ export const hasValidResult = ({
 }: OfficialMatch) =>
 	state !== "completed" || (teams.every(Boolean) && validScore(score, bestOf));
 
-/** Places source matches in the bracket by their teams, never by their order in the source. */
+/** Places source matches in the bracket by their teams and length, never by their order in the source. */
 export function placeResults<Match extends OfficialMatch>(
 	format: BracketFormat,
 	entrants: readonly string[],
@@ -50,12 +50,13 @@ export function placeResults<Match extends OfficialMatch>(
 		const { series } = simulateBracket(format, { entrants, real, picks: {} });
 		for (const {
 			key,
+			bestOf,
 			teams: [a, b],
 		} of series) {
 			if (scheduled[key] || !a || !b) continue;
 			const index = remaining.findIndex((match) => {
 				const pair = pairOf(match);
-				return pair.includes(a) && pair.includes(b);
+				return match.bestOf === bestOf && pair.includes(a) && pair.includes(b);
 			});
 			const [match] = index < 0 ? [] : remaining.splice(index, 1);
 			if (!match) continue;

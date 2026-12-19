@@ -1,0 +1,866 @@
+{
+	"collectedAt": "2026-03-02T00:00:00.000Z",
+	"matches": [
+		{
+			"id": "115565525419348905",
+			"startTime": "2026-01-17T16:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408217955692",
+					"name": "paiN Gaming",
+					"code": "PAIN",
+					"image": "https://static.lolesports.com/teams/1674657011011_pain_logo_white.png"
+				},
+				{
+					"sourceId": "99566408219409348",
+					"name": "Keyd Stars",
+					"code": "KEYD",
+					"image": "https://static.lolesports.com/teams/1796663881885_elmo-keyd1.png"
+				}
+			],
+			"score": [0, 1]
+		},
+		{
+			"id": "115565525419283327",
+			"startTime": "2026-01-17T17:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "109480056092207899",
+					"name": "Fluxo W7M",
+					"code": "FX",
+					"image": "https://static.lolesports.com/teams/1766161431111_LogoColorida.png"
+				},
+				{
+					"sourceId": "99566408221961358",
+					"name": "RED Kalunga",
+					"code": "RED",
+					"image": "https://static.lolesports.com/teams/1631820575924_red-2021-worlds.png"
+				}
+			],
+			"score": [0, 1]
+		},
+		{
+			"id": "115565525419283335",
+			"startTime": "2026-01-17T18:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "100205576309502431",
+					"name": "FURIA",
+					"code": "FUR",
+					"image": "https://static.lolesports.com/teams/FURIA---black.png"
+				},
+				{
+					"sourceId": "105397404796640412",
+					"name": "LOUD",
+					"code": "LOUD",
+					"image": "https://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png"
+				}
+			],
+			"score": [1, 0]
+		},
+		{
+			"id": "115565525419283359",
+			"startTime": "2026-01-17T19:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408219409348",
+					"name": "Keyd Stars",
+					"code": "KEYD",
+					"image": "https://static.lolesports.com/teams/1796663881885_elmo-keyd1.png"
+				},
+				{
+					"sourceId": "109480204628225868",
+					"name": "LOS",
+					"code": "LOS",
+					"image": "https://static.lolesports.com/teams/1784013312149_LOS-OLaranja.png"
+				}
+			],
+			"score": [0, 1]
+		},
+		{
+			"id": "115565525419283331",
+			"startTime": "2026-01-17T20:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "100205576309502431",
+					"name": "FURIA",
+					"code": "FUR",
+					"image": "https://static.lolesports.com/teams/FURIA---black.png"
+				},
+				{
+					"sourceId": "105549995617170853",
+					"name": "LEVIATÁN",
+					"code": "LEV",
+					"image": "https://static.lolesports.com/teams/1643795049372_LEV-CLAROWhite.png"
+				}
+			],
+			"score": [1, 0]
+		},
+		{
+			"id": "115565525419283321",
+			"startTime": "2026-01-18T16:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "109480204628225868",
+					"name": "LOS",
+					"code": "LOS",
+					"image": "https://static.lolesports.com/teams/1784013312149_LOS-OLaranja.png"
+				},
+				{
+					"sourceId": "109480056092207899",
+					"name": "Fluxo W7M",
+					"code": "FX",
+					"image": "https://static.lolesports.com/teams/1766161431111_LogoColorida.png"
+				}
+			],
+			"score": [1, 0]
+		},
+		{
+			"id": "115565525419283337",
+			"startTime": "2026-01-18T17:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "100205576309502431",
+					"name": "FURIA",
+					"code": "FUR",
+					"image": "https://static.lolesports.com/teams/FURIA---black.png"
+				},
+				{
+					"sourceId": "99566408217955692",
+					"name": "paiN Gaming",
+					"code": "PAIN",
+					"image": "https://static.lolesports.com/teams/1674657011011_pain_logo_white.png"
+				}
+			],
+			"score": [1, 0]
+		},
+		{
+			"id": "115565525419283329",
+			"startTime": "2026-01-18T18:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408219409348",
+					"name": "Keyd Stars",
+					"code": "KEYD",
+					"image": "https://static.lolesports.com/teams/1796663881885_elmo-keyd1.png"
+				},
+				{
+					"sourceId": "109480056092207899",
+					"name": "Fluxo W7M",
+					"code": "FX",
+					"image": "https://static.lolesports.com/teams/1766161431111_LogoColorida.png"
+				}
+			],
+			"score": [1, 0]
+		},
+		{
+			"id": "115565525419283361",
+			"startTime": "2026-01-18T19:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408217955692",
+					"name": "paiN Gaming",
+					"code": "PAIN",
+					"image": "https://static.lolesports.com/teams/1674657011011_pain_logo_white.png"
+				},
+				{
+					"sourceId": "105397404796640412",
+					"name": "LOUD",
+					"code": "LOUD",
+					"image": "https://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png"
+				}
+			],
+			"score": [0, 1]
+		},
+		{
+			"id": "115565525419283349",
+			"startTime": "2026-01-18T20:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408221961358",
+					"name": "RED Kalunga",
+					"code": "RED",
+					"image": "https://static.lolesports.com/teams/1631820575924_red-2021-worlds.png"
+				},
+				{
+					"sourceId": "105549995617170853",
+					"name": "LEVIATÁN",
+					"code": "LEV",
+					"image": "https://static.lolesports.com/teams/1643795049372_LEV-CLAROWhite.png"
+				}
+			],
+			"score": [1, 0]
+		},
+		{
+			"id": "115565525419283343",
+			"startTime": "2026-01-24T16:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "109480204628225868",
+					"name": "LOS",
+					"code": "LOS",
+					"image": "https://static.lolesports.com/teams/1784013312149_LOS-OLaranja.png"
+				},
+				{
+					"sourceId": "105549995617170853",
+					"name": "LEVIATÁN",
+					"code": "LEV",
+					"image": "https://static.lolesports.com/teams/1643795049372_LEV-CLAROWhite.png"
+				}
+			],
+			"score": [1, 0]
+		},
+		{
+			"id": "115565525419283339",
+			"startTime": "2026-01-24T17:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "100205576309502431",
+					"name": "FURIA",
+					"code": "FUR",
+					"image": "https://static.lolesports.com/teams/FURIA---black.png"
+				},
+				{
+					"sourceId": "99566408221961358",
+					"name": "RED Kalunga",
+					"code": "RED",
+					"image": "https://static.lolesports.com/teams/1631820575924_red-2021-worlds.png"
+				}
+			],
+			"score": [0, 1]
+		},
+		{
+			"id": "115565525419283351",
+			"startTime": "2026-01-24T18:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "105549995617170853",
+					"name": "LEVIATÁN",
+					"code": "LEV",
+					"image": "https://static.lolesports.com/teams/1643795049372_LEV-CLAROWhite.png"
+				},
+				{
+					"sourceId": "99566408219409348",
+					"name": "Keyd Stars",
+					"code": "KEYD",
+					"image": "https://static.lolesports.com/teams/1796663881885_elmo-keyd1.png"
+				}
+			],
+			"score": [0, 1]
+		},
+		{
+			"id": "115565525419283353",
+			"startTime": "2026-01-24T19:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "105397404796640412",
+					"name": "LOUD",
+					"code": "LOUD",
+					"image": "https://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png"
+				},
+				{
+					"sourceId": "109480204628225868",
+					"name": "LOS",
+					"code": "LOS",
+					"image": "https://static.lolesports.com/teams/1784013312149_LOS-OLaranja.png"
+				}
+			],
+			"score": [0, 1]
+		},
+		{
+			"id": "115565525419283325",
+			"startTime": "2026-01-24T20:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "109480056092207899",
+					"name": "Fluxo W7M",
+					"code": "FX",
+					"image": "https://static.lolesports.com/teams/1766161431111_LogoColorida.png"
+				},
+				{
+					"sourceId": "99566408217955692",
+					"name": "paiN Gaming",
+					"code": "PAIN",
+					"image": "https://static.lolesports.com/teams/1674657011011_pain_logo_white.png"
+				}
+			],
+			"score": [1, 0]
+		},
+		{
+			"id": "115565525419283363",
+			"startTime": "2026-01-25T16:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "105397404796640412",
+					"name": "LOUD",
+					"code": "LOUD",
+					"image": "https://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png"
+				},
+				{
+					"sourceId": "99566408221961358",
+					"name": "RED Kalunga",
+					"code": "RED",
+					"image": "https://static.lolesports.com/teams/1631820575924_red-2021-worlds.png"
+				}
+			],
+			"score": [1, 0]
+		},
+		{
+			"id": "115565525419283319",
+			"startTime": "2026-01-25T17:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "109480056092207899",
+					"name": "Fluxo W7M",
+					"code": "FX",
+					"image": "https://static.lolesports.com/teams/1766161431111_LogoColorida.png"
+				},
+				{
+					"sourceId": "105549995617170853",
+					"name": "LEVIATÁN",
+					"code": "LEV",
+					"image": "https://static.lolesports.com/teams/1643795049372_LEV-CLAROWhite.png"
+				}
+			],
+			"score": [0, 1]
+		},
+		{
+			"id": "115565525419283367",
+			"startTime": "2026-01-25T18:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408217955692",
+					"name": "paiN Gaming",
+					"code": "PAIN",
+					"image": "https://static.lolesports.com/teams/1674657011011_pain_logo_white.png"
+				},
+				{
+					"sourceId": "99566408221961358",
+					"name": "RED Kalunga",
+					"code": "RED",
+					"image": "https://static.lolesports.com/teams/1631820575924_red-2021-worlds.png"
+				}
+			],
+			"score": [0, 1]
+		},
+		{
+			"id": "115565525419283365",
+			"startTime": "2026-01-25T19:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408219409348",
+					"name": "Keyd Stars",
+					"code": "KEYD",
+					"image": "https://static.lolesports.com/teams/1796663881885_elmo-keyd1.png"
+				},
+				{
+					"sourceId": "105397404796640412",
+					"name": "LOUD",
+					"code": "LOUD",
+					"image": "https://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png"
+				}
+			],
+			"score": [0, 1]
+		},
+		{
+			"id": "115565525419283333",
+			"startTime": "2026-01-25T20:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "100205576309502431",
+					"name": "FURIA",
+					"code": "FUR",
+					"image": "https://static.lolesports.com/teams/FURIA---black.png"
+				},
+				{
+					"sourceId": "109480204628225868",
+					"name": "LOS",
+					"code": "LOS",
+					"image": "https://static.lolesports.com/teams/1784013312149_LOS-OLaranja.png"
+				}
+			],
+			"score": [0, 1]
+		},
+		{
+			"id": "115565525419348907",
+			"startTime": "2026-01-31T16:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408221961358",
+					"name": "RED Kalunga",
+					"code": "RED",
+					"image": "https://static.lolesports.com/teams/1631820575924_red-2021-worlds.png"
+				},
+				{
+					"sourceId": "99566408219409348",
+					"name": "Keyd Stars",
+					"code": "KEYD",
+					"image": "https://static.lolesports.com/teams/1796663881885_elmo-keyd1.png"
+				}
+			],
+			"score": [1, 0]
+		},
+		{
+			"id": "115565525418365813",
+			"startTime": "2026-01-31T17:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "109480056092207899",
+					"name": "Fluxo W7M",
+					"code": "FX",
+					"image": "https://static.lolesports.com/teams/1766161431111_LogoColorida.png"
+				},
+				{
+					"sourceId": "100205576309502431",
+					"name": "FURIA",
+					"code": "FUR",
+					"image": "https://static.lolesports.com/teams/FURIA---black.png"
+				}
+			],
+			"score": [0, 1]
+		},
+		{
+			"id": "115565525419283355",
+			"startTime": "2026-01-31T18:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408217955692",
+					"name": "paiN Gaming",
+					"code": "PAIN",
+					"image": "https://static.lolesports.com/teams/1674657011011_pain_logo_white.png"
+				},
+				{
+					"sourceId": "109480204628225868",
+					"name": "LOS",
+					"code": "LOS",
+					"image": "https://static.lolesports.com/teams/1784013312149_LOS-OLaranja.png"
+				}
+			],
+			"score": [1, 0]
+		},
+		{
+			"id": "115565525419283345",
+			"startTime": "2026-01-31T19:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "105549995617170853",
+					"name": "LEVIATÁN",
+					"code": "LEV",
+					"image": "https://static.lolesports.com/teams/1643795049372_LEV-CLAROWhite.png"
+				},
+				{
+					"sourceId": "105397404796640412",
+					"name": "LOUD",
+					"code": "LOUD",
+					"image": "https://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png"
+				}
+			],
+			"score": [1, 0]
+		},
+		{
+			"id": "115565525419283357",
+			"startTime": "2026-02-01T16:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408221961358",
+					"name": "RED Kalunga",
+					"code": "RED",
+					"image": "https://static.lolesports.com/teams/1631820575924_red-2021-worlds.png"
+				},
+				{
+					"sourceId": "109480204628225868",
+					"name": "LOS",
+					"code": "LOS",
+					"image": "https://static.lolesports.com/teams/1784013312149_LOS-OLaranja.png"
+				}
+			],
+			"score": [0, 1]
+		},
+		{
+			"id": "115565525419283341",
+			"startTime": "2026-02-01T17:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "100205576309502431",
+					"name": "FURIA",
+					"code": "FUR",
+					"image": "https://static.lolesports.com/teams/FURIA---black.png"
+				},
+				{
+					"sourceId": "99566408219409348",
+					"name": "Keyd Stars",
+					"code": "KEYD",
+					"image": "https://static.lolesports.com/teams/1796663881885_elmo-keyd1.png"
+				}
+			],
+			"score": [1, 0]
+		},
+		{
+			"id": "115565525419283347",
+			"startTime": "2026-02-01T18:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408217955692",
+					"name": "paiN Gaming",
+					"code": "PAIN",
+					"image": "https://static.lolesports.com/teams/1674657011011_pain_logo_white.png"
+				},
+				{
+					"sourceId": "105549995617170853",
+					"name": "LEVIATÁN",
+					"code": "LEV",
+					"image": "https://static.lolesports.com/teams/1643795049372_LEV-CLAROWhite.png"
+				}
+			],
+			"score": [1, 0]
+		},
+		{
+			"id": "115565525419283323",
+			"startTime": "2026-02-01T19:00:00Z",
+			"bestOf": 1,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "109480056092207899",
+					"name": "Fluxo W7M",
+					"code": "FX",
+					"image": "https://static.lolesports.com/teams/1766161431111_LogoColorida.png"
+				},
+				{
+					"sourceId": "105397404796640412",
+					"name": "LOUD",
+					"code": "LOUD",
+					"image": "https://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png"
+				}
+			],
+			"score": [1, 0]
+		},
+		{
+			"id": "115565621821672067",
+			"startTime": "2026-02-02T21:00:00Z",
+			"bestOf": 3,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408217955692",
+					"name": "paiN Gaming",
+					"code": "PAIN",
+					"image": "https://static.lolesports.com/teams/1674657011011_pain_logo_white.png"
+				},
+				{
+					"sourceId": "99566408219409348",
+					"name": "Keyd Stars",
+					"code": "KEYD",
+					"image": "https://static.lolesports.com/teams/1796663881885_elmo-keyd1.png"
+				}
+			],
+			"score": [1, 2]
+		},
+		{
+			"id": "115847084855702050",
+			"startTime": "2026-02-03T00:00:00Z",
+			"bestOf": 3,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "109480056092207899",
+					"name": "Fluxo W7M",
+					"code": "FX",
+					"image": "https://static.lolesports.com/teams/1766161431111_LogoColorida.png"
+				},
+				{
+					"sourceId": "105549995617170853",
+					"name": "LEVIATÁN",
+					"code": "LEV",
+					"image": "https://static.lolesports.com/teams/1643795049372_LEV-CLAROWhite.png"
+				}
+			],
+			"score": [0, 2]
+		},
+		{
+			"id": "115565621821672075",
+			"startTime": "2026-02-03T21:00:00Z",
+			"bestOf": 5,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408217955692",
+					"name": "paiN Gaming",
+					"code": "PAIN",
+					"image": "https://static.lolesports.com/teams/1674657011011_pain_logo_white.png"
+				},
+				{
+					"sourceId": "105549995617170853",
+					"name": "LEVIATÁN",
+					"code": "LEV",
+					"image": "https://static.lolesports.com/teams/1643795049372_LEV-CLAROWhite.png"
+				}
+			],
+			"score": [1, 3]
+		},
+		{
+			"id": "115565621821672085",
+			"startTime": "2026-02-07T16:00:00Z",
+			"bestOf": 3,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "100205576309502431",
+					"name": "FURIA",
+					"code": "FUR",
+					"image": "https://static.lolesports.com/teams/FURIA---black.png"
+				},
+				{
+					"sourceId": "105549995617170853",
+					"name": "LEVIATÁN",
+					"code": "LEV",
+					"image": "https://static.lolesports.com/teams/1643795049372_LEV-CLAROWhite.png"
+				}
+			],
+			"score": [2, 0]
+		},
+		{
+			"id": "115565621821672081",
+			"startTime": "2026-02-07T19:00:00Z",
+			"bestOf": 3,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408219409348",
+					"name": "Keyd Stars",
+					"code": "KEYD",
+					"image": "https://static.lolesports.com/teams/1796663881885_elmo-keyd1.png"
+				},
+				{
+					"sourceId": "105397404796640412",
+					"name": "LOUD",
+					"code": "LOUD",
+					"image": "https://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png"
+				}
+			],
+			"score": [0, 2]
+		},
+		{
+			"id": "115565621821672093",
+			"startTime": "2026-02-08T16:00:00Z",
+			"bestOf": 3,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "100205576309502431",
+					"name": "FURIA",
+					"code": "FUR",
+					"image": "https://static.lolesports.com/teams/FURIA---black.png"
+				},
+				{
+					"sourceId": "99566408221961358",
+					"name": "RED Kalunga",
+					"code": "RED",
+					"image": "https://static.lolesports.com/teams/1631820575924_red-2021-worlds.png"
+				}
+			],
+			"score": [0, 2]
+		},
+		{
+			"id": "115565621821672089",
+			"startTime": "2026-02-08T19:00:00Z",
+			"bestOf": 3,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "105397404796640412",
+					"name": "LOUD",
+					"code": "LOUD",
+					"image": "https://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png"
+				},
+				{
+					"sourceId": "109480204628225868",
+					"name": "LOS",
+					"code": "LOS",
+					"image": "https://static.lolesports.com/teams/1784013312149_LOS-OLaranja.png"
+				}
+			],
+			"score": [2, 1]
+		},
+		{
+			"id": "115565621821672097",
+			"startTime": "2026-02-14T16:00:00Z",
+			"bestOf": 5,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408219409348",
+					"name": "Keyd Stars",
+					"code": "KEYD",
+					"image": "https://static.lolesports.com/teams/1796663881885_elmo-keyd1.png"
+				},
+				{
+					"sourceId": "105549995617170853",
+					"name": "LEVIATÁN",
+					"code": "LEV",
+					"image": "https://static.lolesports.com/teams/1643795049372_LEV-CLAROWhite.png"
+				}
+			],
+			"score": [1, 3]
+		},
+		{
+			"id": "115565621821672109",
+			"startTime": "2026-02-15T16:00:00Z",
+			"bestOf": 5,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "100205576309502431",
+					"name": "FURIA",
+					"code": "FUR",
+					"image": "https://static.lolesports.com/teams/FURIA---black.png"
+				},
+				{
+					"sourceId": "105549995617170853",
+					"name": "LEVIATÁN",
+					"code": "LEV",
+					"image": "https://static.lolesports.com/teams/1643795049372_LEV-CLAROWhite.png"
+				}
+			],
+			"score": [3, 0]
+		},
+		{
+			"id": "115565621821672103",
+			"startTime": "2026-02-21T16:00:00Z",
+			"bestOf": 5,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408221961358",
+					"name": "RED Kalunga",
+					"code": "RED",
+					"image": "https://static.lolesports.com/teams/1631820575924_red-2021-worlds.png"
+				},
+				{
+					"sourceId": "105397404796640412",
+					"name": "LOUD",
+					"code": "LOUD",
+					"image": "https://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png"
+				}
+			],
+			"score": [1, 3]
+		},
+		{
+			"id": "115565621821672115",
+			"startTime": "2026-02-22T16:00:00Z",
+			"bestOf": 5,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "100205576309502431",
+					"name": "FURIA",
+					"code": "FUR",
+					"image": "https://static.lolesports.com/teams/FURIA---black.png"
+				},
+				{
+					"sourceId": "109480204628225868",
+					"name": "LOS",
+					"code": "LOS",
+					"image": "https://static.lolesports.com/teams/1784013312149_LOS-OLaranja.png"
+				}
+			],
+			"score": [3, 1]
+		},
+		{
+			"id": "115565621821672121",
+			"startTime": "2026-02-28T16:00:00Z",
+			"bestOf": 5,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "100205576309502431",
+					"name": "FURIA",
+					"code": "FUR",
+					"image": "https://static.lolesports.com/teams/FURIA---black.png"
+				},
+				{
+					"sourceId": "99566408221961358",
+					"name": "RED Kalunga",
+					"code": "RED",
+					"image": "https://static.lolesports.com/teams/1631820575924_red-2021-worlds.png"
+				}
+			],
+			"score": [1, 3]
+		},
+		{
+			"id": "115565621821672127",
+			"startTime": "2026-03-01T16:00:00Z",
+			"bestOf": 5,
+			"state": "completed",
+			"teams": [
+				{
+					"sourceId": "99566408221961358",
+					"name": "RED Kalunga",
+					"code": "RED",
+					"image": "https://static.lolesports.com/teams/1631820575924_red-2021-worlds.png"
+				},
+				{
+					"sourceId": "105397404796640412",
+					"name": "LOUD",
+					"code": "LOUD",
+					"image": "https://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png"
+				}
+			],
+			"score": [0, 3]
+		}
+	]
+}

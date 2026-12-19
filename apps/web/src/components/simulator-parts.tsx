@@ -199,7 +199,7 @@ export function SeriesCard({
 					<span className="sim-official">
 						<Lock size={11} aria-hidden="true" /> Oficial
 					</span>
-				) : won === null || locked ? null : (
+				) : won === null || locked || target === 1 ? null : (
 					<fieldset aria-label={`Placar de ${label}`}>
 						{[0, 1, 2]
 							.filter((lost) => lost < target)

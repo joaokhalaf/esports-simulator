@@ -102,6 +102,7 @@ function LolCalendar() {
 			<SimulatorLinks
 				items={[
 					{ id: "lec", action: "Simular a LEC" },
+					{ id: "cblol", action: "Simular a Copa CBLOL" },
 					{ id: "worlds", action: "Simular Worlds 2026" },
 				]}
 			/>
