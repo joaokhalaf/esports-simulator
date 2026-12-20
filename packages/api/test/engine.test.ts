@@ -429,3 +429,76 @@ test("first-round redraw keeps Play-In and respects initial pots and regions", (
 		assert.equal(match.draw, "simulated");
 	}
 });
+
+test("semifinals follow the drawn quarterfinals even when the official semifinalists advance", () => {
+	const played = finish(scenario(7));
+	const knockout = ["quarter", "semi", "final"];
+	const finished = validateSnapshot({
+		...snapshot,
+		matches: snapshot.matches.map((match) => {
+			const simulated = played.result.matches.find((m) => m.id === match.id);
+			return knockout.includes(match.phase) && simulated
+				? { ...match, teams: simulated.teams, score: simulated.score }
+				: match;
+		}),
+	});
+	const semifinalists = played.result.matches
+		.filter((match) => match.phase === "semi")
+		.flatMap((match) => match.teams);
+	const beforeKnockout = Object.fromEntries(
+		Object.entries(played.state.picks).filter(
+			([id]) =>
+				!knockout.includes(
+					finished.matches.find((match) => match.id === id)?.phase ?? "",
+				),
+		),
+	);
+	const pairs = (teams: readonly (readonly (string | null)[])[]) =>
+		teams
+			.map((pair) => [...pair].sort().join(":"))
+			.sort()
+			.join("|");
+	let checked = 0;
+	for (let quarter = 1; quarter <= 200; quarter++) {
+		let state: Scenario = {
+			...played.state,
+			picks: beforeKnockout,
+			drawSeeds: { quarter },
+		};
+		const quarters = simulate(finished, state).matches.filter(
+			(match) => match.phase === "quarter",
+		);
+		const sides = quarters.map((match) =>
+			match.teams.findIndex((team) => semifinalists.includes(team)),
+		);
+		if (
+			quarters.some(
+				(match) =>
+					match.teams.filter((team) => semifinalists.includes(team)).length !==
+					1,
+			)
+		)
+			continue;
+		quarters.forEach((match, index) => {
+			state = setPick(
+				finished,
+				state,
+				match.id,
+				sides[index] === 0 ? [3, 0] : [0, 3],
+			);
+		});
+		const winners = quarters.map(
+			(match, index) => match.teams[sides[index] ?? 0] ?? null,
+		);
+		const bracket = [
+			[winners[0] ?? null, winners[1] ?? null],
+			[winners[2] ?? null, winners[3] ?? null],
+		];
+		const semis = simulate(finished, state)
+			.matches.filter((match) => match.phase === "semi")
+			.map((match) => match.teams);
+		assert.equal(pairs(semis), pairs(bracket), `quarter draw ${quarter}`);
+		checked++;
+	}
+	assert.ok(checked > 0);
+});
