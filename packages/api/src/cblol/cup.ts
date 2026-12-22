@@ -272,7 +272,7 @@ function automaticPath(
 /** Knockout picks only count once every regular season match is decided. */
 export function simulateCblol(
 	{ real, picks }: CblolState,
-	fillScore?: (series: BracketSeries) => Score,
+	fillScore?: (series: BracketSeries) => Score | undefined,
 ) {
 	const regular = simulateBracket(
 		cblolRegular,
