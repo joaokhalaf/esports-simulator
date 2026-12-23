@@ -12,6 +12,7 @@ import {
 	type CblolReal,
 	type CblolState,
 	cblolKnockout,
+	cblolOpening,
 	cblolPaths,
 	cblolRegular,
 	cblolTeams,
@@ -22,40 +23,63 @@ import {
 const entrants = cblolTeams.map(({ id }) => id);
 const basis = ["cblol-cup-2027", cblolRegular, cblolKnockout, entrants];
 const regularLength = cblolRegular.series.length;
+const openingLength = cblolOpening.series.length;
+const automaticPath = "q0";
 
 export type SharedCblol = {
 	regular: SharedBracket;
 	knockout: SharedBracket;
-	path: CblolPath;
+	path: CblolPath | null;
 };
 
 export const shareCblol = ({
 	regular,
 	knockout,
 	path,
-}: Pick<ReturnType<typeof simulateCblol>, "regular" | "knockout" | "path">) =>
-	sealCode(encodeSeries(regular) + path + encodeSeries(knockout), basis);
+	automatic,
+}: Pick<
+	ReturnType<typeof simulateCblol>,
+	"regular" | "knockout" | "path" | "automatic"
+>) =>
+	sealCode(
+		encodeSeries(regular) +
+			(automatic ? automaticPath : path) +
+			encodeSeries(knockout),
+		basis,
+	);
 
 export function openSharedCblol(sealed: string): SharedCblol | null {
 	const code = openCode(sealed, basis);
 	if (code === null) return null;
-	const path = cblolPaths.find(
-		(item) => code.slice(regularLength, regularLength + 2) === item,
-	);
+	const pathCode = code.slice(regularLength, regularLength + 2);
+	const path =
+		pathCode === automaticPath
+			? null
+			: cblolPaths.find((item) => pathCode === item);
 	const regular = decodeSeries(
 		cblolRegular,
 		entrants,
 		code.slice(0, regularLength),
 	);
-	if (!path || !regular) return null;
-	const { bracket, complete } = simulateCblol({
-		real: { regular: {}, knockout: {}, path: null },
-		picks: { ...emptyCblolPicks, regular: regular.picks, path },
-	});
-	const knockout = decodeSeries(
-		cblolKnockout[path],
+	if (path === undefined || !regular) return null;
+	const knockoutCode = code.slice(regularLength + 2);
+	const season = (knockout: SharedBracket["picks"]) =>
+		simulateCblol({
+			real: { regular: {}, knockout: {}, path: null },
+			picks: { ...emptyCblolPicks, regular: regular.picks, knockout, path },
+		});
+	const { bracket } = season({});
+	const opening = decodeSeries(
+		cblolOpening,
 		bracket.entrants,
-		code.slice(regularLength + 2),
+		knockoutCode.slice(0, openingLength),
+	);
+	if (!opening) return null;
+	const { complete, path: chosen } = season(opening.picks);
+	const knockout = decodeSeries(
+		cblolKnockout[chosen],
+		bracket.entrants,
+		knockoutCode,
 	);
 	if (!knockout || (!complete && Object.keys(knockout.picks).length))
 		return null;

@@ -361,16 +361,22 @@ export function simulate(snapshot: Snapshot, scenario: Scenario): Simulation {
 	for (const stage of ["semi", "final"] as const) {
 		const bases = phase(stage);
 		const advanced = previous.map(winner);
+		const bracket = bases.map((_, i): Match["teams"] => [
+			advanced[i * 2] ?? null,
+			advanced[i * 2 + 1] ?? null,
+		]);
 		const official =
 			advanced.every(Boolean) &&
 			new Set(bases.flatMap((m) => m.teams)).size === advanced.length &&
-			bases.flatMap((m) => m.teams).every((id) => advanced.includes(id));
+			bases.flatMap((m) => m.teams).every((id) => advanced.includes(id)) &&
+			(previous.every((m) => m.draw === "official") ||
+				bases.every((base) =>
+					bracket.some((pair) => base.teams.every((id) => pair.includes(id))),
+				));
 		previous = bases.map((base, i) =>
 			resolve(
 				base,
-				official
-					? base.teams
-					: [advanced[i * 2] ?? null, advanced[i * 2 + 1] ?? null],
+				official ? base.teams : (bracket[i] ?? [null, null]),
 				5,
 				stage === "semi" ? "Semifinais" : "Final",
 				official ? "official" : "simulated",

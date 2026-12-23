@@ -693,3 +693,24 @@ test("visible redraw changes the current round, supports cancel and undo, and pe
 		),
 	).toBe(true);
 });
+
+test("simulating the rest twice before a repaint leaves a single undo step", async ({
+	page,
+}) => {
+	await page.goto("/simulacoes/worlds");
+	const simulate = page.getByRole("button", { name: "Simular restantes" });
+	await expect(simulate).toBeEnabled();
+	const draft = () =>
+		page.evaluate(() => localStorage.getItem("worlds-2026-draft-v1"));
+	const before = await draft();
+	await simulate.evaluate((button: HTMLButtonElement) => {
+		button.click();
+		button.click();
+	});
+	await expect(simulate).toBeDisabled();
+	await page.locator('summary[aria-label="Opções do cenário"]').click();
+	const undo = page.getByRole("button", { name: "Desfazer última alteração" });
+	await undo.click();
+	await expect.poll(draft).toBe(before);
+	await expect(undo).toBeDisabled();
+});

@@ -417,10 +417,12 @@ function Editor({
 		setHistory((items) => items.slice(0, -1));
 	}
 	function simulateRest(beforePlayoffs = false) {
-		let updated = scenario;
-		let random = (scenario.seed + Object.keys(scenario.picks).length) >>> 0;
+		const current = currentScenario.current;
+		const base = currentSnapshot.current;
+		let updated = current;
+		let random = (current.seed + Object.keys(current.picks).length) >>> 0;
 		for (let step = 0; step < 46; step++) {
-			const result = simulate(snapshot, updated);
+			const result = simulate(base, updated);
 			const match = result.matches.find(
 				(item) => !item.score && item.teams.every(Boolean),
 			);
@@ -433,13 +435,15 @@ function Editor({
 			const target = Math.ceil(match.bestOf / 2);
 			const losing = random % target;
 			updated = setPick(
-				snapshot,
+				base,
 				updated,
 				match.id,
 				random % 2 ? [target, losing] : [losing, target],
 			);
 		}
-		setHistory((items) => [...items, { snapshot, scenario }]);
+		if (updated === current) return;
+		currentScenario.current = updated;
+		setHistory((items) => [...items, { snapshot: base, scenario: current }]);
 		setScenario(updated);
 	}
 	return (

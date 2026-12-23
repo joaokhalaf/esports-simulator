@@ -18,6 +18,7 @@ import { resolveCblol, validateCblolSnapshot } from "../src/cblol/results";
 import {
 	openSharedCblol,
 	shareCblol,
+	sharedCblolPicks,
 	sharedCblolState,
 } from "../src/cblol/share";
 import { normalizeCblol } from "../src/cblol/sync";
@@ -199,6 +200,44 @@ test("a shared simulation reopens with the same podium and confirms real results
 	assert.deepEqual(reopened.placements, season.placements);
 	assert.ok(reopened.regular.every(({ origin }) => origin === "real"));
 	assert.equal(openSharedCblol("abc"), null);
+});
+
+test("a shared link keeps the first seed's choice automatic until it is made", () => {
+	const season = simulateCblol(fresh, (series) =>
+		series.bracket === "regular" || series.bracket === "playIn"
+			? firstWins(series)
+			: undefined,
+	);
+	assert.equal(season.automatic, true);
+	const shared = openSharedCblol(shareCblol(season));
+	assert.ok(shared);
+	const adopted = sharedCblolPicks(shared);
+	assert.deepEqual(adopted, season.picks);
+
+	const state = { real: noReal, picks: adopted };
+	const afterQ1 = setCblolPick(state, "q1", [2, 0]);
+	const picks = setCblolPick({ ...state, picks: afterQ1 }, "q2", [0, 2]);
+	const continued = simulateCblol({ real: noReal, picks });
+	const winner = (key: string) =>
+		continued.knockout.find((item) => item.key === key)?.winner;
+	const seeds = continued.bracket.entrants;
+	const worse = [winner("q1"), winner("q2")].toSorted(
+		(a, b) => seeds.indexOf(b ?? "") - seeds.indexOf(a ?? ""),
+	)[0];
+	assert.equal(continued.automatic, true);
+	assert.equal(
+		continued.knockout.find(({ key }) => key === "s1")?.teams[1],
+		worse,
+	);
+});
+
+test("a shared link keeps the choice the first seed made", () => {
+	const season = simulateCblol(
+		{ real: noReal, picks: { ...emptyCblolPicks, path: "q2" } },
+		firstWins,
+	);
+	const shared = openSharedCblol(shareCblol(season));
+	assert.equal(shared?.path, "q2");
 });
 
 test("the source feed is accepted only with the whole regular season", () => {
