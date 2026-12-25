@@ -91,7 +91,7 @@ test("SSE sends latest database state, resumes by event id and reports automatic
 		}
 		const initial = await firstEvent();
 		assert.match(initial, /event: coverage/);
-		assert.match(initial, /"americas":"automatic-vlr"/);
+		assert.match(initial, /"worlds":"automatic"/);
 		assert.ok(initial.includes(`id: ${seed.id}`));
 		const unchanged = await firstEvent(seed.id);
 		assert.match(unchanged, /event: heartbeat/);

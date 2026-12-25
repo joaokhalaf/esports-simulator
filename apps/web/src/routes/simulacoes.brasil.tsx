@@ -8,16 +8,12 @@ import {
 	simulateBrazil,
 	simulateBrazilStage,
 } from "@esports-simulator/api/vct/brazil";
-import { officialBrazil } from "@esports-simulator/api/vct/official-results";
-import { vctIsStale } from "@esports-simulator/api/vct/results";
-import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Dices, RotateCcw, Undo2 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { PickLegend, Places } from "@/components/simulator-parts";
 import { EventHeader } from "@/components/site-shell";
 import { MatchCard } from "@/components/tournament-bracket";
-import { orpc } from "@/utils/orpc";
 
 export const Route = createFileRoute("/simulacoes/brasil")({
 	component: BrazilQualifier,
@@ -32,7 +28,6 @@ const tabs = [
 	{ id: "playoffs", label: "Playoffs" },
 	{ id: "results", label: "Resultados das seletivas" },
 	{ id: "teams", label: "Participantes" },
-	{ id: "vlr", label: "Partidas · VLR" },
 ] as const;
 function readDraft() {
 	try {
@@ -49,24 +44,8 @@ function BrazilQualifier() {
 	const [draft, setDraft] = useState(readDraft);
 	const [history, setHistory] = useState<BrazilDraft[]>([]);
 	const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("swiss");
-	const [mode, setMode] = useState<"beginning" | "current">(() =>
-		Object.keys(draft.picks).length ? "beginning" : "current",
-	);
 	const [storageError, setStorageError] = useState(false);
-	const live = useQuery({
-		...orpc.vct.americas.queryOptions(),
-		refetchInterval: 60_000,
-		staleTime: 30_000,
-	});
-	const collected = live.data?.snapshot;
-	const finished = useMemo(
-		() => (collected ? officialBrazil(collected) : null),
-		[collected],
-	);
-	const official = mode === "current" ? finished : null;
-	const brazilMatches =
-		collected?.matches.filter(({ eventId }) => eventId === 3183) ?? [];
-	const result = official ?? simulateBrazil(draft);
+	const result = simulateBrazil(draft);
 	const phase = tab === "swiss" || tab === "playoffs" ? tab : null;
 	const matches = result.matches.filter((match) => match.stage === phase);
 	const rounds = [...new Set(matches.map((match) => match.round))];
@@ -88,7 +67,6 @@ function BrazilQualifier() {
 	function apply(next: BrazilDraft) {
 		if (next === draft) return;
 		setHistory([...history, draft]);
-		setMode("beginning");
 		save(next);
 	}
 	function undo() {
@@ -119,7 +97,6 @@ function BrazilQualifier() {
 					<>
 						<Places
 							label="Vagas brasileiras"
-							official={Boolean(official)}
 							places={[
 								{
 									title: "Campeão",
@@ -135,64 +112,42 @@ function BrazilQualifier() {
 						/>
 						<div className="toolbar">
 							<div className="toolbar-actions">
-								{finished && (
-									<fieldset className="segmented" aria-label="Cenário">
-										<button
-											type="button"
-											aria-pressed={!official}
-											onClick={() => setMode("beginning")}
-										>
-											Do início
-										</button>
-										<button
-											type="button"
-											aria-pressed={Boolean(official)}
-											onClick={() => setMode("current")}
-										>
-											Resultado oficial
-										</button>
-									</fieldset>
-								)}
 								<p>
-									{official
-										? "Torneio encerrado. Para dar seus palpites, escolha Do início."
-										: phase === "swiss"
-											? "Duas vitórias classificam, duas derrotas eliminam. Séries MD3."
-											: "Oito times em dupla eliminação. O vice segue para o LCQ."}
+									{phase === "swiss"
+										? "Duas vitórias classificam, duas derrotas eliminam. Séries MD3."
+										: "Oito times em dupla eliminação. O vice segue para o LCQ."}
 								</p>
 							</div>
-							{!official && (
-								<div className="toolbar-actions">
-									<PickLegend />
-									<button
-										type="button"
-										className="btn"
-										disabled={!history.length}
-										onClick={undo}
-									>
-										<Undo2 size={15} aria-hidden="true" />
-										Desfazer
-									</button>
-									<button
-										type="button"
-										className="btn"
-										disabled={!Object.keys(draft.picks).length}
-										onClick={() => apply(newBrazilDraft())}
-									>
-										<RotateCcw size={15} aria-hidden="true" />
-										Reiniciar simulação
-									</button>
-									<button
-										type="button"
-										className="btn btn-primary"
-										disabled={!playable}
-										onClick={() => apply(simulateBrazilStage(draft, phase))}
-									>
-										<Dices size={15} aria-hidden="true" />
-										Simular etapa
-									</button>
-								</div>
-							)}
+							<div className="toolbar-actions">
+								<PickLegend />
+								<button
+									type="button"
+									className="btn"
+									disabled={!history.length}
+									onClick={undo}
+								>
+									<Undo2 size={15} aria-hidden="true" />
+									Desfazer
+								</button>
+								<button
+									type="button"
+									className="btn"
+									disabled={!Object.keys(draft.picks).length}
+									onClick={() => apply(newBrazilDraft())}
+								>
+									<RotateCcw size={15} aria-hidden="true" />
+									Reiniciar simulação
+								</button>
+								<button
+									type="button"
+									className="btn btn-primary"
+									disabled={!playable}
+									onClick={() => apply(simulateBrazilStage(draft, phase))}
+								>
+									<Dices size={15} aria-hidden="true" />
+									Simular etapa
+								</button>
+							</div>
 						</div>
 						{storageError && (
 							<p role="alert" className="notice">
@@ -263,9 +218,8 @@ function BrazilQualifier() {
 							)}
 						</div>
 						<p className="section-note mt-6">
-							{official
-								? "Resultados coletados do VLR. Seus palpites continuam salvos em Do início."
-								: "Os pareamentos e seeds deste cenário são simulados, não o sorteio oficial. Os resultados oficiais não alteram seus palpites."}
+							Os pareamentos e seeds deste cenário são simulados, não o sorteio
+							oficial.
 						</p>
 					</>
 				)}
@@ -338,89 +292,6 @@ function BrazilQualifier() {
 								</div>
 							))}
 						</div>
-					</section>
-				)}
-
-				{tab === "vlr" && (
-					<section className="mt-7" aria-label="Partidas coletadas do VLR">
-						<h2 className="section-title">Partidas brasileiras · VLR</h2>
-						<p className="section-note mt-1 max-w-3xl">
-							Consulta periódica ao VLR, sem alterar seus palpites ou os
-							pareamentos simulados. Placares parciais não são resultados
-							finais.
-						</p>
-						{live.isPending && (
-							<p className="mt-4" role="status">
-								Carregando resultados…
-							</p>
-						)}
-						{(live.isError || live.data?.storageAvailable === false) && (
-							<p className="mt-4" role="status">
-								Coleta indisponível. A base curada e sua simulação continuam
-								disponíveis.
-							</p>
-						)}
-						{!live.isPending && !collected && (
-							<p className="mt-4">
-								Ainda não há coleta publicada. Consulte os resultados
-								confirmados das seletivas.
-							</p>
-						)}
-						{collected && (
-							<>
-								<p className="mt-3 text-sm">
-									Última coleta válida:{" "}
-									<time dateTime={collected.collectedAt}>
-										{new Date(collected.collectedAt).toLocaleString("pt-BR")}
-									</time>
-									. {brazilMatches.length} partidas.
-								</p>
-								{vctIsStale(collected.collectedAt) && (
-									<p className="notice">
-										Dados podem estar desatualizados; última versão válida
-										preservada.
-									</p>
-								)}
-								{collected.events.find((e) => e.id === 3183)?.count === 0 && (
-									<p className="mt-3 text-sm">
-										O VLR ainda não publicou partidas da fase suíça/playoffs.
-									</p>
-								)}
-								<div className="result-grid">
-									{brazilMatches.map((match) => (
-										<article
-											key={match.id}
-											className="result-card"
-											aria-label={`VLR: ${match.teams.join(" contra ")}`}
-										>
-											<p className="section-note">
-												{match.stage} · {match.round}
-											</p>
-											<p className="mt-1 font-bold">
-												{match.teams.join(" × ")}
-											</p>
-											<p className="section-note mt-1">
-												{match.status === "live"
-													? "Em andamento · placar parcial"
-													: match.status === "upcoming"
-														? "Agendada"
-														: "Encerrada segundo o VLR"}
-											</p>
-											<p className="mt-1 font-bold">
-												{match.outcome.kind === "reported-score"
-													? match.outcome.score.join(" – ")
-													: match.outcome.kind === "forfeit"
-														? `W.O. · ${match.teams[match.outcome.winner]}`
-														: "Placar não informado"}
-											</p>
-											<a className="link mt-2 inline-block" href={match.url}>
-												Conferir no VLR
-											</a>
-										</article>
-									))}
-								</div>
-							</>
-						)}
 					</section>
 				)}
 

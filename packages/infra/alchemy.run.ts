@@ -4,15 +4,21 @@ import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import "varlock/auto-load";
 
+const PRODUCTION_DOMAIN = "simulator.joaokhalaf.dev";
+
 export default Alchemy.Stack(
 	"esports-simulator",
 	{ providers: Cloudflare.providers(), state: Cloudflare.state() },
 	Effect.gen(function* () {
+		const stage = yield* Alchemy.Stage;
 		const database = yield* Cloudflare.D1.Database("worlds", {
 			migrations: "../../packages/db/src/d1/migrations",
 		});
 		const web = yield* Cloudflare.Worker("web", {
 			main: "../../apps/server/src/worker.ts",
+			...(stage === "production"
+				? { domain: PRODUCTION_DOMAIN, workersDev: false }
+				: {}),
 			crons: ["*/5 * * * *"],
 			compatibility: { date: "2026-10-27", flags: ["nodejs_compat"] },
 			assets: {

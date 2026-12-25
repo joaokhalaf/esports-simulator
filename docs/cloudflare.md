@@ -58,6 +58,14 @@ O valor do segredo de autenticação precisa corresponder ao usado no deploy man
 
 Push em `master` publica homologação após os checks. Tags `vMAJOR.MINOR.PATCH` de commits pertencentes ao histórico de `master` publicam produção. O workflow `CD` também permite repetir o deploy da branch principal ou de uma tag válida. As credenciais são usadas apenas no job de deploy; os testes de PR usam dados locais descartáveis.
 
+## Domínio de produção
+
+O stage `production` atende somente em https://simulator.joaokhalaf.dev, com o `workers.dev` desativado. Os outros stages continuam no `workers.dev`. O Alchemy conecta o domínio ao Worker, e a Cloudflare cria o registro DNS e o certificado. `PUBLIC_URL` recebe esse endereço, que é a origem aceita pela autenticação.
+
+A zona `joaokhalaf.dev` precisa estar ativa na mesma conta de `CLOUDFLARE_ACCOUNT_ID`, sem um registro CNAME para `simulator`. O token do environment `production` também precisa ler essa zona e editar as rotas de Workers nela.
+
+Palpites salvos no navegador pertencem à origem em que foram feitos e não passam de homologação para produção. Cada stage também tem seu próprio banco, com contas e cenários separados.
+
 ## Atualização automática de resultados
 
 O Worker exporta `scheduled()` e o Alchemy configura o cron `*/5 * * * *`. A cada cinco minutos, o coletor importa e valida o Worlds antes de publicar uma versão diferente no D1. Dados iguais não são republicados; falhas da fonte ou do banco preservam a versão existente. O cache do adaptador também é de cinco minutos.
@@ -66,7 +74,7 @@ O Worker exporta `scheduled()` e o Alchemy configura o cron `*/5 * * * *`. A cad
 
 No modo **Situação atual**, a interface aplica as novidades sem recarregar e preserva palpites compatíveis. **Do início** continua livre, com aplicação explícita das novas versões. Dados atrasados e mensagens inválidas são ignorados. Abas ocultas pausam a conexão e consultam a versão atual ao retornar. O menu `⋯` mantém uma atualização manual para recuperação.
 
-O evento `coverage` informa que o Worlds e o VCT Americas usam coleta automática. O stream não coleta resultados; só envia o que o cron publicou no banco.
+O evento `coverage` informa que o Worlds usa coleta automática. O stream não coleta resultados; só envia o que o cron publicou no banco.
 
 No Node.js, o servidor também coleta ao iniciar e a cada cinco minutos; esse agendamento é desativado com `NODE_ENV=test`. No Wrangler local, o cron precisa ser disparado pelo mecanismo de testes de scheduled events. O deploy só ativa o cron remoto quando essa revisão da infraestrutura for publicada.
 
