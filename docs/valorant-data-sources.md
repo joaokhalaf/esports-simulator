@@ -56,6 +56,21 @@ O catálogo retornava NA como `upcoming`, embora a consulta de partidas trouxess
 
 Referências públicas: [catálogo](https://centrovlr.com.br/api/events), [Brasil](https://centrovlr.com.br/api/matches?stage_id=1&limit=1000), [NA](https://centrovlr.com.br/api/matches?stage_id=9&limit=1000), [LATAM Norte](https://centrovlr.com.br/api/matches?stage_id=18&limit=1000), [LATAM Sul](https://centrovlr.com.br/api/matches?stage_id=17&limit=1000).
 
+### GRID
+
+Consulta feita em **25/12/2026** com a chave do projeto:
+
+| Etapa                                       | Séries | Placares |
+| :------------------------------------------ | :----- | :------- |
+| LATAM Sul · suíço e playoffs                | 16     | Sim      |
+| Final LATAM                                 | 1      | Sim      |
+| LCQ das Américas                            | 4      | Sim      |
+| Brasil, NA e LATAM Norte · suíço e playoffs | 0      | —        |
+| Seletivas abertas de novembro               | 0      | —        |
+| Kickoff das Américas 2027                   | 0      | —        |
+
+Os placares disponíveis estão em `packages/api/src/vct/published.ts`. Eles são fixos porque essas etapas já terminaram.
+
 ### VLR.gg
 
 As quatro páginas abaixo responderam HTTP 200 à consulta direta e continham elementos públicos da chave, incluindo confrontos, nomes e placares. Os elementos incluem byes e vagas de classificação; a contagem de elementos não equivale a partidas disputadas.
@@ -71,7 +86,7 @@ Os [termos do VLR](https://www.vlr.gg/terms) proíbem acesso automatizado e scra
 
 ## Caminho recomendado para a primeira integração
 
-1. Avaliar o [Riot Games Open Access](https://grid.gg/riot-open-access/), que oferece dados oficiais de LoL e Valorant com chave gratuita. Falta confirmar os termos e se ele cobre as seletivas.
+1. Usar o [Riot Games Open Access](https://grid.gg/riot-open-access/), da GRID, que oferece dados oficiais de LoL e Valorant com chave gratuita. O uso não pode ser comercial.
 2. Manter Gamers Club, Battlefy e Challonge como fontes de conferência e futuros adaptadores, conforme o acesso autorizado estiver validado.
 3. Normalizar IDs externos, equipes, região, etapa, MD3/MD5, estado da série, placar, W.O. e origem. Nomes parecidos não bastam para identificar equipes; por exemplo, GANGUE e Team Solid exigem identificação explícita.
 4. Separar placar parcial de série encerrada. W.O., bye e cancelamento não devem virar uma vitória por mapas inventada. Classificação extra por repescagem exige uma regra própria.

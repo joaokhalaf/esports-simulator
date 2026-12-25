@@ -1,6 +1,11 @@
 import { z } from "zod";
 import { pickSchema, type Score, validScore } from "../worlds/model";
-import { americasPublished, americasSnapshotVersion } from "./published";
+import {
+	americasFinals,
+	americasPublished,
+	americasSnapshotVersion,
+	type PublishedStages,
+} from "./published";
 
 const latamSource =
 	"https://valorantesports.com/es-MX/valorantesports/news/2027-vct-americas-kickoff-latam-qualifiers";
@@ -91,6 +96,8 @@ export type QualifierMatch = {
 	origin: "simulated" | "real" | null;
 };
 
+/** Drafts saved with this version adopt the newer results on load. */
+const previousSnapshotVersion = "2026-11-11";
 const names = z.array(z.string().trim().min(1).max(60)).max(512);
 const rosterSchema = z.object({ open1: names, open2: names, invited: names });
 const draftSchema = z.object({
@@ -98,7 +105,9 @@ const draftSchema = z.object({
 	picks: z.record(z.string(), pickSchema),
 	lcqEliminated: z.string().optional(),
 	publishedRegions: z.array(z.enum(americasRegionIds)).optional(),
-	snapshotVersion: z.literal(americasSnapshotVersion).optional(),
+	snapshotVersion: z
+		.enum([previousSnapshotVersion, americasSnapshotVersion])
+		.optional(),
 });
 
 const teamKey = (name: string) => name.trim().toLowerCase();
@@ -125,18 +134,22 @@ export function validRosters(region: AmericasRegion, roster: Rosters) {
 
 export function parseAmericasDraft(value: unknown): AmericasDraft | null {
 	const parsed = draftSchema.safeParse(value);
+	if (!parsed.success) return null;
+	const { snapshotVersion, ...saved } = parsed.data;
+	const published = saved.publishedRegions ?? [];
 	if (
-		!parsed.success ||
+		(published.length && !snapshotVersion) ||
 		!americasRegionIds.every((region) =>
-			parsed.data.publishedRegions?.includes(region)
-				? parsed.data.snapshotVersion === americasSnapshotVersion &&
-					JSON.stringify(parsed.data.rosters[region]) ===
-						JSON.stringify(publishedRoster(region))
-				: validRosters(region, parsed.data.rosters[region]),
+			published.includes(region)
+				? JSON.stringify(saved.rosters[region]) ===
+					JSON.stringify(publishedRoster(region))
+				: validRosters(region, saved.rosters[region]),
 		)
 	)
 		return null;
-	return parsed.data;
+	return snapshotVersion === previousSnapshotVersion
+		? published.reduce(applyAmericasPublished, saved)
+		: { ...saved, snapshotVersion };
 }
 
 export function newAmericasDraft(): AmericasDraft {
@@ -264,6 +277,18 @@ export function simulateAmericas(
 ) {
 	const matches: QualifierMatch[] = [];
 	const picks: Picks = {};
+	const finalsPlayed = americasRegionIds.every((region) =>
+		draft.publishedRegions?.includes(region),
+	);
+	const facts = new Map<string, { bestOf: 3 | 5; score: Score }>();
+	for (const region of draft.publishedRegions ?? [])
+		for (const [key, fact] of Object.entries(
+			americasPublished[region].stages?.playoffs ?? {},
+		))
+			facts.set(`${region}/playoffs/${key}`, fact);
+	if (finalsPlayed)
+		for (const [key, fact] of Object.entries(americasFinals.series))
+			facts.set(`finals/${key}`, fact);
 
 	function play(
 		region: QualifierMatch["region"],
@@ -288,7 +313,12 @@ export function simulateAmericas(
 			origin: null,
 		};
 		const pick = draft.picks[id];
-		if (a && b && a !== b) {
+		const fact = facts.get(id);
+		if (fact) {
+			match.bestOf = fact.bestOf;
+			match.score = fact.score;
+			match.origin = "real";
+		} else if (a && b && a !== b) {
 			const saved =
 				pick && pick.teams[0] === a && pick.teams[1] === b
 					? pick.score
@@ -386,6 +416,29 @@ export function simulateAmericas(
 			}
 			if (pending) break;
 		}
+		return [...records.values()].sort(standingsOrder);
+	}
+
+	function playedSwiss(region: AmericasRegion, stages: PublishedStages) {
+		const entrants = stages.entrants.map((name) => teamId(region, name));
+		const records = new Map(
+			entrants.map((team, seed) => [team, newStanding(team, seed)]),
+		);
+		stages.swiss.forEach(({ round, teams: [a, b], score }, index) => {
+			const match: QualifierMatch = {
+				id: `${region}/swiss/published-${index}`,
+				region,
+				stage: "swiss",
+				round: `Rodada ${round}`,
+				label: `Série ${(index % 4) + 1}`,
+				bestOf: 3,
+				teams: [teamId(region, a), teamId(region, b)],
+				score,
+				origin: "real",
+			};
+			matches.push(match);
+			updateStandings(records, match);
+		});
 		return [...records.values()].sort(standingsOrder);
 	}
 
@@ -511,12 +564,14 @@ export function simulateAmericas(
 				});
 			});
 		}
+		const stages = published ? americasPublished[region].stages : undefined;
 		const open2Entrants = roster.open2
 			.map((name) => teamId(region, name))
 			.filter((team) => !open1.includes(team));
 		const open2 =
+			!stages &&
 			open1.length ===
-			(published ? americasPublished[region].qualified.length : openSpots)
+				(published ? americasPublished[region].qualified.length : openSpots)
 				? open(region, "open2", open2Entrants, openSpots)
 				: [];
 		const entrants = [
@@ -524,8 +579,11 @@ export function simulateAmericas(
 			...open1,
 			...open2,
 		];
-		const standings =
-			entrants.length === openSpots * 4 ? swiss(region, entrants) : [];
+		const standings = stages
+			? playedSwiss(region, stages)
+			: entrants.length === openSpots * 4
+				? swiss(region, entrants)
+				: [];
 		const qualified = standings
 			.filter((team) => team.wins === 2)
 			.map((team) => team.team);
@@ -556,12 +614,15 @@ export function simulateAmericas(
 		"Final LATAM",
 		"Norte x Sul",
 		5,
-		regions["latam-north"].final.winner,
+		finalsPlayed
+			? teamId("latam-north", americasFinals.latamNorth)
+			: regions["latam-north"].final.winner,
 		regions["latam-south"].final.winner,
 	);
+	const { br, na } = americasFinals.runnersUp;
 	const runnersUp = [
-		regions.br.final.loser,
-		regions.na.final.loser,
+		finalsPlayed ? teamId("br", br) : regions.br.final.loser,
+		finalsPlayed ? teamId("na", na) : regions.na.final.loser,
 		latam.loser,
 	] as const;
 	const lcqRecords = new Map(
@@ -620,6 +681,7 @@ export function simulateAmericas(
 	return {
 		matches,
 		picks,
+		finalsPlayed,
 		regions,
 		lcqStandings,
 		tied,
@@ -639,7 +701,12 @@ export function americasTeams(draft: AmericasDraft) {
 			[
 				...Object.values(draft.rosters[region]).flat(),
 				...(draft.publishedRegions?.includes(region)
-					? americasPublished[region].matches.flatMap((match) => match.teams)
+					? [
+							...americasPublished[region].matches.flatMap(
+								({ teams }) => teams,
+							),
+							...(americasPublished[region].stages?.entrants ?? []),
+						]
 					: []),
 			].map((name) => {
 				const id = teamId(region, name);

@@ -109,7 +109,7 @@ test("official results are locked and a live series stays open for picks", async
 	await expect(live).toContainText("Ao vivo · 1–0");
 	await live.getByRole("button", { name: "Sentinels vence" }).click();
 	await expect(series(page, "S2·4")).toContainText("Sentinels");
-	await expect(page.getByText(/Resultados do LoL Esports/)).toBeVisible();
+	await expect(page.getByText(/Resultados oficiais/)).toBeVisible();
 });
 
 test("the simulation keeps working when results and storage are unavailable", async ({

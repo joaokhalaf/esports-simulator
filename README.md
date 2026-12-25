@@ -102,14 +102,14 @@ flowchart TD
 
 ## Dados reais e seus palpites
 
-|                               | Worlds                                                                                                                | VCT Americas                                               |
-| :---------------------------- | :-------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------- |
-| **Origem dos dados**          | Adaptador do LoL Esports e cópia de dados incluída no projeto.                                                        | Base curada das primeiras seletivas, incluída no projeto.  |
-| **Atualização**               | Coleta automática a cada cinco minutos; mudanças chegam pelo `/api/stream`. O menu `⋯` permite atualizar manualmente. | Sem coleta automática; a base muda só com uma nova versão. |
-| **Se houver falha ou lacuna** | A versão anterior continua disponível para simular.                                                                   | Vagas e equipes ainda desconhecidas ficam sinalizadas.     |
-| **Confrontos futuros**        | Usa os sorteios oficiais quando compatíveis; permite sorteios simulados.                                              | Pareamentos e seeds futuros são cenários de simulação.     |
+|                               | Worlds                                                                                                               | VCT Americas                                                    |
+| :---------------------------- | :------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
+| **Origem dos dados**          | Riot Games Open Access (GRID) e cópia de dados no projeto.                                                           | Base curada no projeto, com resultados da GRID e das seletivas. |
+| **Atualização**               | Coleta automática até o último placar; mudanças chegam pelo `/api/stream`. O menu `⋯` permite atualizar manualmente. | Sem coleta automática; a base muda só com uma nova versão.      |
+| **Se houver falha ou lacuna** | A versão anterior continua disponível para simular.                                                                  | Vagas e equipes ainda desconhecidas ficam sinalizadas.          |
+| **Confrontos futuros**        | Usa os sorteios oficiais quando compatíveis; permite sorteios simulados.                                             | Pareamentos e seeds futuros são cenários de simulação.          |
 
-No Worlds, o modo **Situação atual** recebe novos resultados automaticamente e preserva os palpites compatíveis. O modo **Do início** permanece livre: novas versões ficam disponíveis para aplicação explícita. A conexão se restabelece após uma queda e recupera a versão mais recente. No VCT Americas, os resultados publicados das primeiras seletivas são fixos, e as etapas seguintes são simuladas. O agendamento remoto é ativado pelo deploy; os testes locais de cron estão descritos no guia Cloudflare.
+No Worlds, o modo **Situação atual** recebe novos resultados automaticamente e preserva os palpites compatíveis. O modo **Do início** permanece livre: novas versões ficam disponíveis para aplicação explícita. A conexão se restabelece após uma queda e recupera a versão mais recente. No VCT Americas, são fixos os resultados das primeiras seletivas, do suíço e dos playoffs da LATAM Sul, da final LATAM e do LCQ. As outras etapas são simuladas. O agendamento remoto é ativado pelo deploy; os testes locais de cron estão descritos no guia Cloudflare.
 
 Os palpites são locais: outro navegador ou dispositivo terá seu próprio cenário. Limpar os dados do site pode apagar suas escolhas.
 
@@ -150,7 +150,7 @@ flowchart LR
     U <-->|Palpites e cenário| L[Armazenamento local]
     U --> E[Motores de simulação]
     W --> DB[(Cloudflare D1)]
-    T[Agendamento: cinco minutos] --> R[Adaptador LoL Esports]
+    T[Agendamento: cinco minutos] --> R[GRID e LoL Esports]
     R --> DB
     DB --> S[API stream: SSE]
     S --> U

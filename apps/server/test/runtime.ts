@@ -25,6 +25,7 @@ export async function createTestRuntime(
 			bindings: {
 				PUBLIC_URL: port ? `http://localhost:${port}` : "http://localhost",
 				BETTER_AUTH_SECRET: "cloudflare-integration-only-secret-123456789",
+				GRID_API_KEY: "test-only-key",
 			},
 			assets: {
 				directory: "../web/dist",

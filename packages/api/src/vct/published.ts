@@ -2,17 +2,26 @@ import type { Score } from "../worlds/model";
 import type { AmericasRegion } from "./americas";
 
 // Curated snapshot. Never infer a score or an unannounced seed from qualification.
-export const americasSnapshotDate = "11/11/2026";
-export const americasSnapshotVersion = "2026-11-11" as const;
+export const americasSnapshotVersion = "2026-12-25" as const;
 const invitesSource =
 	"https://esportnow.com/news/valorant/riot-games-vct-2027-americas-kickoff-qualifier-invites/";
 type PublishedMatch = { teams: [string, string]; score: Score; label: string };
+type PublishedSeries = { bestOf: 3 | 5; score: Score };
+export type PublishedStages = {
+	/** The eight or sixteen Swiss teams, in playoff seed order. */
+	entrants: string[];
+	swiss: { round: number; teams: [string, string]; score: Score }[];
+	/** Keyed by playoff series, with the score in bracket order. */
+	playoffs: Record<string, PublishedSeries>;
+};
 type PublishedRegion = {
+	checkedAt: string;
 	qualified: string[];
 	invited: string[];
 	sources: { label: string; url: string }[];
 	note: string;
 	matches: PublishedMatch[];
+	stages?: PublishedStages;
 };
 const match = (
 	a: string,
@@ -22,6 +31,7 @@ const match = (
 ): PublishedMatch => ({ teams: [a, b], score, label });
 export const americasPublished: Record<AmericasRegion, PublishedRegion> = {
 	br: {
+		checkedAt: "11/11/2026",
 		qualified: [
 			"TIME DO B3M",
 			"GANGUE",
@@ -59,6 +69,7 @@ export const americasPublished: Record<AmericasRegion, PublishedRegion> = {
 		],
 	},
 	na: {
+		checkedAt: "11/11/2026",
 		qualified: ["Winthrop University", "Masterclass", "Xora Esports", "Oafs"],
 		invited: [
 			"Cloud9",
@@ -86,6 +97,7 @@ export const americasPublished: Record<AmericasRegion, PublishedRegion> = {
 		],
 	},
 	"latam-north": {
+		checkedAt: "11/11/2026",
 		qualified: ["STREAMER ARENA", "Squirtle Rangers"],
 		invited: ["LEONES", "Chivas Esports", "BonBonBumContra", "Fuego"],
 		note: "Duas equipes classificadas na primeira seletiva; pareamentos futuros ainda são cenários de simulação.",
@@ -102,10 +114,15 @@ export const americasPublished: Record<AmericasRegion, PublishedRegion> = {
 		],
 	},
 	"latam-south": {
+		checkedAt: "25/12/2026",
 		qualified: ["TRAMITE", "EL LEGADO"],
 		invited: ["KRÜ Blaze", "9z", "University War", "Vaga pendente · LATAM Sul"],
-		note: "Dois classificados e três convidados confirmados. A vaga restante ainda é um marcador pendente: não equivale a uma equipe confirmada nem presume quem recebe uma vaga extra.",
+		note: "ARG.MIX, Malajunta e Fracasados ny completaram a fase suíça. A fonte oficial não informa qual delas ocupou a vaga de convite e quais vieram da seletiva 2.",
 		sources: [
+			{
+				label: "Fase suíça e playoffs · GRID",
+				url: "https://grid.gg/riot-open-access/",
+			},
 			{
 				label: "Resultados · VLR",
 				url: "https://www.vlr.gg/event/3190/vct-2027-america-kickoff-latam-south-open-qualifier/qualifier-1",
@@ -116,5 +133,50 @@ export const americasPublished: Record<AmericasRegion, PublishedRegion> = {
 			match("ARG.MIX", "TRAMITE", [0, 2]),
 			match("duendecillo5", "EL LEGADO", [0, 2]),
 		],
+		stages: {
+			entrants: [
+				"EL LEGADO",
+				"University War",
+				"ARG.MIX",
+				"9z",
+				"Fracasados ny",
+				"TRAMITE",
+				"KRÜ Blaze",
+				"Malajunta",
+			],
+			swiss: [
+				{ round: 1, teams: ["Fracasados ny", "ARG.MIX"], score: [0, 2] },
+				{ round: 1, teams: ["University War", "KRÜ Blaze"], score: [2, 0] },
+				{ round: 1, teams: ["9z", "EL LEGADO"], score: [1, 2] },
+				{ round: 1, teams: ["Malajunta", "TRAMITE"], score: [0, 2] },
+				{ round: 2, teams: ["University War", "ARG.MIX"], score: [2, 1] },
+				{ round: 2, teams: ["TRAMITE", "EL LEGADO"], score: [0, 2] },
+				{ round: 2, teams: ["9z", "Malajunta"], score: [2, 0] },
+				{ round: 2, teams: ["KRÜ Blaze", "Fracasados ny"], score: [0, 2] },
+				{ round: 3, teams: ["9z", "Fracasados ny"], score: [2, 0] },
+				{ round: 3, teams: ["ARG.MIX", "TRAMITE"], score: [2, 0] },
+			],
+			playoffs: {
+				"upper-0": { bestOf: 3, score: [0, 2] },
+				"upper-1": { bestOf: 3, score: [2, 1] },
+				"lower-1": { bestOf: 3, score: [2, 0] },
+				"upper-final": { bestOf: 3, score: [2, 0] },
+				"lower-final": { bestOf: 5, score: [3, 0] },
+				"grand-final": { bestOf: 5, score: [3, 1] },
+			},
+		},
 	},
+};
+
+/** Teams of the LATAM final and the LCQ, with every score in bracket order. */
+export const americasFinals = {
+	latamNorth: "LEONES",
+	runnersUp: { br: "Elevate", na: "YFP" },
+	series: {
+		"latam/final": { bestOf: 5, score: [0, 3] },
+		"lcq/group-0": { bestOf: 3, score: [1, 2] },
+		"lcq/group-1": { bestOf: 3, score: [0, 2] },
+		"lcq/group-2": { bestOf: 3, score: [2, 1] },
+		"lcq/final": { bestOf: 5, score: [3, 1] },
+	} satisfies Record<string, PublishedSeries>,
 };

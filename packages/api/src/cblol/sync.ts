@@ -1,36 +1,44 @@
 import type { WorldsDatabase } from "@esports-simulator/db/worlds";
-import { homeEvents, parseHomeEvents } from "../lolesports";
+import { type Grid, officialMatches } from "../grid";
 import { syncOfficialResults } from "../official-sync";
-import { cblolCup } from "./cup";
+import { cblolCup, cblolTeams } from "./cup";
 import { type CblolSnapshot, validateCblolSnapshot } from "./results";
 import { cblolPollInterval } from "./schedule";
 
-export const normalizeCblol = (
-	payload: unknown,
-	collectedAt: Date,
-): CblolSnapshot =>
-	validateCblolSnapshot({
-		collectedAt: collectedAt.toISOString(),
-		matches: parseHomeEvents(payload).filter(
-			({ tournamentId }) => tournamentId === cblolCup.tournamentId,
-		),
-	});
+const gridIds = {
+	los: "47946",
+	red: "52573",
+	furia: "47389",
+	loud: "47960",
+	keyd: "48173",
+	pain: "3389",
+	kabum: "46220",
+	fluxo: "48070",
+};
 
-const collect = async (now: Date) =>
-	normalizeCblol(
-		await homeEvents({
-			sport: ["lol"],
-			leagues: [cblolCup.leagueId],
-			eventDateStart: "2027-01-01",
-			eventDateEnd: "2027-03-31",
-			pageSize: 200,
-		}),
-		now,
-	);
+type Collect = (
+	now: Date,
+	current: CblolSnapshot | undefined,
+) => Promise<CblolSnapshot>;
+
+export const collectCblol =
+	(grid: Grid): Collect =>
+	async (now, current) =>
+		validateCblolSnapshot({
+			collectedAt: now.toISOString(),
+			matches: officialMatches(
+				await grid.tournament(cblolCup.gridId, {
+					now,
+					known: current?.matches,
+				}),
+				cblolTeams,
+				gridIds,
+			),
+		});
 
 export const syncCblolResults = (
 	db: WorldsDatabase,
-	source = collect,
+	collect: Collect,
 	now = new Date(),
 ) =>
 	syncOfficialResults(
@@ -40,6 +48,6 @@ export const syncCblolResults = (
 			validate: validateCblolSnapshot,
 			pollInterval: cblolPollInterval,
 		},
-		source,
+		collect,
 		now,
 	);

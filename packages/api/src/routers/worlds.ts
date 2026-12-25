@@ -2,15 +2,16 @@ import { randomUUID } from "node:crypto";
 import * as repository from "@esports-simulator/db/worlds";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
+import type { Grid } from "../grid";
 import { protectedProcedure, publicProcedure } from "../index";
 import { simulate } from "../worlds/engine";
+import { importWorlds, makeSnapshot } from "../worlds/import";
 import {
 	type Snapshot,
 	scenarioSchema,
 	snapshotSchema,
 	validateSnapshot,
 } from "../worlds/model";
-import { importWorlds, makeSnapshot } from "../worlds/riot";
 import seed from "../worlds/seed.json";
 import { syncWorldsResults } from "../worlds/sync";
 
@@ -22,6 +23,10 @@ const adminProcedure = protectedProcedure.use(async ({ context, next }) => {
 		});
 	return next();
 });
+async function importFrom(grid: Grid | null) {
+	if (!grid) throw new Error("GRID_API_KEY não configurada.");
+	return importWorlds(grid);
+}
 const storageError = () =>
 	new ORPCError("SERVICE_UNAVAILABLE", {
 		message:
@@ -46,20 +51,18 @@ export const worldsRouter = {
 		}
 	}),
 	live: publicProcedure.handler(async ({ context }) => {
+		const collect = () => importFrom(context.grid);
 		try {
-			let snapshot = await importWorlds();
-			// An import is append-only; publishing never rewrites an existing scenario.
-			try {
-				snapshot = (await syncWorldsResults(context.db, async () => snapshot))
-					.snapshot;
-			} catch {
-				/* Local simulation remains available without a database. */
-			}
-			return snapshot;
+			return (await syncWorldsResults(context.db, collect)).snapshot;
+		} catch {
+			/* Local simulation remains available without a database. */
+		}
+		try {
+			return await collect();
 		} catch {
 			throw new ORPCError("SERVICE_UNAVAILABLE", {
 				message:
-					"A importação do LoL Esports falhou. Seu cenário permanece na versão anterior; tente novamente em instantes.",
+					"A importação dos resultados falhou. Seu cenário permanece na versão anterior; tente novamente em instantes.",
 			});
 		}
 	}),
@@ -74,7 +77,7 @@ export const worldsRouter = {
 					? validateSnapshot(row.payload)
 					: input.snapshotId === initial.id
 						? initial
-						: await importWorlds();
+						: await importFrom(context.grid);
 				if (snapshot.id !== input.snapshotId)
 					throw new ORPCError("BAD_REQUEST", {
 						message:

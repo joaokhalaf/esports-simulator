@@ -2,6 +2,7 @@ import type { Context as ApiContext } from "@esports-simulator/api/context";
 import type { Context as HonoContext } from "hono";
 export type ApiServices = {
 	db: ApiContext["db"];
+	grid: ApiContext["grid"];
 	auth: {
 		handler: (request: Request) => Promise<Response>;
 		api: {
@@ -28,6 +29,7 @@ export async function createContext({
 	});
 	return {
 		db: services.db,
+		grid: services.grid,
 		session,
 		isAdmin:
 			!!session?.user &&

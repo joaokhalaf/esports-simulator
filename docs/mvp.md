@@ -49,13 +49,14 @@ O segredo do exemplo é exclusivo para desenvolvimento local. Configure um segre
 
 ## Arquitetura
 
-- `packages/api/src/worlds/riot.ts`: adaptador GraphQL `https://lolesports.com/api/gql`, operação `homeEvents`, liga `98767975604431411`, campeonato `115660540725177488`. Usa cabeçalhos públicos de identificação do cliente e filtro do ano de 2026. Não executa JavaScript remoto. Se o identificador da operação mudar, lê o manifesto público do site. Requisições simultâneas são deduplicadas, com cache de cinco minutos, timeout e espera de 30 segundos após falha. Importações incompletas ou de outra edição são recusadas.
+- `packages/api/src/grid.ts`: cliente do Riot Games Open Access, servido pela GRID. Lê a agenda de um torneio e pede o placar só das séries que já começaram. Valida as respostas e recusa listas parciais.
+- `packages/api/src/worlds/import.ts`: converte o torneio `831629` da GRID para o snapshot do Worlds. Mantém os IDs de partidas e equipes do LoL Esports, usados nos cenários salvos. Importações simultâneas são deduplicadas, com cache de cinco minutos e espera de 30 segundos após falha.
 - `model.ts` e `engine.ts`: contratos Zod e motor determinístico sem acesso à rede ou banco. A versão das regras é `worlds-2026-v1`. IDs externos são strings para preservar precisão. Dados reais e resultados simulados ocupam estruturas distintas.
 - `worlds_snapshot`: dados normalizados em JSONB, identificados por SHA-256 do conteúdo, com data de importação e publicação. `worlds_scenario`: proprietário, nome, snapshot e escolhas com versão das regras/semente. O salvamento usa transação no PostgreSQL ou lote atômico no D1 e valida os confrontos novamente no servidor. O conteúdo de snapshots e cenários salvos não é atualizado.
 - `apps/server/src/worker.ts`: entrada Cloudflare com assets e API na mesma origem. `packages/db/src/d1` contém o acesso D1, schema de autenticação e migrações SQLite.
 - `apps/web/src/components/worlds-simulator.tsx`: simulação, classificação por rodada, salvamento automático local e importação.
 
-A API do site não oferece aqui um contrato público de integração nem garantia de estabilidade para terceiros. Uma mudança de schema, cobertura ou manifesto pode exigir atualizar o adaptador. A tela conserva a versão anterior quando o import falha. O fallback permite simular e persistir os palpites no navegador mesmo sem PostgreSQL. A infraestrutura de autenticação e as rotas antigas de cenários permanecem no servidor para uso futuro, sem acesso na interface atual. O Worlds agora possui coleta agendada e atualização automática via SSE; veja [o fluxo de sincronização](cloudflare.md#atualização-automática-de-resultados). O simulador de Valorant possui uma base curada separada, ainda sem coleta automática.
+A tela conserva a versão anterior quando o import falha. O fallback permite simular e persistir os palpites no navegador mesmo sem PostgreSQL. A infraestrutura de autenticação e as rotas antigas de cenários permanecem no servidor para uso futuro, sem acesso na interface atual. O Worlds agora possui coleta agendada e atualização automática via SSE; veja [o fluxo de sincronização](cloudflare.md#atualização-automática-de-resultados). O simulador de Valorant possui uma base curada separada, ainda sem coleta automática.
 
 ## Verificar
 
@@ -65,7 +66,7 @@ pnpm run check-types
 pnpm run build
 ```
 
-Os testes de domínio percorrem 200 cenários completos e verificam sorteios, MD1/MD3/MD5, avanço, classificação e invalidação. Os testes do adaptador usam respostas determinísticas e verificam recuperação do manifesto, cache e ausência de token.
+Os testes de domínio percorrem 200 cenários completos e verificam sorteios, MD1/MD3/MD5, avanço, classificação e invalidação. Os testes do adaptador usam respostas determinísticas e verificam cobertura, equipes desconhecidas e cache.
 
 Para integração e navegador, use exclusivamente um PostgreSQL temporário com banco `worlds_mvp` na porta 55432:
 

@@ -88,8 +88,7 @@ export const cblolTeams: readonly CblolTeam[] = [
 
 export const cblolCup = {
 	name: "Copa CBLOL 2027",
-	tournamentId: "117710290554180417",
-	leagueId: "98767991332355509",
+	gridId: "839039",
 	dates: "23 jan. a 14 mar.",
 	region: "Brasil",
 	sources: [

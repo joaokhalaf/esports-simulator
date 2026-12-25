@@ -80,7 +80,7 @@ export function ResultsStatus({
 			: "Os resultados oficiais aparecem aqui quando o torneio começar.";
 	const now = new Date();
 	const late = now.getTime() - Date.parse(collectedAt) > 3 * pollInterval(now);
-	return `Resultados do LoL Esports conferidos em ${formatMatchDate(collectedAt)}.${
+	return `Resultados oficiais conferidos em ${formatMatchDate(collectedAt)}.${
 		failed || late
 			? " A atualização está atrasada; este é o último dado válido."
 			: ""

@@ -13,10 +13,7 @@ import {
 	simulateAmericas,
 	validRosters,
 } from "@esports-simulator/api/vct/americas";
-import {
-	americasPublished,
-	americasSnapshotDate,
-} from "@esports-simulator/api/vct/published";
+import { americasPublished } from "@esports-simulator/api/vct/published";
 import type { Score } from "@esports-simulator/api/worlds/model";
 import { createFileRoute } from "@tanstack/react-router";
 import { Dices, Undo2 } from "lucide-react";
@@ -91,6 +88,7 @@ function AmericasSimulator() {
 	const published =
 		region !== "finals" && draft.publishedRegions?.includes(region);
 	const data = region === "finals" ? null : americasPublished[region];
+	const played = published ? data?.stages : undefined;
 	const date = config?.dates[stages.indexOf(stageInfo)];
 	const playable = visible.some(
 		(match) => !match.score && match.teams.every(Boolean),
@@ -239,15 +237,18 @@ function AmericasSimulator() {
 						)}
 						{stage === "open2" && (
 							<p>
-								{simulation.regions[region].open2Short
-									? "Adicione mais equipes à Seletiva 2. As que avançaram pela Seletiva 1 já estão classificadas."
-									: "Eliminação simples em MD3. A Seletiva 2 libera quando a Seletiva 1 termina."}
+								{played
+									? "A fonte oficial não traz os placares desta seletiva. A fase suíça já mostra as oito equipes que jogaram."
+									: simulation.regions[region].open2Short
+										? "Adicione mais equipes à Seletiva 2. As que avançaram pela Seletiva 1 já estão classificadas."
+										: "Eliminação simples em MD3. A Seletiva 2 libera quando a Seletiva 1 termina."}
 							</p>
 						)}
 						{stage === "swiss" && (
 							<p>
-								Duas vitórias classificam, duas derrotas eliminam. Complete as
-								duas seletivas para montar a primeira rodada.
+								Duas vitórias classificam, duas derrotas eliminam.{" "}
+								{!played &&
+									"Complete as duas seletivas para montar a primeira rodada."}
 							</p>
 						)}
 						{stage === "playoffs" && (
@@ -278,6 +279,13 @@ function AmericasSimulator() {
 							LATAM jogam entre si em MD3 no LCQ. Os dois melhores disputam a
 							última vaga em MD5.
 						</p>
+						{simulation.finalsPlayed && (
+							<p>
+								Os resultados abaixo são reais. Como os placares dos playoffs de
+								Brasil, América do Norte e LATAM Norte não estão na fonte
+								oficial, essas três chaves continuam sendo o seu cenário.
+							</p>
+						)}
 						{simulation.lcqStandings.length > 0 && (
 							<Standings standings={simulation.lcqStandings} teams={teams} />
 						)}
@@ -349,7 +357,7 @@ function AmericasSimulator() {
 							</h2>
 							<p className="section-note">
 								{published
-									? `Consultadas em ${americasSnapshotDate}. O sorteio e os confrontos futuros são simulados.`
+									? `Consultadas em ${data.checkedAt}. ${played ? "A fase suíça e os playoffs são resultados reais." : "O sorteio e os confrontos seguintes são simulados."}`
 									: "Edite as listas para montar o seu cenário."}
 							</p>
 						</div>

@@ -81,3 +81,25 @@ test("published results are locked, survive scenarios and reload, and support un
 	await page.getByRole("button", { name: "Fase suíça", exact: true }).click();
 	await expect(page.getByRole("article")).toHaveCount(8);
 });
+
+test("LATAM South, the LATAM final and the LCQ open with their real results", async ({
+	page,
+}) => {
+	await page.goto("/simulacoes/americas");
+	const slots = page.getByRole("list", { name: "Vagas no Kickoff" });
+	await expect(slots).toContainText("9z");
+	await expect(slots).toContainText("YFP");
+	const regions = page.getByRole("navigation", {
+		name: "Regiões da classificatória",
+	});
+	await regions.getByRole("button", { name: "LATAM Sul" }).click();
+	await page.getByRole("button", { name: "Fase suíça", exact: true }).click();
+	await expect(page.getByText("Resultado real")).toHaveCount(10);
+	await page.getByRole("button", { name: "Playoffs", exact: true }).click();
+	await expect(page.getByText("Resultado real")).toHaveCount(6);
+	await regions.getByRole("button", { name: "Final LATAM e LCQ" }).click();
+	await expect(page.getByText("Resultado real")).toHaveCount(5);
+	await expect(
+		page.getByRole("button", { name: "Simular etapa" }),
+	).toBeDisabled();
+});
