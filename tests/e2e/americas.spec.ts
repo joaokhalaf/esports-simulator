@@ -69,7 +69,10 @@ test("published results are locked, survive scenarios and reload, and support un
 		0,
 	);
 	await page.getByRole("button", { name: "Seletiva 2", exact: true }).click();
-	await page.getByRole("button", { name: "Simular etapa" }).click();
+	await expect(page.getByText(/^Na fase suíça:/)).toContainText("SÓ TEM VELHO");
+	await expect(
+		page.getByRole("button", { name: "Simular etapa" }),
+	).toBeDisabled();
 	await page.reload();
 	await expect(real.getByText("Resultado real")).toBeVisible();
 	await page
@@ -79,24 +82,31 @@ test("published results are locked, survive scenarios and reload, and support un
 	await page.getByRole("button", { name: "Desfazer", exact: true }).click();
 	await expect(real.getByText("Resultado real")).toBeVisible();
 	await page.getByRole("button", { name: "Fase suíça", exact: true }).click();
-	await expect(page.getByRole("article")).toHaveCount(8);
+	await expect(page.getByText("Resultado real")).toHaveCount(20);
 });
 
-test("LATAM South, the LATAM final and the LCQ open with their real results", async ({
+test("every region, the LATAM final and the LCQ open with their real results", async ({
 	page,
 }) => {
 	await page.goto("/simulacoes/americas");
 	const slots = page.getByRole("list", { name: "Vagas no Kickoff" });
-	await expect(slots).toContainText("9z");
-	await expect(slots).toContainText("YFP");
+	for (const team of ["2GAME", "Shopify Rebellion Black", "9z", "YFP"])
+		await expect(slots).toContainText(team);
 	const regions = page.getByRole("navigation", {
 		name: "Regiões da classificatória",
 	});
-	await regions.getByRole("button", { name: "LATAM Sul" }).click();
-	await page.getByRole("button", { name: "Fase suíça", exact: true }).click();
-	await expect(page.getByText("Resultado real")).toHaveCount(10);
-	await page.getByRole("button", { name: "Playoffs", exact: true }).click();
-	await expect(page.getByText("Resultado real")).toHaveCount(6);
+	for (const [region, swiss, playoffs] of [
+		["Brasil", 20, 14],
+		["América do Norte", 20, 14],
+		["LATAM Norte", 10, 6],
+		["LATAM Sul", 10, 6],
+	] as const) {
+		await regions.getByRole("button", { name: region, exact: true }).click();
+		await page.getByRole("button", { name: "Fase suíça", exact: true }).click();
+		await expect(page.getByText("Resultado real")).toHaveCount(swiss);
+		await page.getByRole("button", { name: "Playoffs", exact: true }).click();
+		await expect(page.getByText("Resultado real")).toHaveCount(playoffs);
+	}
 	await regions.getByRole("button", { name: "Final LATAM e LCQ" }).click();
 	await expect(page.getByText("Resultado real")).toHaveCount(5);
 	await expect(

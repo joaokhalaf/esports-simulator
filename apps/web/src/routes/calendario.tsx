@@ -122,7 +122,7 @@ function ValorantCalendar() {
 				items={[
 					{ id: "kickoff-americas", action: "Simular o Kickoff Americas" },
 					{ id: "kickoff-emea", action: "Simular o Kickoff EMEA" },
-					{ id: "brasil", action: "Simular qualificatório brasileiro" },
+					{ id: "brasil", action: "Ver qualificatório brasileiro" },
 					{ id: "americas", action: "Simular classificatórias das Américas" },
 				]}
 			/>

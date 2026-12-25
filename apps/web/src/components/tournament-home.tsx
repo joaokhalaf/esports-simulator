@@ -254,7 +254,11 @@ function PicksStatus({ championship }: { championship: Championship }) {
 	const picks = savedPicks(championship);
 	return (
 		<strong className={picks ? "home-status has-picks" : "home-status"}>
-			{picks ? `Continuar · ${picks}` : "Simular"}
+			{picks
+				? `Continuar · ${picks}`
+				: championship.storageKey
+					? "Simular"
+					: "Ver resultados"}
 			<ArrowRight size={15} aria-hidden="true" />
 		</strong>
 	);

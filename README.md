@@ -42,7 +42,7 @@ Escolha uma equipe, defina o placar e veja os próximos confrontos se formando. 
 
 Parta dos classificados publicados e dos placares confirmados ou crie um cenário com equipes editáveis. Resultados reais ficam bloqueados para edição; cada região tem suas fontes e a data de consulta visíveis.
 
-A base curada foi consultada em **11/11/2026**. O Brasil considera seis classificados da primeira seletiva, incluindo a repescagem. Equipes ainda desconhecidas da segunda seletiva e a vaga pendente do LATAM Sul aparecem como marcadores, sem serem apresentadas como participantes confirmadas.
+As classificatórias terminaram. A base curada, consultada em **25/12/2026**, traz a fase suíça e os playoffs das quatro regiões, a final LATAM e o LCQ. 2GAME, Shopify Rebellion Black, 9z e YFP ficaram com as vagas no Kickoff. Os placares de Brasil, América do Norte e LATAM Norte vêm da [Liquipedia](https://liquipedia.net/valorant/), sob a licença [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); os demais, da GRID.
 
 ### Calendário: o que vem pela frente
 
@@ -102,14 +102,14 @@ flowchart TD
 
 ## Dados reais e seus palpites
 
-|                               | Worlds                                                                                                               | VCT Americas                                                    |
-| :---------------------------- | :------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
-| **Origem dos dados**          | Riot Games Open Access (GRID) e cópia de dados no projeto.                                                           | Base curada no projeto, com resultados da GRID e das seletivas. |
-| **Atualização**               | Coleta automática até o último placar; mudanças chegam pelo `/api/stream`. O menu `⋯` permite atualizar manualmente. | Sem coleta automática; a base muda só com uma nova versão.      |
-| **Se houver falha ou lacuna** | A versão anterior continua disponível para simular.                                                                  | Vagas e equipes ainda desconhecidas ficam sinalizadas.          |
-| **Confrontos futuros**        | Usa os sorteios oficiais quando compatíveis; permite sorteios simulados.                                             | Pareamentos e seeds futuros são cenários de simulação.          |
+|                               | Worlds                                                                                                               | VCT Americas                                                                |
+| :---------------------------- | :------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------- |
+| **Origem dos dados**          | Riot Games Open Access (GRID) e cópia de dados no projeto.                                                           | Base curada no projeto, com resultados da GRID e da Liquipedia.             |
+| **Atualização**               | Coleta automática até o último placar; mudanças chegam pelo `/api/stream`. O menu `⋯` permite atualizar manualmente. | Sem coleta automática; a base muda só com uma nova versão.                  |
+| **Se houver falha ou lacuna** | A versão anterior continua disponível para simular.                                                                  | As seletivas abertas mostram só as séries decisivas.                        |
+| **Confrontos futuros**        | Usa os sorteios oficiais quando compatíveis; permite sorteios simulados.                                             | Não há; pareamentos e seeds simulados só em cenários com equipes editáveis. |
 
-No Worlds, o modo **Situação atual** recebe novos resultados automaticamente e preserva os palpites compatíveis. O modo **Do início** permanece livre: novas versões ficam disponíveis para aplicação explícita. A conexão se restabelece após uma queda e recupera a versão mais recente. No VCT Americas, são fixos os resultados das primeiras seletivas, do suíço e dos playoffs da LATAM Sul, da final LATAM e do LCQ. As outras etapas são simuladas. O agendamento remoto é ativado pelo deploy; os testes locais de cron estão descritos no guia Cloudflare.
+No Worlds, o modo **Situação atual** recebe novos resultados automaticamente e preserva os palpites compatíveis. O modo **Do início** permanece livre: novas versões ficam disponíveis para aplicação explícita. A conexão se restabelece após uma queda e recupera a versão mais recente. No VCT Americas, todos os resultados publicados são fixos; só há simulação ao criar um cenário com equipes de exemplo. O agendamento remoto é ativado pelo deploy; os testes locais de cron estão descritos no guia Cloudflare.
 
 Os palpites são locais: outro navegador ou dispositivo terá seu próprio cenário. Limpar os dados do site pode apagar suas escolhas.
 

@@ -10,6 +10,7 @@ import {
 	publishedAmericasDraft,
 	simulateAmericas,
 } from "../src/vct/americas";
+import { brazilPlayed } from "../src/vct/brazil";
 import { type Score, validScore } from "../src/worlds/model";
 
 test("all four regional brackets feed the LATAM final and the three-team LCQ", () => {
@@ -130,7 +131,7 @@ test("published qualifiers advance with immutable real scores and preserve unrel
 	assert.equal(simulated.regions.br.open2.length, 4);
 	assert.equal(simulated.regions.br.standings.length, 16);
 	const real = simulated.matches.filter((match) => match.origin === "real");
-	assert.equal(real.length, 5);
+	assert.equal(real.length, 5 + brazilPlayed.matches.length);
 	assert.equal(real[0]?.score?.[1], 2);
 	for (const match of real) assert.equal(simulated.picks[match.id], undefined);
 	for (const [id, pick] of Object.entries(before.picks).filter(([id]) =>
@@ -167,10 +168,7 @@ test("published data for all regions completes and rejects changed published ros
 		0,
 	]);
 	assert.ok(Object.values(result.qualifiers).every(Boolean));
-	assert.equal(
-		result.matches.filter((match) => match.origin === "real").length,
-		34,
-	);
+	assert.ok(result.matches.every((match) => match.origin === "real"));
 	const changed = structuredClone(draft);
 	changed.rosters.br.open1[0] = "Inventado";
 	assert.equal(parseAmericasDraft(changed), null);
@@ -178,23 +176,41 @@ test("published data for all regions completes and rejects changed published ros
 	assert.equal(parseAmericasDraft(stale), null);
 });
 
-test("LATAM South, the LATAM final and the LCQ show what really happened", () => {
+test("every region, the LATAM final and the LCQ show what really happened", () => {
 	const draft = publishedAmericasDraft();
 	const teams = americasTeams(draft);
 	const name = (id: string | null) => teams.get(id ?? "")?.name;
 	const result = simulateAmericas(draft);
-	const south = result.regions["latam-south"];
-	assert.equal(name(south.final.winner), "9z");
-	assert.equal(name(south.final.loser), "EL LEGADO");
-	assert.deepEqual(south.qualified.map(name), [
-		"EL LEGADO",
-		"University War",
-		"ARG.MIX",
-		"9z",
+	const outcome = americasRegionIds.map((region) => {
+		const { final, qualified, standings } = result.regions[region];
+		const { openSpots } = americasRegions[region];
+		const seeds = result.matches
+			.filter(
+				(match) =>
+					match.region === region &&
+					match.stage === "playoffs" &&
+					match.round.startsWith("Chave"),
+			)
+			.flatMap((match) => match.teams);
+		assert.equal(standings.length, openSpots * 4);
+		assert.equal(qualified.length, openSpots * 2);
+		assert.equal(
+			standings.filter(({ losses }) => losses === 2).length,
+			openSpots * 2,
+		);
+		assert.deepEqual(new Set(seeds), new Set(qualified));
+		return [region, name(final.winner), name(final.loser)];
+	});
+	assert.deepEqual(outcome, [
+		["br", "2GAME", "Elevate"],
+		["na", "Shopify Rebellion Black", "YFP"],
+		["latam-north", "LEONES", "Fuego"],
+		["latam-south", "9z", "EL LEGADO"],
 	]);
+	assert.equal(name(result.qualifiers.br), "2GAME");
+	assert.equal(name(result.qualifiers.na), "Shopify Rebellion Black");
 	assert.equal(name(result.qualifiers.latam), "9z");
 	assert.equal(name(result.qualifiers.lcq), "YFP");
-	assert.equal(result.qualifiers.br, null);
 	assert.deepEqual(
 		result.lcqStandings.map(({ team, wins }) => [name(team), wins]),
 		[
@@ -203,12 +219,16 @@ test("LATAM South, the LATAM final and the LCQ show what really happened", () =>
 			["Elevate", 0],
 		],
 	);
-	const real = result.matches.filter(({ origin }) => origin === "real");
-	for (const { teams: pair, score, bestOf } of real) {
+	assert.deepEqual(result.picks, {});
+	for (const { teams: pair, score, bestOf, origin } of result.matches) {
+		assert.equal(origin, "real");
 		assert.ok(pair.every((id) => teams.has(id ?? "")));
 		assert.ok(score && validScore(score, bestOf));
 	}
-	assert.equal(new Set(real.map(({ id }) => id)).size, real.length);
+	assert.equal(
+		new Set(result.matches.map(({ id }) => id)).size,
+		result.matches.length,
+	);
 });
 
 test("the finals stay open when any region leaves the published data", () => {
@@ -223,24 +243,34 @@ test("the finals stay open when any region leaves the published data", () => {
 	assert.equal(result.qualifiers.lcq, null);
 });
 
-test("a draft saved before the new results keeps the picks they do not decide", () => {
-	const current = simulateAmericas(publishedAmericasDraft(), (match) => [
+test("a draft saved before the new results adopts them and keeps the regions still simulated", () => {
+	const example = newAmericasDraft();
+	const { rosters, publishedRegions } = publishedAmericasDraft();
+	const scenario = simulateAmericas(example, (match) => [
 		Math.ceil(match.bestOf / 2),
 		0,
 	]);
-	const { rosters, publishedRegions } = publishedAmericasDraft();
-	const stale = {
-		teams: ["latam-south:9z", "latam-south:tramite"],
-		score: [2, 0],
-	};
-	const migrated = parseAmericasDraft({
-		rosters,
-		publishedRegions,
-		snapshotVersion: "2026-11-11",
-		picks: { ...current.picks, "latam-south/swiss/1-0-0-0": stale },
-	});
-	assert.ok(migrated);
-	assert.equal(migrated.snapshotVersion, "2026-12-25");
-	assert.ok(Object.keys(current.picks).some((id) => id.startsWith("br/")));
-	assert.deepEqual(migrated.picks, current.picks);
+	const pending = Array.from({ length: 8 }, (_, i) => `A confirmar ${i + 1}`);
+	for (const snapshotVersion of ["2026-11-11", "2026-12-25"]) {
+		const adopted = parseAmericasDraft({
+			rosters: { ...rosters, br: { ...rosters.br, open2: pending } },
+			publishedRegions,
+			snapshotVersion,
+			picks: scenario.picks,
+		});
+		assert.deepEqual(adopted, publishedAmericasDraft());
+
+		const mixed = parseAmericasDraft({
+			rosters: { ...rosters, br: example.rosters.br },
+			publishedRegions: publishedRegions?.filter((region) => region !== "br"),
+			snapshotVersion,
+			picks: scenario.picks,
+		});
+		assert.ok(mixed);
+		const kept = simulateAmericas(mixed);
+		assert.equal(
+			kept.regions.br.final.winner,
+			scenario.regions.br.final.winner,
+		);
+	}
 });

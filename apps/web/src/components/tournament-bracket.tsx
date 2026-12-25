@@ -13,7 +13,7 @@ export function MatchCard({
 }: {
 	match: Pick<SimMatch, "teams" | "bestOf" | "score" | "origin">;
 	teams: Map<string, Team>;
-	onPick: (score: Score | null) => void;
+	onPick?: (score: Score | null) => void;
 	placeholders?: [string, string];
 }) {
 	const target = Math.ceil(match.bestOf / 2);
@@ -31,7 +31,7 @@ export function MatchCard({
 	}
 	function confirm() {
 		if (side === null) return;
-		onPick(side === 0 ? [target, loserScore] : [loserScore, target]);
+		onPick?.(side === 0 ? [target, loserScore] : [loserScore, target]);
 		setEditing(false);
 		setSide(null);
 	}

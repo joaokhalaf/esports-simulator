@@ -101,8 +101,8 @@ export const championships = [
 		format: "16 times, suíço e playoffs",
 		logo: `${leagues}1737130923079_66203e302897c.png`,
 		link: linkOptions({ to: "/simulacoes/brasil" }),
-		storageKey: "vct-brazil-2027-draft-v1",
-		count: (draft: { picks?: Picks }) => size(draft.picks),
+		storageKey: null,
+		count: () => 0,
 	},
 	{
 		id: "americas",
@@ -140,6 +140,7 @@ export function championshipById(id: ChampionshipId): Championship {
 }
 
 export function savedPicks({ storageKey, count }: Championship) {
+	if (!storageKey) return 0;
 	try {
 		const draft: unknown = JSON.parse(
 			localStorage.getItem(storageKey) ?? "null",
