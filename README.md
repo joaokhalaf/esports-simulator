@@ -196,6 +196,10 @@ A publicação usa **Alchemy** para criar ou atualizar o Worker, o D1 e suas mig
 | [Worlds · guia técnico](docs/mvp.md)                          | Motor, adaptador e alternativa Node.js/PostgreSQL.   |
 | [Calendário internacional](docs/international-tournaments.md) | Escopo, datas e fontes dos campeonatos.              |
 
+## Licença
+
+Código proprietário, com todos os direitos reservados. O repositório é público para leitura, mas copiar, modificar, publicar ou reutilizar o código exige autorização por escrito. Veja a [licença](LICENSE).
+
 ---
 
 Projeto independente, não endossado pela Riot Games. League of Legends, Valorant e suas marcas pertencem aos respectivos titulares. Os resultados simulados representam as escolhas do usuário.

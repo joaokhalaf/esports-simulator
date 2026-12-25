@@ -1,0 +1,39 @@
+LICENÇA PROPRIETÁRIA
+
+Copyright (c) 2026 João Victor Khalaf. Todos os direitos reservados.
+
+1. Escopo. Esta licença cobre o código-fonte, a documentação e o design deste
+   repositório criados pelo titular ("Material").
+
+2. O que é permitido. Você pode ler o Material neste repositório e usar o site
+   publicado em https://simulator.joaokhalaf.dev. Os Termos de Serviço do GitHub
+   também permitem ver e fazer fork de repositórios públicos dentro do GitHub.
+
+3. O que não é permitido. Sem autorização prévia e por escrito do titular, você
+   não pode:
+   a) copiar, modificar, publicar, distribuir, sublicenciar ou vender o
+      Material, no todo ou em parte;
+   b) publicar ou hospedar o Material ou uma versão derivada dele;
+   c) usar o Material em outro produto ou serviço, comercial ou não.
+
+4. Material de terceiros. Esta licença não cobre bibliotecas, dados, nomes,
+   logotipos e marcas de terceiros. Eles pertencem aos seus titulares e seguem
+   os próprios termos. Isso inclui os dados do Riot Games Open Access,
+   fornecidos pela GRID, e as marcas da Riot Games.
+
+5. Sem garantia. O Material é fornecido "no estado em que se encontra", sem
+   garantias de qualquer tipo. Na medida permitida pela lei, o titular não
+   responde por danos decorrentes do seu uso.
+
+6. Autorizações. Para pedir autorização, abra uma issue neste repositório.
+
+---
+
+PROPRIETARY LICENSE (English summary; the Portuguese text prevails)
+
+Copyright (c) 2026 João Victor Khalaf. All rights reserved.
+
+You may read this source code on GitHub and use the published website. You may
+not copy, modify, distribute, host, sell or reuse it without prior written
+permission from the copyright holder. Third-party libraries, data, names, logos
+and trademarks belong to their owners. Provided "as is", without warranty.
