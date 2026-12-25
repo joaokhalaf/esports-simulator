@@ -1,7 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-const draftKey = "vct-brazil-2027-draft-v1";
-
 test("Brazil is reachable from home and calendar; confirmed results are not editable", async ({
 	page,
 }) => {
@@ -9,7 +7,7 @@ test("Brazil is reachable from home and calendar; confirmed results are not edit
 	await page.getByRole("button", { name: "Valorant", exact: true }).click();
 	await page.getByRole("link", { name: "Calendário completo" }).click();
 	await page
-		.getByRole("link", { name: "Simular qualificatório brasileiro" })
+		.getByRole("link", { name: "Ver qualificatório brasileiro" })
 		.click();
 	await expect(
 		page.getByRole("heading", {
@@ -40,77 +38,33 @@ test("Brazil is reachable from home and calendar; confirmed results are not edit
 	).toBeVisible();
 	await page.goto("/calendario?game=valorant");
 	await page
-		.getByRole("link", { name: "Simular qualificatório brasileiro" })
+		.getByRole("link", { name: "Ver qualificatório brasileiro" })
 		.click();
 	await expect(page).toHaveURL(/\/simulacoes\/brasil$/);
 });
 
-test("Brazil Swiss and playoffs finish, persist, and undo without changing real results", async ({
+test("Brazil shows the finished Swiss stage and playoffs with nothing to simulate", async ({
 	page,
 }) => {
-	await page.addInitScript(() => {
-		Math.random = () => 0.25;
-	});
 	await page.goto("/simulacoes/brasil");
-	const stages = page.getByRole("navigation", {
-		name: "Etapas do qualificatório brasileiro",
-	});
-	const fill = page.getByRole("button", { name: "Simular etapa", exact: true });
 	const slots = page.getByRole("list", { name: "Vagas brasileiras" });
-	await expect(slots.getByText("A definir", { exact: true })).toHaveCount(2);
-	await fill.click();
+	await expect(slots.locator("strong")).toHaveText(["2GAME", "Elevate"]);
 	await expect(
-		page.getByRole("heading", { name: "Classificação · 8/8 nos playoffs" }),
-	).toBeVisible();
-	await stages.getByRole("button", { name: "Playoffs", exact: true }).click();
-	await fill.click();
-	await expect(slots.getByText("A definir", { exact: true })).toHaveCount(0);
-	const champion = await slots.locator("strong").first().textContent();
-	await page.getByRole("button", { name: "Desfazer", exact: true }).click();
-	await expect(slots.getByText("A definir", { exact: true })).toHaveCount(2);
-	await fill.click();
-	await page.reload();
-	await expect(slots.getByText("A definir", { exact: true })).toHaveCount(0);
-	await expect(slots.locator("strong").first()).toHaveText(champion ?? "");
-	await page
-		.getByRole("button", { name: "Reiniciar simulação", exact: true })
-		.click();
-	await expect(slots.getByText("A definir", { exact: true })).toHaveCount(2);
-	await page.getByRole("button", { name: "Desfazer", exact: true }).click();
-	await expect(slots.getByText("A definir", { exact: true })).toHaveCount(0);
-	await stages
-		.getByRole("button", { name: "Resultados das seletivas", exact: true })
-		.click();
+		page.getByRole("region", { name: "Classificação brasileira" }),
+	).toContainText("Classificada");
+	const locked = page.getByText("Resultado real", { exact: true });
+	const cards = page.getByRole("article");
+	await expect(cards.first()).toBeVisible();
+	await expect(locked).toHaveCount(await cards.count());
+	await page.getByRole("button", { name: "Playoffs", exact: true }).click();
+	await expect(locked).toHaveCount(14);
 	await expect(
-		page.getByText("W.O. · Master Bank avança", { exact: true }),
-	).toBeVisible();
-});
-
-test("Brazil recovers from malformed storage and remains usable when saving fails", async ({
-	page,
-}) => {
-	await page.addInitScript((key) => {
-		localStorage.setItem(key, "{broken");
-	}, draftKey);
-	await page.goto("/simulacoes/brasil");
+		page.getByRole("button", { name: /Simular|Reiniciar|Desfazer/ }),
+	).toHaveCount(0);
+	await page.goto("/");
 	await expect(
-		page.getByRole("heading", {
-			name: "Qualificatório brasileiro",
-			exact: true,
-		}),
-	).toBeVisible();
-	await page.evaluate(() => {
-		Storage.prototype.setItem = () => {
-			throw new Error("quota");
-		};
-	});
-	await page
-		.getByRole("button", { name: "Simular etapa", exact: true })
-		.click();
-	await expect(page.getByRole("alert")).toContainText(
-		"Não foi possível salvar no navegador",
-	);
-	await expect(
-		page.getByRole("heading", { name: "Classificação · 8/8 nos playoffs" }),
-	).toBeVisible();
+		page
+			.getByRole("main")
+			.getByRole("link", { name: /Qualificatório brasileiro/ }),
+	).toContainText("Ver resultados");
 });

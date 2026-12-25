@@ -69,7 +69,11 @@ Consulta feita em **25/12/2026** com a chave do projeto:
 | Seletivas abertas de novembro               | 0      | —        |
 | Kickoff das Américas 2027                   | 0      | —        |
 
-Os placares disponíveis estão em `packages/api/src/vct/published.ts`. Eles são fixos porque essas etapas já terminaram.
+Os placares disponíveis estão em `packages/api/src/vct/played.ts`. Eles são fixos porque essas etapas já terminaram.
+
+### Liquipedia
+
+A fase suíça e os playoffs de Brasil, América do Norte e LATAM Norte não existem na GRID. Eles foram copiados uma única vez, em **25/12/2026**, pela [API pública do MediaWiki](https://liquipedia.net/api-terms-of-use). O site não consulta a Liquipedia em runtime. O conteúdo é [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), então a tela de cada região mostra o link da fonte.
 
 ### VLR.gg
 

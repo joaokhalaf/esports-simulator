@@ -1,17 +1,11 @@
 import {
-	type BrazilDraft,
+	brazilPlayed,
 	brazilResults,
 	brazilSnapshot,
-	newBrazilDraft,
-	parseBrazilDraft,
-	setBrazilScore,
-	simulateBrazil,
-	simulateBrazilStage,
 } from "@esports-simulator/api/vct/brazil";
 import { createFileRoute } from "@tanstack/react-router";
-import { Dices, RotateCcw, Undo2 } from "lucide-react";
 import { useState } from "react";
-import { PickLegend, Places } from "@/components/simulator-parts";
+import { Places } from "@/components/simulator-parts";
 import { EventHeader } from "@/components/site-shell";
 import { MatchCard } from "@/components/tournament-bracket";
 
@@ -22,59 +16,20 @@ export const Route = createFileRoute("/simulacoes/brasil")({
 	}),
 });
 
-const draftKey = "vct-brazil-2027-draft-v1";
 const tabs = [
 	{ id: "swiss", label: "Fase suíça" },
 	{ id: "playoffs", label: "Playoffs" },
 	{ id: "results", label: "Resultados das seletivas" },
 	{ id: "teams", label: "Participantes" },
 ] as const;
-function readDraft() {
-	try {
-		const raw = localStorage.getItem(draftKey);
-		return raw
-			? (parseBrazilDraft(JSON.parse(raw)) ?? newBrazilDraft())
-			: newBrazilDraft();
-	} catch {
-		return newBrazilDraft();
-	}
-}
 
 function BrazilQualifier() {
-	const [draft, setDraft] = useState(readDraft);
-	const [history, setHistory] = useState<BrazilDraft[]>([]);
 	const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("swiss");
-	const [storageError, setStorageError] = useState(false);
-	const result = simulateBrazil(draft);
+	const result = brazilPlayed;
 	const phase = tab === "swiss" || tab === "playoffs" ? tab : null;
 	const matches = result.matches.filter((match) => match.stage === phase);
 	const rounds = [...new Set(matches.map((match) => match.round))];
-	const playable = matches.some(
-		(match) => !match.score && match.teams.every(Boolean),
-	);
-	const name = (id: string | null) =>
-		id ? (result.teams.get(id)?.name ?? id) : "A definir";
-
-	function save(next: BrazilDraft) {
-		setDraft(next);
-		try {
-			localStorage.setItem(draftKey, JSON.stringify(next));
-			setStorageError(false);
-		} catch {
-			setStorageError(true);
-		}
-	}
-	function apply(next: BrazilDraft) {
-		if (next === draft) return;
-		setHistory([...history, draft]);
-		save(next);
-	}
-	function undo() {
-		const previous = history.at(-1);
-		if (!previous) return;
-		setHistory(history.slice(0, -1));
-		save(previous);
-	}
+	const name = (id: string) => result.teams.get(id)?.name ?? id;
 
 	return (
 		<>
@@ -96,6 +51,7 @@ function BrazilQualifier() {
 				{phase && (
 					<>
 						<Places
+							official
 							label="Vagas brasileiras"
 							places={[
 								{
@@ -105,7 +61,7 @@ function BrazilQualifier() {
 								},
 								{
 									title: "Vice",
-									detail: "Disputa o Americas LCQ",
+									detail: "Jogou o Americas LCQ",
 									team: result.teams.get(result.runnerUp ?? ""),
 								},
 							]}
@@ -114,53 +70,11 @@ function BrazilQualifier() {
 							<div className="toolbar-actions">
 								<p>
 									{phase === "swiss"
-										? "Duas vitórias classificam, duas derrotas eliminam. Séries MD3."
-										: "Oito times em dupla eliminação. O vice segue para o LCQ."}
+										? "Duas vitórias classificaram, duas derrotas eliminaram. Séries MD3."
+										: "Oito times em dupla eliminação. O vice foi para o LCQ."}
 								</p>
 							</div>
-							<div className="toolbar-actions">
-								<PickLegend />
-								<button
-									type="button"
-									className="btn"
-									disabled={!history.length}
-									onClick={undo}
-								>
-									<Undo2 size={15} aria-hidden="true" />
-									Desfazer
-								</button>
-								<button
-									type="button"
-									className="btn"
-									disabled={!Object.keys(draft.picks).length}
-									onClick={() => apply(newBrazilDraft())}
-								>
-									<RotateCcw size={15} aria-hidden="true" />
-									Reiniciar simulação
-								</button>
-								<button
-									type="button"
-									className="btn btn-primary"
-									disabled={!playable}
-									onClick={() => apply(simulateBrazilStage(draft, phase))}
-								>
-									<Dices size={15} aria-hidden="true" />
-									Simular etapa
-								</button>
-							</div>
 						</div>
-						{storageError && (
-							<p role="alert" className="notice">
-								Não foi possível salvar no navegador. Seus palpites continuam
-								disponíveis nesta sessão.
-							</p>
-						)}
-						{phase === "playoffs" && result.qualified.length !== 8 && (
-							<p className="notice">
-								Complete a fase suíça para definir os oito participantes dos
-								playoffs.
-							</p>
-						)}
 						<div className={phase === "swiss" ? "stage-split" : undefined}>
 							<div className={phase === "swiss" ? "rounds" : "rounds is-wide"}>
 								{rounds.map((round) => (
@@ -174,9 +88,6 @@ function BrazilQualifier() {
 														key={`${match.id}:${match.teams.join(":")}`}
 														match={match}
 														teams={result.teams}
-														onPick={(score) =>
-															apply(setBrazilScore(draft, match.id, score))
-														}
 													/>
 												))}
 										</div>
@@ -185,9 +96,7 @@ function BrazilQualifier() {
 							</div>
 							{phase === "swiss" && (
 								<section aria-label="Classificação brasileira">
-									<h2 className="section-title">
-										Classificação · {result.qualified.length}/8 nos playoffs
-									</h2>
+									<h2 className="section-title">Classificação final</h2>
 									<table className="stat-table">
 										<thead>
 											<tr>
@@ -204,11 +113,7 @@ function BrazilQualifier() {
 													<td>{team.wins}</td>
 													<td>{team.losses}</td>
 													<td>
-														{team.wins === 2
-															? "Classificada"
-															: team.losses === 2
-																? "Eliminada"
-																: "Em disputa"}
+														{team.wins === 2 ? "Classificada" : "Eliminada"}
 													</td>
 												</tr>
 											))}
@@ -217,10 +122,6 @@ function BrazilQualifier() {
 								</section>
 							)}
 						</div>
-						<p className="section-note mt-6">
-							Os pareamentos e seeds deste cenário são simulados, não o sorteio
-							oficial.
-						</p>
 					</>
 				)}
 

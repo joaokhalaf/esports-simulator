@@ -31,11 +31,6 @@ import {
 	publishedAmericasDraft,
 	simulateAmericas,
 } from "../src/vct/americas";
-import {
-	newBrazilDraft,
-	setBrazilScore,
-	simulateBrazil,
-} from "../src/vct/brazil";
 import { kickoffFormat, kickoffRegions, kickoffs } from "../src/vct/kickoff";
 import { openSharedKickoff, shareKickoff } from "../src/vct/kickoff-share";
 import {
@@ -345,29 +340,5 @@ test("random Americas qualifiers never pair a team with itself or repeat a spot"
 			simulateAmericas({ ...draft, picks: result.picks }).picks,
 			result.picks,
 		);
-	}
-});
-
-test("random Brazil qualifier picks never pair a team with itself", () => {
-	for (let seed = 1; seed <= 15; seed++) {
-		const random = seeded(seed);
-		let draft = newBrazilDraft();
-		for (let step = 0; step < 40; step++) {
-			const result = simulateBrazil(draft);
-			assertNoSelfMatch(teamsOf(result.matches));
-			assertDistinct(result.qualified);
-			const match = pickOne(
-				random,
-				result.matches.filter(
-					({ teams, origin }) => origin !== "real" && teams.every(Boolean),
-				),
-			);
-			if (!match) break;
-			draft = setBrazilScore(
-				draft,
-				match.id,
-				random() < 0.1 ? null : anyScore(random)(match),
-			);
-		}
 	}
 });

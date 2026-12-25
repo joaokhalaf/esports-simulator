@@ -13,7 +13,10 @@ import {
 	simulateAmericas,
 	validRosters,
 } from "@esports-simulator/api/vct/americas";
-import { americasPublished } from "@esports-simulator/api/vct/published";
+import {
+	americasPublished,
+	americasSnapshotDate,
+} from "@esports-simulator/api/vct/published";
 import type { Score } from "@esports-simulator/api/worlds/model";
 import { createFileRoute } from "@tanstack/react-router";
 import { Dices, Undo2 } from "lucide-react";
@@ -88,7 +91,6 @@ function AmericasSimulator() {
 	const published =
 		region !== "finals" && draft.publishedRegions?.includes(region);
 	const data = region === "finals" ? null : americasPublished[region];
-	const played = published ? data?.stages : undefined;
 	const date = config?.dates[stages.indexOf(stageInfo)];
 	const playable = visible.some(
 		(match) => !match.score && match.teams.every(Boolean),
@@ -237,8 +239,8 @@ function AmericasSimulator() {
 						)}
 						{stage === "open2" && (
 							<p>
-								{played
-									? "A fonte oficial não traz os placares desta seletiva. A fase suíça já mostra as oito equipes que jogaram."
+								{published
+									? "Aqui mostramos só quem se classificou nesta seletiva, sem os placares."
 									: simulation.regions[region].open2Short
 										? "Adicione mais equipes à Seletiva 2. As que avançaram pela Seletiva 1 já estão classificadas."
 										: "Eliminação simples em MD3. A Seletiva 2 libera quando a Seletiva 1 termina."}
@@ -247,7 +249,7 @@ function AmericasSimulator() {
 						{stage === "swiss" && (
 							<p>
 								Duas vitórias classificam, duas derrotas eliminam.{" "}
-								{!played &&
+								{!published &&
 									"Complete as duas seletivas para montar a primeira rodada."}
 							</p>
 						)}
@@ -281,9 +283,8 @@ function AmericasSimulator() {
 						</p>
 						{simulation.finalsPlayed && (
 							<p>
-								Os resultados abaixo são reais. Como os placares dos playoffs de
-								Brasil, América do Norte e LATAM Norte não estão na fonte
-								oficial, essas três chaves continuam sendo o seu cenário.
+								A final LATAM e o LCQ já aconteceram. Os resultados abaixo são
+								reais.
 							</p>
 						)}
 						{simulation.lcqStandings.length > 0 && (
@@ -357,7 +358,7 @@ function AmericasSimulator() {
 							</h2>
 							<p className="section-note">
 								{published
-									? `Consultadas em ${data.checkedAt}. ${played ? "A fase suíça e os playoffs são resultados reais." : "O sorteio e os confrontos seguintes são simulados."}`
+									? `Consultadas em ${americasSnapshotDate}. A fase suíça e os playoffs são resultados reais.`
 									: "Edite as listas para montar o seu cenário."}
 							</p>
 						</div>
@@ -393,7 +394,9 @@ function AmericasSimulator() {
 							<dl>
 								<dt>Classificados da seletiva 1</dt>
 								<dd>{data.qualified.join(", ")}</dd>
-								<dt>Convidados e vagas pendentes</dt>
+								<dt>Classificados da seletiva 2</dt>
+								<dd>{data.open2.join(", ")}</dd>
+								<dt>Convidados</dt>
 								<dd>{data.invited.join(", ")}</dd>
 								<dt>Observação</dt>
 								<dd>{data.note}</dd>
@@ -424,9 +427,9 @@ function AmericasSimulator() {
 
 				<footer className="sources">
 					<p>
-						Os pareamentos seguem a ordem das equipes. A fase suíça junta
-						campanhas iguais e evita revanche; vagas empatadas usam saldo de
-						mapas e a ordem inicial.
+						Nos cenários com equipes de exemplo, os pareamentos seguem a ordem
+						das equipes. A fase suíça junta campanhas iguais e evita revanche;
+						vagas empatadas usam saldo de mapas e a ordem inicial.
 					</p>
 					<a
 						href={config?.source ?? americasRegions.br.source}

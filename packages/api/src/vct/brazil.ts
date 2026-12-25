@@ -1,21 +1,21 @@
-import { z } from "zod";
-import { pickSchema, type Score, validScore } from "../worlds/model";
+import type { Score } from "../worlds/model";
 import {
 	americasTeams,
-	applyAmericasPublished,
-	newAmericasDraft,
-	type QualifierStage,
+	publishedAmericasDraft,
 	simulateAmericas,
 } from "./americas";
-import { americasPublished } from "./published";
+import { americasPublished, americasSnapshotDate } from "./published";
 
 export const brazilSnapshot = {
-	version: "brazil-2027-2026-11-17" as const,
-	checkedAt: "17/11/2026",
+	checkedAt: americasSnapshotDate,
 	open1: [...americasPublished.br.qualified],
-	open2: ["SÓ TEM VELHO", "ARRANCA DREAMS", "Master Bank", "0 intelecto"],
+	open2: [...americasPublished.br.open2],
 	invited: [...americasPublished.br.invited],
 	sources: [
+		{
+			label: "Fase suíça e playoffs · Liquipedia (CC BY-SA)",
+			url: "https://liquipedia.net/valorant/VCT/2027/Americas/Kickoff/Brazil",
+		},
 		{
 			label: "Formato e datas · Riot Games",
 			url: "https://valorantesports.com/pt-BR/news/2027-vct-americas-kickoff-brazil-qualifiers",
@@ -92,98 +92,20 @@ export const brazilResults: readonly RealResult[] = [
 	},
 ];
 
-const draftSchema = z.object({
-	version: z.literal(brazilSnapshot.version),
-	picks: z
-		.record(z.string().max(100), pickSchema)
-		.refine((picks) => Object.keys(picks).length <= 64),
-});
-export type BrazilDraft = z.infer<typeof draftSchema>;
-export type BrazilStage = Extract<QualifierStage, "swiss" | "playoffs">;
-
-export function newBrazilDraft(): BrazilDraft {
-	return { version: brazilSnapshot.version, picks: {} };
-}
-
-function regionalDraft(draft: BrazilDraft) {
-	const base = applyAmericasPublished(newAmericasDraft(), "br");
+function brazilOutcome() {
+	const draft = publishedAmericasDraft();
+	const { matches, regions } = simulateAmericas(draft);
+	const { standings, final } = regions.br;
 	return {
-		...base,
-		rosters: {
-			...base.rosters,
-			br: { ...base.rosters.br, open2: [...brazilSnapshot.open2] },
-		},
-		picks: draft.picks,
-	};
-}
-
-export function simulateBrazil(
-	draft: BrazilDraft,
-	fill?: Parameters<typeof simulateAmericas>[1],
-) {
-	const base = regionalDraft(draft);
-	const result = simulateAmericas(base, (match) =>
-		match.region === "br" ? fill?.(match) : undefined,
-	);
-	const region = result.regions.br;
-	return {
-		matches: result.matches.filter(
-			(match) =>
-				match.region === "br" &&
-				(match.stage === "swiss" || match.stage === "playoffs"),
+		matches: matches.filter(
+			({ region, stage }) =>
+				region === "br" && (stage === "swiss" || stage === "playoffs"),
 		),
-		picks: Object.fromEntries(
-			Object.entries(result.picks).filter(([id]) => id.startsWith("br/")),
-		),
-		teams: americasTeams(base),
-		standings: region.standings,
-		qualified: region.qualified,
-		champion: region.final.winner,
-		runnerUp: region.final.loser,
+		teams: americasTeams(draft),
+		standings,
+		champion: final.winner,
+		runnerUp: final.loser,
 	};
 }
-
-export function parseBrazilDraft(value: unknown): BrazilDraft | null {
-	const result = draftSchema.safeParse(value);
-	if (!result.success) return null;
-	return {
-		version: result.data.version,
-		picks: simulateBrazil(result.data).picks,
-	};
-}
-
-export function setBrazilScore(
-	draft: BrazilDraft,
-	id: string,
-	score: Score | null,
-): BrazilDraft {
-	const current = simulateBrazil(draft);
-	const match = current.matches.find((item) => item.id === id);
-	if (
-		!match?.teams[0] ||
-		!match.teams[1] ||
-		(score && !validScore(score, match.bestOf))
-	)
-		return draft;
-	const picks = { ...current.picks };
-	if (score) picks[id] = { teams: [match.teams[0], match.teams[1]], score };
-	else delete picks[id];
-	return {
-		version: draft.version,
-		picks: simulateBrazil({ ...draft, picks }).picks,
-	};
-}
-
-export function simulateBrazilStage(
-	draft: BrazilDraft,
-	stage: BrazilStage,
-	random = Math.random,
-): BrazilDraft {
-	const result = simulateBrazil(draft, (match) => {
-		if (match.stage !== stage) return undefined;
-		const target = Math.ceil(match.bestOf / 2);
-		const loser = Math.min(target - 1, Math.floor(random() * target));
-		return random() < 0.5 ? [target, loser] : [loser, target];
-	});
-	return { version: draft.version, picks: result.picks };
-}
+/** The finished Swiss stage and playoffs. */
+export const brazilPlayed = brazilOutcome();
