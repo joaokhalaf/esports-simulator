@@ -89,18 +89,40 @@ export function EventHeader({
 }) {
 	const { name, game, dates, format, logo } = championshipById(id);
 	return (
+		<PageHeader
+			name={name}
+			logo={logo}
+			facts={[game, dates, place, format].filter((item) => item !== undefined)}
+		>
+			{children}
+		</PageHeader>
+	);
+}
+
+export function PageHeader({
+	name,
+	logo,
+	mark = name,
+	facts,
+	children,
+}: {
+	name: string;
+	logo?: string;
+	mark?: string;
+	facts: readonly string[];
+	children?: ReactNode;
+}) {
+	return (
 		<header className="event-header">
 			<div className="wrap">
 				<div className="event-title">
-					<EventLogo src={logo} name={name} />
+					<EventLogo src={logo} name={mark} />
 					<div>
 						<h1>{name}</h1>
 						<p className="event-meta">
-							{[game, dates, place, format]
-								.filter((item) => item !== undefined)
-								.map((item) => (
-									<span key={item}>{item}</span>
-								))}
+							{facts.map((item) => (
+								<span key={item}>{item}</span>
+							))}
 						</p>
 					</div>
 				</div>

@@ -65,7 +65,7 @@ test("one tap picks the winner, moves both teams and survives a reload", async (
 	);
 	await expect(
 		page
-			.getByRole("navigation", { name: "Região do Kickoff" })
+			.getByRole("navigation", { name: "Kickoff", exact: true })
 			.locator('[aria-current="page"]'),
 	).toHaveText("EMEA");
 	await expect(page.getByText("0/31")).toBeVisible();

@@ -131,12 +131,13 @@ pnpm run dev:cloudflare
 
 Abra **[localhost:3101](http://localhost:3101)**.
 
-| Rota                   | Experiência                         |
-| :--------------------- | :---------------------------------- |
-| `/`                    | Simulador do Worlds 2026.           |
-| `/simulacoes/americas` | Classificatórias VCT Americas 2027. |
-| `/calendario`          | Calendário de LoL e Valorant.       |
-| `/health`              | Verificação da API.                 |
+| Rota                     | Experiência                         |
+| :----------------------- | :---------------------------------- |
+| `/`                      | Simulador do Worlds 2026.           |
+| `/simulacoes/off-season` | Resumo da off-season 2026 do VCT.   |
+| `/simulacoes/americas`   | Classificatórias VCT Americas 2027. |
+| `/calendario`            | Calendário de LoL e Valorant.       |
+| `/health`                | Verificação da API.                 |
 
 Depois de alterar a interface, execute `pnpm run build:cloudflare` novamente. A alternativa de desenvolvimento com Node.js e PostgreSQL está no [guia técnico do Worlds](docs/mvp.md).
 
