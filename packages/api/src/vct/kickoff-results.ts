@@ -54,18 +54,13 @@ function fillQualifierSlots(
 	});
 }
 
-const nameSlot = (team: KickoffTeam, name: string | undefined) =>
-	name ? { ...team, name, code: name.split(" ")[0] ?? name } : team;
-
-/** `slots` names qualified teams by entrant id until Riot publishes their opening match. */
 export function resolveKickoff(
 	region: KickoffRegion,
 	matches: readonly KickoffMatch[],
-	slots: Readonly<Record<string, string | undefined>> = {},
 ) {
 	const inRegion = matches.filter((match) => match.region === region);
 	const teams = fillQualifierSlots(
-		kickoffs[region].teams.map((team) => nameSlot(team, slots[team.id])),
+		kickoffs[region].teams,
 		inRegion.toSorted((a, b) => a.startTime.localeCompare(b.startTime)),
 	);
 	const entrants = teams.map(({ id }) => id);

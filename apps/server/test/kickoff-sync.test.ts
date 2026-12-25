@@ -78,7 +78,7 @@ test("Kickoff results are cached, survive source failures and reach the public A
 			/removeu/,
 		);
 		assert.deepEqual(await latestVctResults(db, "kickoff"), saved);
-		assert.equal(await latestVctResults(db, "americas"), undefined);
+		assert.equal(await latestVctResults(db, "lec-winter-2027"), undefined);
 		assert.equal(
 			(await syncKickoffResults(db, finished, minutes(5))).changed,
 			true,

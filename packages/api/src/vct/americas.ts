@@ -1,6 +1,5 @@
 import { z } from "zod";
 import { pickSchema, type Score, validScore } from "../worlds/model";
-import type { OfficialAmericas } from "./official-results";
 import { americasPublished, americasSnapshotVersion } from "./published";
 
 const latamSource =
@@ -259,11 +258,9 @@ export function updateStandings(
 export const standingsOrder = (a: Standing, b: Standing) =>
 	b.wins - a.wins || b.maps - a.maps || a.seed - b.seed;
 
-/** Official results replace the scenario only in regions that use published data. */
 export function simulateAmericas(
 	draft: AmericasDraft,
 	fillScore?: (match: QualifierMatch) => Score | undefined,
-	official?: OfficialAmericas | null,
 ) {
 	const matches: QualifierMatch[] = [];
 	const picks: Picks = {};
@@ -291,22 +288,7 @@ export function simulateAmericas(
 			origin: null,
 		};
 		const pick = draft.picks[id];
-		const officialRound =
-			stage === "latam"
-				? "latam-final"
-				: stage === "lcq"
-					? key === "final"
-						? "lcq-final"
-						: "lcq-group"
-					: undefined;
-		const real =
-			a && b && officialRound
-				? official?.score(officialRound, a, b)
-				: undefined;
-		if (real) {
-			match.score = real;
-			match.origin = "real";
-		} else if (a && b && a !== b) {
+		if (a && b && a !== b) {
 			const saved =
 				pick && pick.teams[0] === a && pick.teams[1] === b
 					? pick.score
@@ -503,8 +485,6 @@ export function simulateAmericas(
 		const roster = draft.rosters[region];
 		const { openSpots } = americasRegions[region];
 		const published = draft.publishedRegions?.includes(region);
-		const result = published ? official?.regions[region] : undefined;
-		if (result) return officialRegion(region, result);
 		const open1 = published
 			? americasPublished[region].qualified.map((name) => teamId(region, name))
 			: open(
@@ -560,47 +540,6 @@ export function simulateAmericas(
 			qualified,
 			final: playoffs(region, seeds),
 			open2Short: open1.length > 0 && open2Entrants.length < openSpots,
-			official: false,
-		};
-	}
-
-	function officialRegion(
-		region: AmericasRegion,
-		result: NonNullable<OfficialAmericas["regions"][AmericasRegion]>,
-	) {
-		const { qualified, invited } = americasPublished[region];
-		const open1 = qualified.map((name) => teamId(region, name));
-		const known = new Set([
-			...open1,
-			...invited.map((name) => teamId(region, name)),
-		]);
-		americasPublished[region].matches.forEach((published, index) => {
-			matches.push({
-				id: `${region}/open1/published-${index}`,
-				region,
-				stage: "open1",
-				round: "Resultados reais · seletiva 1",
-				label: published.label,
-				bestOf: 3,
-				teams: published.teams.map((name) => teamId(region, name)) as [
-					string,
-					string,
-				],
-				score: published.score,
-				origin: "real",
-			});
-		});
-		matches.push(...result.matches);
-		return {
-			open1,
-			open2: result.standings
-				.map(({ team }) => team)
-				.filter((team) => !known.has(team)),
-			standings: result.standings,
-			qualified: result.qualified,
-			final: { winner: result.champion, loser: result.runnerUp },
-			open2Short: false,
-			official: true,
 		};
 	}
 
@@ -691,40 +630,30 @@ export function simulateAmericas(
 			latam: latam.winner,
 			lcq: lcq.winner,
 		},
-		confirmed: {
-			br: regions.br.official,
-			na: regions.na.official,
-			latam: latam.origin === "real",
-			lcq: lcq.origin === "real",
-		},
 	};
 }
 
-export function americasTeams(
-	draft: AmericasDraft,
-	official?: OfficialAmericas | null,
-) {
-	const team = (region: AmericasRegion, id: string, name: string) =>
-		[
-			id,
-			{ id, name, code: name, region: americasRegions[region].name, image: "" },
-		] as const;
+export function americasTeams(draft: AmericasDraft) {
 	return new Map(
-		americasRegionIds.flatMap((region) => {
-			const published = draft.publishedRegions?.includes(region);
-			const names = [
+		americasRegionIds.flatMap((region) =>
+			[
 				...Object.values(draft.rosters[region]).flat(),
-				...(published
+				...(draft.publishedRegions?.includes(region)
 					? americasPublished[region].matches.flatMap((match) => match.teams)
 					: []),
-			];
-			const officialNames = published
-				? [...(official?.regions[region]?.names ?? [])]
-				: [];
-			return [
-				...names.map((name) => team(region, teamId(region, name), name)),
-				...officialNames.map(([id, name]) => team(region, id, name)),
-			];
-		}),
+			].map((name) => {
+				const id = teamId(region, name);
+				return [
+					id,
+					{
+						id,
+						name,
+						code: name,
+						region: americasRegions[region].name,
+						image: "",
+					},
+				] as const;
+			}),
+		),
 	);
 }

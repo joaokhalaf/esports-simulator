@@ -13,21 +13,17 @@ import {
 	simulateAmericas,
 	validRosters,
 } from "@esports-simulator/api/vct/americas";
-import { officialAmericas } from "@esports-simulator/api/vct/official-results";
 import {
 	americasPublished,
 	americasSnapshotDate,
 } from "@esports-simulator/api/vct/published";
-import { vctIsStale } from "@esports-simulator/api/vct/results";
 import type { Score } from "@esports-simulator/api/worlds/model";
-import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Dices, Undo2 } from "lucide-react";
 import { type FormEvent, useEffect, useMemo, useState } from "react";
 import { PickLegend, Places } from "@/components/simulator-parts";
 import { EventHeader } from "@/components/site-shell";
 import { MatchCard } from "@/components/tournament-bracket";
-import { orpc } from "@/utils/orpc";
 
 export const Route = createFileRoute("/simulacoes/americas")({
 	component: AmericasSimulator,
@@ -73,24 +69,8 @@ function AmericasSimulator() {
 	const [region, setRegion] = useState<AmericasRegion | "finals">("br");
 	const [stage, setStage] = useState<QualifierStage>("open1");
 	const [storageError, setStorageError] = useState(false);
-	const live = useQuery({
-		...orpc.vct.americas.queryOptions(),
-		refetchInterval: 60_000,
-		staleTime: 30_000,
-	});
-	const collected = live.data?.snapshot;
-	const official = useMemo(
-		() => (collected ? officialAmericas(collected) : null),
-		[collected],
-	);
-	const simulation = useMemo(
-		() => simulateAmericas(draft, undefined, official),
-		[draft, official],
-	);
-	const teams = useMemo(
-		() => americasTeams(draft, official),
-		[draft, official],
-	);
+	const simulation = useMemo(() => simulateAmericas(draft), [draft]);
+	const teams = useMemo(() => americasTeams(draft), [draft]);
 
 	useEffect(() => {
 		try {
@@ -108,8 +88,6 @@ function AmericasSimulator() {
 	const rounds = [...new Set(visible.map((match) => match.round))];
 	const config = region === "finals" ? null : americasRegions[region];
 	const stageInfo = stages.find((item) => item.id === stage) ?? stages[0];
-	const regionOfficial =
-		region !== "finals" && simulation.regions[region].official;
 	const published =
 		region !== "finals" && draft.publishedRegions?.includes(region);
 	const data = region === "finals" ? null : americasPublished[region];
@@ -119,7 +97,7 @@ function AmericasSimulator() {
 	);
 
 	function apply(next: AmericasDraft) {
-		const updated = simulateAmericas(next, undefined, official);
+		const updated = simulateAmericas(next);
 		setHistory((items) => [...items, draft]);
 		setDraft({
 			...next,
@@ -144,14 +122,10 @@ function AmericasSimulator() {
 	}
 
 	function simulateStage() {
-		const result = simulateAmericas(
-			draft,
-			(match) =>
-				match.region === region &&
-				(region === "finals" || match.stage === stage)
-					? randomScore(match)
-					: undefined,
-			official,
+		const result = simulateAmericas(draft, (match) =>
+			match.region === region && (region === "finals" || match.stage === stage)
+				? randomScore(match)
+				: undefined,
 		);
 		apply({
 			...draft,
@@ -201,12 +175,9 @@ function AmericasSimulator() {
 			<main className="wrap">
 				<Places
 					label="Vagas no Kickoff"
-					official={slots.every(({ id }) => simulation.confirmed[id])}
 					places={slots.map(({ id, title }) => ({
 						title,
-						detail: simulation.confirmed[id]
-							? "Vaga confirmada"
-							: "Vaga no Kickoff",
+						detail: "Vaga no Kickoff",
 						team: teams.get(simulation.qualifiers[id] ?? ""),
 					}))}
 				/>
@@ -251,16 +222,6 @@ function AmericasSimulator() {
 						</button>
 					</div>
 				</section>
-				{collected && vctIsStale(collected.collectedAt) && (
-					<p className="notice">
-						Os resultados oficiais podem estar desatualizados. Última coleta do
-						VLR em{" "}
-						<time dateTime={collected.collectedAt}>
-							{new Date(collected.collectedAt).toLocaleString("pt-BR")}
-						</time>
-						.
-					</p>
-				)}
 				{storageError && (
 					<p role="alert" className="notice">
 						O navegador não conseguiu salvar os palpites.
@@ -278,19 +239,15 @@ function AmericasSimulator() {
 						)}
 						{stage === "open2" && (
 							<p>
-								{regionOfficial
-									? "O VLR não separa as séries da Seletiva 2. Estas equipes chegaram à fase suíça por ela ou por vaga pendente."
-									: simulation.regions[region].open2Short
-										? "Adicione mais equipes à Seletiva 2. As que avançaram pela Seletiva 1 já estão classificadas."
-										: "Eliminação simples em MD3. A Seletiva 2 libera quando a Seletiva 1 termina."}
+								{simulation.regions[region].open2Short
+									? "Adicione mais equipes à Seletiva 2. As que avançaram pela Seletiva 1 já estão classificadas."
+									: "Eliminação simples em MD3. A Seletiva 2 libera quando a Seletiva 1 termina."}
 							</p>
 						)}
 						{stage === "swiss" && (
 							<p>
-								Duas vitórias classificam, duas derrotas eliminam.{" "}
-								{regionOfficial
-									? "Confrontos e placares oficiais, coletados do VLR."
-									: "Complete as duas seletivas para montar a primeira rodada."}
+								Duas vitórias classificam, duas derrotas eliminam. Complete as
+								duas seletivas para montar a primeira rodada.
 							</p>
 						)}
 						{stage === "playoffs" && (
@@ -391,11 +348,9 @@ function AmericasSimulator() {
 								{published ? "Equipes publicadas" : "Equipes de exemplo"}
 							</h2>
 							<p className="section-note">
-								{regionOfficial && collected
-									? `Seletiva 1 consultada em ${americasSnapshotDate}. Fase suíça e playoffs coletados do VLR em ${new Date(collected.collectedAt).toLocaleString("pt-BR")}.`
-									: published
-										? `Consultadas em ${americasSnapshotDate}. O sorteio e os confrontos futuros são simulados.`
-										: "Edite as listas para montar o seu cenário."}
+								{published
+									? `Consultadas em ${americasSnapshotDate}. O sorteio e os confrontos futuros são simulados.`
+									: "Edite as listas para montar o seu cenário."}
 							</p>
 						</div>
 						{published ? (

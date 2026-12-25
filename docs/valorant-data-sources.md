@@ -67,13 +67,11 @@ As quatro páginas abaixo responderam HTTP 200 à consulta direta e continham el
 | LATAM Norte | 3189         | [Seletiva 1](https://www.vlr.gg/event/3189/vct-2027-america-kickoff-latam-north-open-qualifier/qualifier-1)   |
 | LATAM Sul   | 3190         | [Seletiva 1](https://www.vlr.gg/event/3190/vct-2027-america-kickoff-latam-south-open-qualifier/qualifier-1)   |
 
-Isso viabiliza estudar um coletor próprio de HTML público; não prova que toda a cobertura esteja completa ou atualizada. O parser deve reconhecer versões da chave e recusar uma resposta incompleta. O seletor da fase também precisa ser validado: a mesma URL pode exibir estrutura vazia ou uma fase diferente conforme o estado do evento.
-
-O projeto [vlrggapi](https://github.com/axsddlr/vlrggapi) implementa uma API não oficial e pode servir de referência técnica. Seu README informa que a instância hospedada está indisponível por limite de hospedagem e orienta hospedar uma instância própria. Não adotar a URL pública desse serviço como dependência de produção.
+Os [termos do VLR](https://www.vlr.gg/terms) proíbem acesso automatizado e scrapers. O projeto não coleta dados do VLR, nem por bibliotecas ou APIs de terceiros que façam isso. Os links acima servem só para consulta manual.
 
 ## Caminho recomendado para a primeira integração
 
-1. Implementar um coletor próprio das páginas públicas do VLR, condicionado à validação das chaves e com cópias de respostas para testes. É o candidato que respondeu com dados das quatro regiões nesta pesquisa.
+1. Avaliar o [Riot Games Open Access](https://grid.gg/riot-open-access/), que oferece dados oficiais de LoL e Valorant com chave gratuita. Falta confirmar os termos e se ele cobre as seletivas.
 2. Manter Gamers Club, Battlefy e Challonge como fontes de conferência e futuros adaptadores, conforme o acesso autorizado estiver validado.
 3. Normalizar IDs externos, equipes, região, etapa, MD3/MD5, estado da série, placar, W.O. e origem. Nomes parecidos não bastam para identificar equipes; por exemplo, GANGUE e Team Solid exigem identificação explícita.
 4. Separar placar parcial de série encerrada. W.O., bye e cancelamento não devem virar uma vitória por mapas inventada. Classificação extra por repescagem exige uma regra própria.
