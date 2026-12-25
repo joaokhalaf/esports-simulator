@@ -116,7 +116,7 @@ export const kickoffs = {
 				"108058641500699213",
 				"1648844013086_mibr_white-logo.png",
 			),
-			team("latam", "Vaga LATAM", "LATAM"),
+			team("latam", "9z Globant", "9Z"),
 			team(
 				"2game",
 				"2Game Esports",
@@ -131,7 +131,7 @@ export const kickoffs = {
 				"105623681847525855",
 				"1630017626481_kru.png",
 			),
-			team("lcq", "Vaga LCQ", "LCQ"),
+			team("lcq", "YFP", "YFP"),
 			team(
 				"shopify-black",
 				"Shopify Rebellion Black",

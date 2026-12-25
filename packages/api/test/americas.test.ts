@@ -3,12 +3,14 @@ import test from "node:test";
 import {
 	americasRegionIds,
 	americasRegions,
+	americasTeams,
 	applyAmericasPublished,
 	newAmericasDraft,
 	parseAmericasDraft,
+	publishedAmericasDraft,
 	simulateAmericas,
 } from "../src/vct/americas";
-import type { Score } from "../src/worlds/model";
+import { type Score, validScore } from "../src/worlds/model";
 
 test("all four regional brackets feed the LATAM final and the three-team LCQ", () => {
 	const draft = newAmericasDraft();
@@ -167,11 +169,78 @@ test("published data for all regions completes and rejects changed published ros
 	assert.ok(Object.values(result.qualifiers).every(Boolean));
 	assert.equal(
 		result.matches.filter((match) => match.origin === "real").length,
-		13,
+		34,
 	);
 	const changed = structuredClone(draft);
 	changed.rosters.br.open1[0] = "Inventado";
 	assert.equal(parseAmericasDraft(changed), null);
 	const stale = { ...draft, snapshotVersion: "2020-01-01" };
 	assert.equal(parseAmericasDraft(stale), null);
+});
+
+test("LATAM South, the LATAM final and the LCQ show what really happened", () => {
+	const draft = publishedAmericasDraft();
+	const teams = americasTeams(draft);
+	const name = (id: string | null) => teams.get(id ?? "")?.name;
+	const result = simulateAmericas(draft);
+	const south = result.regions["latam-south"];
+	assert.equal(name(south.final.winner), "9z");
+	assert.equal(name(south.final.loser), "EL LEGADO");
+	assert.deepEqual(south.qualified.map(name), [
+		"EL LEGADO",
+		"University War",
+		"ARG.MIX",
+		"9z",
+	]);
+	assert.equal(name(result.qualifiers.latam), "9z");
+	assert.equal(name(result.qualifiers.lcq), "YFP");
+	assert.equal(result.qualifiers.br, null);
+	assert.deepEqual(
+		result.lcqStandings.map(({ team, wins }) => [name(team), wins]),
+		[
+			["YFP", 2],
+			["LEONES", 1],
+			["Elevate", 0],
+		],
+	);
+	const real = result.matches.filter(({ origin }) => origin === "real");
+	for (const { teams: pair, score, bestOf } of real) {
+		assert.ok(pair.every((id) => teams.has(id ?? "")));
+		assert.ok(score && validScore(score, bestOf));
+	}
+	assert.equal(new Set(real.map(({ id }) => id)).size, real.length);
+});
+
+test("the finals stay open when any region leaves the published data", () => {
+	const draft = publishedAmericasDraft();
+	const result = simulateAmericas({
+		...draft,
+		rosters: { ...draft.rosters, br: newAmericasDraft().rosters.br },
+		publishedRegions: ["na", "latam-north", "latam-south"],
+	});
+	assert.equal(result.finalsPlayed, false);
+	assert.equal(result.qualifiers.latam, null);
+	assert.equal(result.qualifiers.lcq, null);
+});
+
+test("a draft saved before the new results keeps the picks they do not decide", () => {
+	const current = simulateAmericas(publishedAmericasDraft(), (match) => [
+		Math.ceil(match.bestOf / 2),
+		0,
+	]);
+	const { rosters, publishedRegions } = publishedAmericasDraft();
+	const stale = {
+		teams: ["latam-south:9z", "latam-south:tramite"],
+		score: [2, 0],
+	};
+	const migrated = parseAmericasDraft({
+		rosters,
+		publishedRegions,
+		snapshotVersion: "2026-11-11",
+		picks: { ...current.picks, "latam-south/swiss/1-0-0-0": stale },
+	});
+	assert.ok(migrated);
+	assert.equal(migrated.snapshotVersion, "2026-12-25");
+	assert.ok(Object.keys(current.picks).some((id) => id.startsWith("br/")));
+	assert.deepEqual(migrated.picks, current.picks);
 });
