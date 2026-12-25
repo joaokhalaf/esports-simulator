@@ -102,8 +102,7 @@ export const lecTeams: readonly LecTeam[] = [
 
 export const lecWinter = {
 	name: "LEC Winter 2027",
-	tournamentId: "117682466379299911",
-	leagueId: "98767991302996019",
+	gridId: "837934",
 	dates: "15 jan. a 14 mar.",
 	region: "EMEA",
 	sources: [

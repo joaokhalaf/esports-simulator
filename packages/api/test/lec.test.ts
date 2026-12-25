@@ -8,12 +8,9 @@ import {
 	simulateBracket,
 } from "../src/formats/bracket";
 import { rankTeams } from "../src/formats/standings";
-import {
-	type LecMatch,
-	resolveLec,
-	validateLecSnapshot,
-} from "../src/lec/results";
-import { normalizeLec } from "../src/lec/sync";
+import type { GridSeries } from "../src/grid";
+import { type LecMatch, resolveLec } from "../src/lec/results";
+import { collectLec } from "../src/lec/sync";
 import {
 	emptyLecPicks,
 	type LecReal,
@@ -22,13 +19,13 @@ import {
 	lecRegular,
 	lecSchedule,
 	lecTeams,
-	lecWinter,
 	parseLecPicks,
 	setLecOpponent,
 	setLecPick,
 	simulateLec,
 } from "../src/lec/winter";
 import type { Score } from "../src/worlds/model";
+import { gridWith } from "./grid-series";
 
 type Played = [home: string, won: number, lost: number, away: string];
 type Season = { regular: Played[]; playoffs: Played[] };
@@ -243,45 +240,28 @@ test("a first seed facing an unexpected team is reported, not guessed", () => {
 	assert.equal(unplaced, 7);
 });
 
-test("the source feed is accepted only when it covers the whole split", () => {
+test("GRID results are accepted only when they cover the whole split", async () => {
 	const now = new Date("2027-01-16T00:00:00Z");
-	const raw = (count: number) => ({
-		data: {
-			esports: {
-				pages: { older: null, newer: null },
-				events: lecRegular.series.slice(0, count).map(({ key }, index) => ({
-					id: key,
-					startTime: "2027-01-15T16:00:00Z",
-					state: index ? "unstarted" : "completed",
-					tournament: { id: lecWinter.tournamentId },
-					match: { strategy: { count: 3 } },
-					matchTeams: [
-						{
-							teamId: "99322214695067838",
-							name: "Team Vitality",
-							code: "VIT",
-							image: "http://static.lolesports.com/a.png",
-							result: { gameWins: index ? 0 : 2 },
-						},
-						{
-							teamId: "101383793572656373",
-							name: "GIANTX",
-							code: "GX",
-							image: null,
-							result: { gameWins: index ? 0 : 1 },
-						},
-					],
-				})),
-			},
-		},
-	});
-	const snapshot = normalizeLec(raw(45), now);
-	assert.deepEqual(validateLecSnapshot(snapshot), snapshot);
-	assert.match(snapshot.matches[0]?.teams[0]?.image ?? "", /^https:/);
+	const series = lecRegular.series.map(
+		({ key }, index): GridSeries => ({
+			id: String(index),
+			officialId: key,
+			startTime: "2027-01-15T16:00:00Z",
+			bestOf: 3,
+			state: index ? "unstarted" : "completed",
+			teams: ["47370", "53168"],
+			score: index ? [0, 0] : [2, 1],
+		}),
+	);
+	const snapshot = await collectLec(gridWith(series))(now, undefined);
+	assert.equal(snapshot.matches[0]?.teams[0]?.name, "Team Vitality");
 	assert.deepEqual(resolveLec(snapshot.matches).real.regular, {
 		"vitality-giantx": { teams: ["vitality", "giantx"], score: [2, 1] },
 	});
-	assert.throws(() => normalizeLec(raw(44), now));
+	await assert.rejects(
+		collectLec(gridWith(series.slice(1)))(now, undefined),
+		/Cobertura incompleta/,
+	);
 });
 
 test("both opponent choices keep every seed in the bracket", () => {

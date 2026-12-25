@@ -9,6 +9,7 @@ import {
 	updateResults,
 	validateRealProgression,
 } from "../src/worlds/engine";
+import { makeSnapshot, normalizeWorlds } from "../src/worlds/import";
 import {
 	RULES_VERSION,
 	type Scenario,
@@ -17,7 +18,6 @@ import {
 	validateSnapshot,
 	validScore,
 } from "../src/worlds/model";
-import { makeSnapshot, normalizeRiot } from "../src/worlds/riot";
 
 const snapshot = validateSnapshot(
 	JSON.parse(
@@ -317,11 +317,7 @@ test("snapshots reject duplicates, missing coverage and invalid results", () => 
 	assert.ok(opening);
 	opening.score = [0, 3];
 	assert.throws(() => validateRealProgression(inconsistent));
-	assert.throws(() =>
-		normalizeRiot({
-			data: { esports: { events: [], pages: { older: "next", newer: null } } },
-		}),
-	);
+	assert.throws(() => normalizeWorlds([]));
 });
 
 test("round redraw changes opponents, preserves completed rounds and rejects real results", () => {

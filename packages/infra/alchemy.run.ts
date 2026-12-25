@@ -38,6 +38,7 @@ export default Alchemy.Stack(
 				DB: database,
 				PUBLIC_URL: Cloudflare.Worker.URL,
 				BETTER_AUTH_SECRET: Config.Redacted("BETTER_AUTH_SECRET"),
+				GRID_API_KEY: Config.Redacted("GRID_API_KEY"),
 				ADMIN_USER_IDS: Config.String("ADMIN_USER_IDS").pipe(
 					Config.withDefault(""),
 				),

@@ -100,13 +100,18 @@ test("Cloudflare Worker serves the SPA and API, authenticates on D1, and preserv
 		});
 		assert.ok(authenticated);
 		const guest = createRouterClient(worldsRouter, {
-			context: { db: store, session: null, isAdmin: false },
+			context: { db: store, grid: null, session: null, isAdmin: false },
 		});
 		const member = createRouterClient(worldsRouter, {
-			context: { db: store, session: authenticated, isAdmin: false },
+			context: {
+				db: store,
+				grid: null,
+				session: authenticated,
+				isAdmin: false,
+			},
 		});
 		const admin = createRouterClient(worldsRouter, {
-			context: { db: store, session: authenticated, isAdmin: true },
+			context: { db: store, grid: null, session: authenticated, isAdmin: true },
 		});
 		await assert.rejects(guest.save({ snapshotId: snapshot.id, scenario }), {
 			code: "UNAUTHORIZED",

@@ -28,6 +28,7 @@ jobs:
       CI: "true"
       NODE_ENV: production
       BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+      GRID_API_KEY: ${{ secrets.GRID_API_KEY }}
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       ALCHEMY_PASSWORD: ${{ secrets.ALCHEMY_PASSWORD }}
@@ -54,7 +55,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for key in BETTER_AUTH_SECRET CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN; do
+          for key in BETTER_AUTH_SECRET GRID_API_KEY CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN; do
             if [[ -z "${!key}" ]]; then
               echo "Missing environment configuration: $key" >&2
               exit 1

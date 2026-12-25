@@ -700,7 +700,8 @@ function Editor({
 
 				<footer className="sources">
 					<p>
-						LoL Esports. Dados importados em {date(snapshot.importedAt)}.{" "}
+						Riot Games Open Access (GRID). Dados importados em{" "}
+						{date(snapshot.importedAt)}.{" "}
 						{scenario.mode === "beginning"
 							? "Cenário livre, sem atualização automática."
 							: `${syncStatus}.`}

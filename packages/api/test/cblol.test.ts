@@ -21,9 +21,11 @@ import {
 	sharedCblolPicks,
 	sharedCblolState,
 } from "../src/cblol/share";
-import { normalizeCblol } from "../src/cblol/sync";
+import { collectCblol } from "../src/cblol/sync";
 import type { BracketSeries } from "../src/formats/bracket";
+import type { GridSeries } from "../src/grid";
 import type { Score } from "../src/worlds/model";
+import { gridWith } from "./grid-series";
 
 const fixture = (name: string) =>
 	JSON.parse(
@@ -240,20 +242,57 @@ test("a shared link keeps the choice the first seed made", () => {
 	assert.equal(shared?.path, "q2");
 });
 
-test("the source feed is accepted only with the whole regular season", () => {
-	const snapshot = normalizeCblol(
-		fixture("cblol-cup-2027-home-events.json"),
-		new Date("2026-12-18T12:00:00Z"),
+test("GRID results are accepted only with the whole regular season", async () => {
+	const now = new Date("2026-12-18T12:00:00Z");
+	const gridIds: Record<string, string> = {
+		los: "47946",
+		red: "52573",
+		furia: "47389",
+		loud: "47960",
+		keyd: "48173",
+		pain: "3389",
+		kabum: "46220",
+		fluxo: "48070",
+	};
+	const gridTeam = (index: number) =>
+		gridIds[cblolTeams[index]?.id ?? ""] ?? "";
+	const pending = {
+		officialId: undefined,
+		state: "unstarted",
+		score: [0, 0] as [number, number],
+	} as const;
+	const regular = cblolRegular.series.map(({ key, slots }): GridSeries => {
+		const [home, away] = slots.map((slot) =>
+			slot.from === "entrant" ? gridTeam(slot.index) : "",
+		);
+		return {
+			...pending,
+			id: key,
+			startTime: "2027-01-23T16:00:00Z",
+			bestOf: 1,
+			teams: [home ?? "", away ?? ""],
+		};
+	});
+	const playIn = ([3, 3, 5] as const).map(
+		(bestOf, index): GridSeries => ({
+			...pending,
+			id: `play-in-${index}`,
+			startTime: "2027-02-13T16:00:00Z",
+			bestOf,
+			teams: [null, null],
+		}),
+	);
+	const snapshot = await collectCblol(gridWith([...regular, ...playIn]))(
+		now,
+		undefined,
 	);
 	assert.equal(snapshot.matches.length, 31);
 	const official = resolveCblol(snapshot.matches);
 	assert.equal(official.unplaced, 0);
 	assert.equal(Object.keys(official.scheduled).length, 28);
-	assert.throws(() =>
-		validateCblolSnapshot({
-			...snapshot,
-			matches: snapshot.matches.slice(1),
-		}),
+	await assert.rejects(
+		collectCblol(gridWith(regular.slice(1)))(now, undefined),
+		/Cobertura incompleta/,
 	);
 	assert.equal(cblolKnockout.q1.series.length, 13);
 	assert.deepEqual(parseCblolPicks({ bogus: true }), emptyCblolPicks);

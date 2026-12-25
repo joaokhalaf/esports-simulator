@@ -1,51 +1,35 @@
 import { createHash } from "node:crypto";
-import { z } from "zod";
-import { homeEvents } from "../lolesports";
+import type { Grid, GridSeries } from "../grid";
 import { validateRealProgression } from "./engine";
-import {
-	type Match,
-	type Snapshot,
-	type Team,
-	validateSnapshot,
-} from "./model";
+import { type Match, type Snapshot, validateSnapshot } from "./model";
+import seed from "./seed.json";
 
-const TOURNAMENT = "115660540725177488";
-const rawTeam = z.object({
-	teamId: z.string(),
-	name: z.string(),
-	code: z.string(),
-	image: z.string().nullable(),
-	homeLeague: z.object({ regionSlug: z.string().nullable() }).nullable(),
-	result: z
-		.object({ gameWins: z.number(), outcome: z.string().nullable() })
-		.nullable(),
-});
-const responseSchema = z.object({
-	data: z.object({
-		esports: z.object({
-			events: z.array(
-				z.object({
-					id: z.string(),
-					startTime: z.string(),
-					blockName: z.string(),
-					state: z.string(),
-					tournament: z.object({ id: z.string() }),
-					matchTeams: z.array(rawTeam).length(2),
-					match: z.object({
-						strategy: z.object({
-							type: z.literal("bestOf"),
-							count: z.union([z.literal(1), z.literal(3), z.literal(5)]),
-						}),
-					}),
-				}),
-			),
-			pages: z.object({
-				older: z.string().nullable(),
-				newer: z.string().nullable(),
-			}),
-		}),
-	}),
-});
+const GRID_TOURNAMENT = "831629";
+const initial = validateSnapshot(seed);
+/** The 46 series are played strictly in phase order. */
+const phases = initial.matches.map(({ phase }) => phase);
+/** GRID team ID to the team ID used by saved scenarios. */
+const teamIds = new Map([
+	["47351", "98767991877340524"],
+	["53165", "111692118851466302"],
+	["47389", "100205576309502431"],
+	["52978", "107251245690956393"],
+	["47558", "100205573495116443"],
+	["47472", "99566404848691211"],
+	["406", "100205573496804586"],
+	["375", "99566404854685458"],
+	["356", "99566404853854212"],
+	["47619", "103461966965149786"],
+	["20483", "99566404856367466"],
+	["47380", "98767991926151025"],
+	["48179", "100725845018863243"],
+	["47363", "98926509885559666"],
+	["3946", "107700199633958891"],
+	["47946", "109480204628225868"],
+	["47494", "98767991853197861"],
+	["54305", "113661839307879869"],
+	["54198", "99566405941863385"],
+]);
 
 export function makeSnapshot(
 	data: Omit<Snapshot, "id" | "importedAt">,
@@ -57,64 +41,37 @@ export function makeSnapshot(
 	return snapshot;
 }
 
-export function normalizeRiot(payload: unknown): Snapshot {
-	const response = responseSchema.parse(payload);
-	const events = response.data.esports.events;
-	if (response.data.esports.pages.older || response.data.esports.pages.newer)
-		throw new Error(
-			"A API retornou dados paginados; importação incompleta recusada.",
-		);
-	const teams = new Map<string, Team>();
-	const phases: Record<string, Match["phase"]> = {
-		"Fase de Entrada": "playin",
-		"Fase Suíça": "swiss",
-		"Quartas de Final": "quarter",
-		Semifinais: "semi",
-		Finais: "final",
+/** Match IDs are the LoL Esports ones, as in saved scenarios. */
+export function normalizeWorlds(series: readonly GridSeries[]): Snapshot {
+	const team = (id: string | null) => {
+		if (id === null) return null;
+		const known = teamIds.get(id);
+		if (!known) throw new Error(`Equipe desconhecida na GRID: ${id}.`);
+		return known;
 	};
-	const matches: Match[] = events.map((event) => {
-		if (
-			event.tournament.id !== TOURNAMENT ||
-			!event.startTime.startsWith("2026-")
+	const matches = series
+		.toSorted(
+			(a, b) =>
+				a.startTime.localeCompare(b.startTime) || a.id.localeCompare(b.id),
 		)
-			throw new Error("A API retornou outra edição do campeonato.");
-		const phase = phases[event.blockName];
-		if (!phase) throw new Error(`Fase não suportada: ${event.blockName}.`);
-		for (const team of event.matchTeams)
-			if (team.teamId !== "0")
-				teams.set(team.teamId, {
-					id: team.teamId,
-					name: team.name,
-					code: team.code,
-					image: (team.image ?? "").replace(/^http:/, "https:"),
-					region: team.homeLeague?.regionSlug ?? "",
-				});
-		const a = event.matchTeams[0];
-		const b = event.matchTeams[1];
-		if (!a || !b) throw new Error("Adversários ausentes.");
-		return {
-			id: event.id,
-			startTime: event.startTime,
-			phase,
-			teams: [
-				a.teamId === "0" ? null : a.teamId,
-				b.teamId === "0" ? null : b.teamId,
-			],
-			bestOf: event.match.strategy.count,
-			score:
-				event.state === "completed" && a.result && b.result
-					? [a.result.gameWins, b.result.gameWins]
-					: null,
-		};
-	});
-	matches.sort(
-		(a, b) =>
-			a.startTime.localeCompare(b.startTime) || a.id.localeCompare(b.id),
-	);
+		.map((item, index): Match => {
+			const phase = phases[index];
+			if (!phase || !item.officialId)
+				throw new Error("A GRID devolveu uma partida fora do formato.");
+			const [home, away] = item.teams;
+			return {
+				id: item.officialId,
+				startTime: item.startTime,
+				phase,
+				teams: [team(home), team(away)],
+				bestOf: item.bestOf,
+				score: item.state === "completed" ? item.score : null,
+			};
+		});
 	return makeSnapshot({
 		source: "riot",
-		tournamentId: TOURNAMENT,
-		teams: [...teams.values()].sort((a, b) => a.id.localeCompare(b.id)),
+		tournamentId: initial.tournamentId,
+		teams: initial.teams,
 		matches,
 	});
 }
@@ -122,7 +79,7 @@ export function normalizeRiot(payload: unknown): Snapshot {
 let cache: { value: Snapshot; until: number } | undefined;
 let pending: Promise<Snapshot> | undefined;
 let retryAfter = 0;
-export function importWorlds(): Promise<Snapshot> {
+export function importWorlds(grid: Grid): Promise<Snapshot> {
 	if (cache && cache.until > Date.now()) return Promise.resolve(cache.value);
 	if (pending) return pending;
 	if (Date.now() < retryAfter)
@@ -132,14 +89,9 @@ export function importWorlds(): Promise<Snapshot> {
 			),
 		);
 	pending = (async () => {
-		const payload = await homeEvents({
-			sport: ["lol"],
-			leagues: ["98767975604431411"],
-			eventDateStart: "2026-01-01",
-			eventDateEnd: "2026-12-31",
-			pageSize: 100,
-		});
-		const value = normalizeRiot(payload);
+		const value = normalizeWorlds(
+			await grid.tournament(GRID_TOURNAMENT, { now: new Date() }),
+		);
 		cache = { value, until: Date.now() + 300_000 };
 		return value;
 	})()

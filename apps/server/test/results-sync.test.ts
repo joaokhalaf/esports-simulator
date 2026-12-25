@@ -18,6 +18,21 @@ const seed = validateSnapshot(
 	),
 );
 
+function decide(snapshot: typeof seed): typeof seed {
+	const [home, away] = snapshot.teams;
+	assert.ok(home && away);
+	return {
+		...snapshot,
+		id: "finished",
+		importedAt: "2026-11-15T12:00:00.000Z",
+		matches: snapshot.matches.map((match) => ({
+			...match,
+			teams: match.score ? match.teams : [home.id, away.id],
+			score: match.score ?? [Math.ceil(match.bestOf / 2), 0],
+		})),
+	};
+}
+
 test("automatic collection publishes changes, deduplicates and preserves data on source failure", async () => {
 	const mf = await createTestRuntime();
 	try {
@@ -54,6 +69,16 @@ test("automatic collection publishes changes, deduplicates and preserves data on
 			false,
 		);
 		assert.equal((await repository.latestSnapshot(db))?.id, next.id);
+		const decided = decide(next);
+		await repository.publishSnapshot(db, decided, decided);
+		const after = await syncWorldsResults(db, async () => {
+			throw new Error("a finished tournament must not be collected again");
+		});
+		assert.deepEqual(after, {
+			changed: false,
+			id: decided.id,
+			snapshot: decided,
+		});
 	} finally {
 		await mf.dispose();
 	}

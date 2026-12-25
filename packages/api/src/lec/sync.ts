@@ -1,36 +1,46 @@
 import type { WorldsDatabase } from "@esports-simulator/db/worlds";
-import { homeEvents, parseHomeEvents } from "../lolesports";
+import { type Grid, officialMatches } from "../grid";
 import { syncOfficialResults } from "../official-sync";
 import { type LecSnapshot, validateLecSnapshot } from "./results";
 import { lecPollInterval } from "./schedule";
-import { lecWinter } from "./winter";
+import { lecTeams, lecWinter } from "./winter";
 
-export const normalizeLec = (
-	payload: unknown,
-	collectedAt: Date,
-): LecSnapshot =>
-	validateLecSnapshot({
-		collectedAt: collectedAt.toISOString(),
-		matches: parseHomeEvents(payload).filter(
-			({ tournamentId }) => tournamentId === lecWinter.tournamentId,
-		),
-	});
+const gridIds = {
+	"karmine-corp": "53165",
+	vitality: "47370",
+	g2: "47380",
+	giantx: "53168",
+	navi: "55749",
+	"movistar-koi": "47619",
+	fnatic: "47376",
+	sk: "353",
+	heretics: "47435",
+	shifters: "52661",
+};
 
-const collect = async (now: Date) =>
-	normalizeLec(
-		await homeEvents({
-			sport: ["lol"],
-			leagues: [lecWinter.leagueId],
-			eventDateStart: "2027-01-01",
-			eventDateEnd: "2027-03-31",
-			pageSize: 200,
-		}),
-		now,
-	);
+type Collect = (
+	now: Date,
+	current: LecSnapshot | undefined,
+) => Promise<LecSnapshot>;
+
+export const collectLec =
+	(grid: Grid): Collect =>
+	async (now, current) =>
+		validateLecSnapshot({
+			collectedAt: now.toISOString(),
+			matches: officialMatches(
+				await grid.tournament(lecWinter.gridId, {
+					now,
+					known: current?.matches,
+				}),
+				lecTeams,
+				gridIds,
+			),
+		});
 
 export const syncLecResults = (
 	db: WorldsDatabase,
-	source = collect,
+	collect: Collect,
 	now = new Date(),
 ) =>
 	syncOfficialResults(
@@ -40,6 +50,6 @@ export const syncLecResults = (
 			validate: validateLecSnapshot,
 			pollInterval: lecPollInterval,
 		},
-		source,
+		collect,
 		now,
 	);

@@ -27,7 +27,7 @@ cd packages/infra
 pnpm exec alchemy profile edit --add Cloudflare
 ```
 
-Conecte a conta pelo navegador. Cadastre `BETTER_AUTH_SECRET` em `packages/infra/.env`, arquivo ignorado pelo Git, com um valor aleatório de pelo menos 32 caracteres. Preserve esse valor nos próximos deploys do mesmo ambiente. Para gerar um valor localmente:
+Conecte a conta pelo navegador. Cadastre `GRID_API_KEY`, a chave do Riot Games Open Access, e `BETTER_AUTH_SECRET` em `packages/infra/.env`, arquivo ignorado pelo Git. `BETTER_AUTH_SECRET` é um valor aleatório de pelo menos 32 caracteres. Preserve esse valor nos próximos deploys do mesmo ambiente. Para gerar um valor localmente:
 
 ```sh
 openssl rand -hex 32
@@ -52,6 +52,7 @@ Crie os environments `homologation` e `production`. Em cada um, configure:
 | Variable        | `CLOUDFLARE_ACCOUNT_ID` | Conta onde os recursos serão criados                  |
 | Secret          | `CLOUDFLARE_API_TOKEN`  | Token para Workers, D1 e recursos do estado Alchemy   |
 | Secret          | `BETTER_AUTH_SECRET`    | Segredo estável de autenticação do ambiente           |
+| Secret          | `GRID_API_KEY`          | Chave do Riot Games Open Access, emitida pela GRID    |
 | Secret opcional | `ALCHEMY_PASSWORD`      | Quando o estado existente usar criptografia com senha |
 
 O valor do segredo de autenticação precisa corresponder ao usado no deploy manual do mesmo stage. Use tokens restritos à conta e às permissões exigidas pelo stack, conforme o [guia oficial do Alchemy](https://alchemy.run/environments/ci/). Não é necessário conceder criação de tokens ao token de deploy; a pipeline não cria credenciais.
@@ -68,7 +69,7 @@ Palpites salvos no navegador pertencem à origem em que foram feitos e não pass
 
 ## Atualização automática de resultados
 
-O Worker exporta `scheduled()` e o Alchemy configura o cron `*/5 * * * *`. A cada cinco minutos, o coletor importa e valida o Worlds antes de publicar uma versão diferente no D1. Dados iguais não são republicados; falhas da fonte ou do banco preservam a versão existente. O cache do adaptador também é de cinco minutos.
+O Worker exporta `scheduled()` e o Alchemy configura o cron `*/5 * * * *`. A cada cinco minutos, o coletor importa e valida o Worlds antes de publicar uma versão diferente no D1. Quando os 46 placares estão salvos, ele para de consultar a fonte. Dados iguais não são republicados; falhas da fonte ou do banco preservam a versão existente. O cache do adaptador também é de cinco minutos.
 
 `GET /api/stream` abre uma conexão SSE pública. A conexão consulta a versão publicada no banco a cada 15 segundos, envia snapshots novos e heartbeats quando não há mudanças, e é renovada após cerca de 45 segundos. O navegador reconecta automaticamente, usando o último ID recebido para evitar reenvios. A consulta ao banco compartilhado permite funcionar entre instâncias do Worker sem um registro de clientes em memória. Essa primeira versão faz leituras por conexão; um distribuidor com Durable Objects pode ser avaliado se o número de conexões crescer.
 
@@ -77,6 +78,17 @@ No modo **Situação atual**, a interface aplica as novidades sem recarregar e p
 O evento `coverage` informa que o Worlds usa coleta automática. O stream não coleta resultados; só envia o que o cron publicou no banco.
 
 No Node.js, o servidor também coleta ao iniciar e a cada cinco minutos; esse agendamento é desativado com `NODE_ENV=test`. No Wrangler local, o cron precisa ser disparado pelo mecanismo de testes de scheduled events. O deploy só ativa o cron remoto quando essa revisão da infraestrutura for publicada.
+
+### Fontes
+
+| Campeonato               | Fonte                                                                 |
+| ------------------------ | --------------------------------------------------------------------- |
+| Worlds, LEC e Copa CBLOL | GRID, com `GRID_API_KEY`                                              |
+| VCT Kickoff              | lolesports.com, até a GRID publicar as séries do Kickoff das Américas |
+
+A GRID limita a chave a 20 consultas de agenda e 6 de placar por minuto. Os ambientes que usam a mesma chave dividem esse limite. Cada coleta faz no máximo uma consulta de cada tipo por campeonato, e só busca placar de série que já começou.
+
+LEC e CBLOL são consultadas a cada cinco minutos durante o campeonato e a cada seis horas fora dele.
 
 ## Banco, migração e recuperação
 

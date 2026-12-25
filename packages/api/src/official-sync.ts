@@ -14,7 +14,7 @@ export async function syncOfficialResults<Result extends Snapshot>(
 		validate: (value: unknown) => Result;
 		pollInterval: (now: Date) => number;
 	},
-	collect: (now: Date) => Promise<Result>,
+	collect: (now: Date, current: Result | undefined) => Promise<Result>,
 	now: Date,
 ) {
 	const stored = await repository.latestVctResults(db, tournament.id);
@@ -25,7 +25,7 @@ export async function syncOfficialResults<Result extends Snapshot>(
 			tournament.pollInterval(now) - 30_000
 	)
 		return { changed: false, snapshot: current };
-	const snapshot = await collect(now);
+	const snapshot = await collect(now, current);
 	for (const match of current?.matches ?? [])
 		if (
 			match.state === "completed" &&
