@@ -36,6 +36,36 @@ test("home filters tournaments, handles no results and links to official sources
 	await expect(page).toHaveURL(/\/calendario\?game=valorant$/);
 });
 
+test("the theme follows the system until chosen, then persists across tabs", async ({
+	page,
+	context,
+}) => {
+	const errors: string[] = [];
+	page.on("console", (message) => {
+		if (message.text().includes("script tag")) errors.push(message.text());
+	});
+	const root = page.locator("html");
+	await page.emulateMedia({ colorScheme: "light" });
+	await page.goto("/");
+	await expect(root).not.toHaveClass(/dark/);
+	await page.emulateMedia({ colorScheme: "dark" });
+	await expect(root).toHaveClass(/dark/);
+
+	const other = await context.newPage();
+	await other.goto("/");
+	const toggle = page.getByRole("button", {
+		name: "Alternar tema claro e escuro",
+	});
+	await other.emulateMedia({ colorScheme: "dark" });
+	await toggle.click();
+	await expect(root).not.toHaveClass(/dark/);
+	await expect(other.locator("html")).not.toHaveClass(/dark/);
+	await page.reload();
+	await expect(toggle).toBeVisible();
+	await expect(root).not.toHaveClass(/dark/);
+	expect(errors).toEqual([]);
+});
+
 test("mobile home fits the screen and preserves access to the Worlds simulator", async ({
 	page,
 }) => {

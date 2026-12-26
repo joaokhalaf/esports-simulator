@@ -62,29 +62,26 @@ export function UnplacedNotice({ count }: { count: number }) {
 	);
 }
 
+/** Warns only when the official results on screen are out of date. */
 export function ResultsStatus({
-	loading,
 	failed,
 	collectedAt,
 	pollInterval,
 }: {
-	loading: boolean;
 	failed: boolean;
 	collectedAt: string | undefined;
 	pollInterval: (now: Date) => number;
 }) {
-	if (loading) return "Buscando resultados oficiais…";
-	if (!collectedAt)
-		return failed
-			? "Resultados oficiais fora do ar. Sua simulação continua funcionando."
-			: "Os resultados oficiais aparecem aqui quando o torneio começar.";
+	if (!collectedAt) return null;
 	const now = new Date();
 	const late = now.getTime() - Date.parse(collectedAt) > 3 * pollInterval(now);
-	return `Resultados oficiais conferidos em ${formatMatchDate(collectedAt)}.${
-		failed || late
-			? " A atualização está atrasada; este é o último dado válido."
-			: ""
-	}`;
+	if (!failed && !late) return null;
+	return (
+		<p role="status" className="notice">
+			Resultados oficiais atrasados. Último dado: {formatMatchDate(collectedAt)}
+			.
+		</p>
+	);
 }
 
 export function TeamLogo({ team }: { team: SimulatorTeam | undefined }) {
@@ -159,6 +156,7 @@ export function SeriesCard({
 	teams,
 	scheduled,
 	locked = false,
+	traced,
 	onPick,
 }: {
 	series: BracketSeries;
@@ -167,6 +165,7 @@ export function SeriesCard({
 	teams: ReadonlyMap<string, SimulatorTeam>;
 	scheduled: OfficialMatch | undefined;
 	locked?: boolean;
+	traced?: string | null;
 	onPick: (score: Score | null) => void;
 }) {
 	const target = Math.ceil(series.bestOf / 2);
@@ -181,6 +180,8 @@ export function SeriesCard({
 	return (
 		<article
 			className={`sim-card ${real ? "is-real" : ""}`}
+			data-series={series.key}
+			data-traced={(traced && series.teams.includes(traced)) || undefined}
 			aria-label={`${label}: ${names.join(" contra ")}`}
 		>
 			<header>
@@ -225,6 +226,7 @@ export function SeriesCard({
 							key={side === 0 ? "first" : "second"}
 							type="button"
 							className="sim-team"
+							data-team={id ?? undefined}
 							disabled={!ready || real}
 							aria-pressed={chosen}
 							aria-label={`${names[side]} vence`}
@@ -246,6 +248,30 @@ export function SeriesCard({
 	);
 }
 
+type Place = {
+	title: string;
+	detail: string;
+	team: SimulatorTeam | undefined;
+};
+
+/** Until the final has a winner, both finalists stand in for champion and runner-up. */
+export function placesWithFinalists(
+	places: readonly Place[],
+	final: BracketSeries | undefined,
+	teams: ReadonlyMap<string, SimulatorTeam>,
+	detail: string,
+): readonly Place[] {
+	if (!final || final.winner || !final.teams.every(Boolean)) return places;
+	return [
+		...final.teams.map((id) => ({
+			title: "Na grande final",
+			detail,
+			team: teams.get(id ?? ""),
+		})),
+		...places.slice(2),
+	];
+}
+
 export function Places({
 	label,
 	places,
@@ -253,21 +279,21 @@ export function Places({
 }: {
 	label: string;
 	official?: boolean;
-	places: readonly {
-		title: string;
-		detail: string;
-		team: SimulatorTeam | undefined;
-	}[];
+	places: readonly Place[];
 }) {
+	const filled = places.flatMap(({ team, ...place }) =>
+		team ? [{ ...place, team }] : [],
+	);
+	if (!filled.length) return null;
 	return (
 		<section className={`places ${official ? "is-official" : ""}`}>
 			<ol aria-label={label}>
-				{places.map(({ title, detail, team }) => (
-					<li key={title} className={team ? "is-filled" : "is-open"}>
-						<TeamLogo key={team?.image} team={team} />
+				{filled.map(({ title, detail, team }) => (
+					<li key={`${title}:${team.name}`}>
+						<TeamLogo key={team.image} team={team} />
 						<div>
 							<span>{title}</span>
-							<strong title={team?.name}>{team?.name ?? "A definir"}</strong>
+							<strong title={team.name}>{team.name}</strong>
 							<small>{detail}</small>
 						</div>
 					</li>

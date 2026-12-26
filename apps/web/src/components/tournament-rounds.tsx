@@ -186,7 +186,6 @@ function SwissRound({
 										<div className="swiss-advancing-team" key={teamId}>
 											<TeamLogo team={team} />
 											<strong>{team?.code}</strong>
-											<span>Adversário a definir</span>
 										</div>
 									);
 								})}
@@ -235,6 +234,11 @@ export function TournamentRounds({
 			key={`${match.id}:${match.teams.join(":")}:${match.score?.join(":")}`}
 			match={match}
 			teams={teams}
+			placeholders={
+				kind === "swiss"
+					? ["Aguardando sorteio", "Aguardando sorteio"]
+					: ["Aguardando resultado", "Aguardando resultado"]
+			}
 			onPick={(score) => onPick(match, score)}
 		/>
 	);

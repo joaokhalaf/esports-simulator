@@ -235,9 +235,7 @@ test("reference layout supports connected playoffs, inline score editing and und
 	await page
 		.getByRole("button", { name: "Simular restantes", exact: true })
 		.click();
-	await expect(page.locator(".champion-heading")).not.toContainText(
-		"A definir",
-	);
+	await expect(page.locator(".champion-heading")).toBeVisible();
 	await expect(page.locator(".stage-final .match-score")).not.toHaveText([
 		"-",
 		"-",
@@ -257,6 +255,10 @@ test("mobile contains the bracket scroll and old shared links open the home", as
 			() => document.documentElement.scrollWidth <= innerWidth,
 		),
 	).toBe(true);
+	await expect(page.locator(".bracket-board")).toHaveCount(0);
+	await page
+		.getByRole("button", { name: "Simular fases anteriores", exact: true })
+		.click();
 	await expect(page.locator(".bracket-board.is-focused")).toBeVisible();
 	await expect(page.locator(".bracket-stage")).toHaveCount(1);
 	await page
@@ -583,9 +585,7 @@ test("round tabs advance after the final pick and Swiss leads into playoffs", as
 		playoffs.getByRole("tab", { name: /^Grande final/ }),
 	).toHaveAttribute("aria-selected", "true");
 	await confirmPending(1);
-	await expect(page.locator(".champion-heading")).not.toContainText(
-		"A definir",
-	);
+	await expect(page.locator(".champion-heading")).toBeVisible();
 });
 
 test("CFO advances immediately into round 5 while the other round 4 matches remain open", async ({
@@ -609,7 +609,7 @@ test("CFO advances immediately into round 5 while the other round 4 matches rema
 	await cfo.getByRole("button", { name: "Confirmar", exact: true }).click();
 	await expect(round5.locator(".swiss-advancing-team")).toHaveCount(1);
 	await expect(round5.locator(".swiss-advancing-team")).toContainText("CFO");
-	await expect(round5).toContainText("Adversário a definir");
+	await expect(round5).toContainText("Aguardando sorteio");
 	await expect(round5.locator(".team-choice:enabled")).toHaveCount(0);
 	await expect(page.locator(".is-simulated")).toHaveCount(1);
 	await page.screenshot({

@@ -41,6 +41,7 @@ import {
 	formatMatchDate,
 	PickLegend,
 	Places,
+	placesWithFinalists,
 	ResultsStatus,
 	randomScore,
 	SeriesCard,
@@ -67,14 +68,12 @@ const lanes = [
 		id: "upper",
 		name: "Chave superior",
 		short: "Superior",
-		rule: "1º a 4º da tabela. Quem perde cai para a inferior.",
 		brackets: ["upper", "final"],
 	},
 	{
 		id: "lower",
 		name: "Chave inferior",
 		short: "Inferior",
-		rule: "5º e 6º entram aqui. Quem perde está fora.",
 		brackets: ["lower"],
 	},
 ] as const;
@@ -98,7 +97,7 @@ const tiebreaks: Record<Exclude<Tiebreak, "wins">, string> = {
 };
 
 function slotLabel(slot: SeriesSlot | undefined) {
-	if (!slot || slot.from === "entrant") return "A definir";
+	if (!slot || slot.from === "entrant") return "";
 	if (slot.from === "seededLoser")
 		return slot.seed === "lower"
 			? "Pior colocado que perder a semi"
@@ -204,7 +203,15 @@ export function LecSimulator({
 				) : (
 					<>
 						{stage === "playoffs" && (
-							<Places label="Pódio da LEC" places={places} />
+							<Places
+								label="Pódio da LEC"
+								places={placesWithFinalists(
+									places,
+									season.playoffs.find(({ key }) => key === "m8"),
+									teams,
+									"Joga o título",
+								)}
+							/>
 						)}
 
 						{shared ? (
@@ -218,17 +225,7 @@ export function LecSimulator({
 								<p>
 									<strong>
 										{decided}/{current.length}
-									</strong>{" "}
-									{stage === "regular"
-										? "jogos decididos."
-										: "séries decididas."}{" "}
-									{decided === current.length
-										? stage === "regular"
-											? "Sua tabela está completa."
-											: "Sua chave está completa."
-										: stage === "playoffs" && !complete
-											? "Complete a fase de pontos primeiro."
-											: "Toque em quem vence."}
+									</strong>
 								</p>
 								<div className="toolbar-actions">
 									<PickLegend />
@@ -352,7 +349,7 @@ export function LecSimulator({
 																lecSchedule.get(match.key) ??
 																"",
 														)}
-														waiting={() => "A definir"}
+														waiting={() => ""}
 														teams={teams}
 														scheduled={scheduled}
 														locked={Boolean(shared)}
@@ -422,7 +419,7 @@ export function LecSimulator({
 										</button>
 									))}
 								</fieldset>
-								{lanes.map(({ id, name, rule, brackets }) => (
+								{lanes.map(({ id, name, brackets }) => (
 									<section
 										key={id}
 										className={`sim-lane lec-lane ${lane === id ? "is-active" : ""}`}
@@ -430,7 +427,6 @@ export function LecSimulator({
 									>
 										<header>
 											<h2 id={`lane-${id}`}>{name}</h2>
-											<p>{rule}</p>
 										</header>
 										<SeriesRounds
 											series={season.playoffs.filter(({ bracket }) =>
@@ -462,30 +458,14 @@ export function LecSimulator({
 						)}
 					</>
 				)}
+				<ResultsStatus
+					failed={results.isError || results.data?.storageAvailable === false}
+					collectedAt={snapshot?.collectedAt}
+					pollInterval={lecPollInterval}
+				/>
 				<footer className="sources">
-					<p role="status">
-						<ResultsStatus
-							loading={results.isPending}
-							failed={
-								results.isError || results.data?.storageAvailable === false
-							}
-							collectedAt={snapshot?.collectedAt}
-							pollInterval={lecPollInterval}
-						/>
-					</p>
 					<p>
-						Desempates e chave seguem o regulamento de 2026, o último publicado:{" "}
-						{lecWinter.sources.map(({ name, url }) => (
-							<a
-								key={url}
-								href={url}
-								target="_blank"
-								rel="noreferrer"
-								className="link"
-							>
-								{name}
-							</a>
-						))}
+						Desempates e chave seguem o regulamento de 2026, o último publicado.
 					</p>
 				</footer>
 			</main>

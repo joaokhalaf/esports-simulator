@@ -59,7 +59,7 @@ test("the play-in feeds the quarterfinals and the podium fills", async ({
 	).toBeVisible();
 	await page.getByRole("button", { name: "Simular restantes" }).click();
 	const podium = page.getByRole("list", { name: "Pódio da Copa CBLOL" });
-	await expect(podium.getByText("A definir")).toHaveCount(0);
+	await expect(podium.getByRole("listitem")).toHaveCount(3);
 	await page.setViewportSize({ width: 390, height: 844 });
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
 		390,

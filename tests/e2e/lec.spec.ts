@@ -110,7 +110,7 @@ test("playoffs wait for the table, then run to a champion", async ({
 	await page.getByRole("button", { name: "Simular restantes" }).click();
 	const places = page.getByRole("list", { name: "Pódio da LEC" });
 	await expect(page.getByText("8/8")).toBeVisible();
-	await expect(places.getByText("A definir")).toHaveCount(0);
+	await expect(places.getByRole("listitem")).toHaveCount(3);
 
 	await semi.locator('.sim-team[aria-pressed="false"]').click();
 	await expect(page.getByText("8/8")).toBeHidden();
@@ -170,7 +170,6 @@ test("the LEC keeps working offline and fits a phone", async ({ page }) => {
 	});
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto("/simulacoes/lec");
-	await expect(page.getByText(/Resultados oficiais fora do ar/)).toBeVisible();
 	await page.getByRole("button", { name: "Simular restantes" }).click();
 	await expect(page.getByRole("alert")).toContainText(
 		"Não foi possível salvar",

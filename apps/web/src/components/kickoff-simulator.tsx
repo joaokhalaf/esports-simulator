@@ -1,5 +1,6 @@
 import {
 	type BracketResults,
+	type BracketSeries,
 	parseBracketPicks,
 	type SeriesSlot,
 	setBracketPick,
@@ -21,7 +22,8 @@ import type { Score } from "@esports-simulator/api/worlds/model";
 import { useQuery } from "@tanstack/react-query";
 import { linkOptions, useNavigate } from "@tanstack/react-router";
 import { Dices, RotateCcw, Undo2 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { usePicksDraft } from "@/lib/use-picks-draft";
 import { orpc } from "@/utils/orpc";
 import { KickoffTabs } from "./kickoff-tabs";
@@ -34,6 +36,7 @@ import {
 import {
 	PickLegend,
 	Places,
+	placesWithFinalists,
 	ResultsStatus,
 	randomScore,
 	SeriesCard,
@@ -44,6 +47,12 @@ import {
 	UnplacedNotice,
 } from "./simulator-parts";
 import { EventHeader } from "./site-shell";
+import {
+	revealSeries,
+	TeamPathArea,
+	TeamPicker,
+	teamCampaign,
+} from "./team-path";
 
 const lanes = [
 	{
@@ -52,7 +61,6 @@ const lanes = [
 		short: "Superior",
 		code: "S",
 		final: "Final superior",
-		rule: "Quem perde cai para a chave do meio.",
 		brackets: ["upper", "final"],
 	},
 	{
@@ -61,7 +69,6 @@ const lanes = [
 		short: "Meio",
 		code: "M",
 		final: "Final do meio",
-		rule: "Uma derrota. Quem perde cai para a inferior.",
 		brackets: ["middle"],
 	},
 	{
@@ -70,7 +77,6 @@ const lanes = [
 		short: "Inferior",
 		code: "I",
 		final: "Final inferior",
-		rule: "Duas derrotas. Quem perde está fora.",
 		brackets: ["lower"],
 	},
 ] as const;
@@ -93,11 +99,24 @@ function seriesLabel(key: string) {
 }
 function slotLabel(slot: SeriesSlot | undefined) {
 	if (!slot || slot.from === "entrant" || slot.from === "seededLoser")
-		return "A definir";
+		return "";
 	const label = seriesLabel(slot.series);
 	const from = label.startsWith("Final") ? `a ${label.toLowerCase()}` : label;
 	return `${slot.from === "winner" ? "Vence" : "Perde"} ${from}`;
 }
+const plural = (count: number, one: string) =>
+	`${count} ${one}${count === 1 ? "" : "s"}`;
+
+function trajectory(series: readonly BracketSeries[], team: string) {
+	const { last, wins, losses } = teamCampaign(series, team);
+	const record = `${plural(wins, "vitória")} e ${plural(losses, "derrota")}.`;
+	if (!last) return record;
+	if (!last.winner) return `${record} Próxima série: ${seriesLabel(last.key)}.`;
+	if (last.winner === team)
+		return `${record} ${last.key === "gf" ? "Campeão." : "Fica com a 3ª vaga."}`;
+	return `${record} ${last.key === "gf" ? "Vice." : `Eliminado: ${seriesLabel(last.key)}.`}`;
+}
+
 export function KickoffSimulator({
 	region,
 	info,
@@ -117,6 +136,8 @@ export function KickoffSimulator({
 	const shared =
 		code === undefined ? undefined : openSharedKickoff(region, code);
 	const [lane, setLane] = useState<(typeof lanes)[number]["id"]>("upper");
+	const [traced, setTraced] = useState<string | null>(null);
+	const board = useRef<HTMLElement>(null);
 	const results = useQuery({
 		...orpc.vct.kickoff.queryOptions(),
 		refetchInterval: 60_000,
@@ -146,6 +167,18 @@ export function KickoffSimulator({
 		draft.change(next, picks);
 		if (lost) toastLostPicks(lost, () => draft.restore(picks));
 	}
+	function trace(team: string | null) {
+		const last = team && teamCampaign(series, team).last;
+		if (!last) return setTraced(team);
+		const home = lanes.find(({ brackets }) =>
+			brackets.some((item) => item === last.bracket),
+		);
+		flushSync(() => {
+			setTraced(team);
+			if (home) setLane(home.id);
+		});
+		revealSeries(board.current, last.key);
+	}
 	function adoptShared(next: BracketResults) {
 		draft.change(next, draft.picks);
 		toastUsedShared(() => draft.restore(draft.picks));
@@ -163,13 +196,21 @@ export function KickoffSimulator({
 			<EventHeader id={id} place={info.city}>
 				<KickoffTabs region={region} code={code} />
 			</EventHeader>
-			<main className="wrap">
+			<main className="wrap" ref={board}>
 				{shared === null ? (
 					<BrokenShare id={id} />
 				) : (
 					<>
 						{!shared && <OffSeasonCallout region={region} />}
-						<Places label="Vagas no Masters Seul" places={places} />
+						<Places
+							label="Vagas no Masters Seul"
+							places={placesWithFinalists(
+								places,
+								series.find(({ key }) => key === "gf"),
+								teams,
+								"Já tem vaga no Masters Seul",
+							)}
+						/>
 
 						{shared ? (
 							<SharedToolbar
@@ -182,11 +223,7 @@ export function KickoffSimulator({
 								<p>
 									<strong>
 										{decided}/{series.length}
-									</strong>{" "}
-									séries decididas.{" "}
-									{decided === series.length
-										? "Sua chave está completa."
-										: "Toque em quem vence."}
+									</strong>
 								</p>
 								<div className="toolbar-actions">
 									<PickLegend />
@@ -233,6 +270,19 @@ export function KickoffSimulator({
 						{draft.storageError && <StorageNotice />}
 						<UnplacedNotice count={official.unplaced} />
 
+						<TeamPicker
+							teams={official.teams}
+							selected={traced}
+							onSelect={trace}
+						>
+							{traced && (
+								<>
+									<strong>{teams.get(traced)?.name}:</strong>{" "}
+									{trajectory(series, traced)}
+								</>
+							)}
+						</TeamPicker>
+
 						<fieldset
 							className="tabs tabs-ruled sim-lane-tabs"
 							aria-label="Chave exibida"
@@ -249,69 +299,50 @@ export function KickoffSimulator({
 							))}
 						</fieldset>
 
-						{lanes.map(({ id, name, rule, brackets }) => {
-							const inLane = series.filter(({ bracket }) =>
-								brackets.some((item) => item === bracket),
-							);
-							return (
-								<section
-									key={id}
-									className={`sim-lane ${lane === id ? "is-active" : ""}`}
-									aria-labelledby={`lane-${id}`}
-								>
-									<header>
-										<h2 id={`lane-${id}`}>{name}</h2>
-										<p>{rule}</p>
-									</header>
-									<SeriesRounds
-										series={inLane}
-										renderCard={(match) => (
-											<SeriesCard
-												series={match}
-												label={seriesLabel(match.key)}
-												waiting={(side) =>
-													slotLabel(slots.get(match.key)?.[side])
-												}
-												teams={teams}
-												scheduled={
-													shared ? undefined : official.scheduled[match.key]
-												}
-												locked={Boolean(shared)}
-												onPick={(score) => pick(match.key, score)}
-											/>
-										)}
-									/>
-								</section>
-							);
-						})}
+						<TeamPathArea series={series} team={traced}>
+							{lanes.map(({ id, name, brackets }) => {
+								const inLane = series.filter(({ bracket }) =>
+									brackets.some((item) => item === bracket),
+								);
+								return (
+									<section
+										key={id}
+										className={`sim-lane ${lane === id ? "is-active" : ""}`}
+										aria-labelledby={`lane-${id}`}
+									>
+										<header>
+											<h2 id={`lane-${id}`}>{name}</h2>
+										</header>
+										<SeriesRounds
+											series={inLane}
+											renderCard={(match) => (
+												<SeriesCard
+													series={match}
+													label={seriesLabel(match.key)}
+													waiting={(side) =>
+														slotLabel(slots.get(match.key)?.[side])
+													}
+													teams={teams}
+													scheduled={
+														shared ? undefined : official.scheduled[match.key]
+													}
+													locked={Boolean(shared)}
+													traced={traced}
+													onPick={(score) => pick(match.key, score)}
+												/>
+											)}
+										/>
+									</section>
+								);
+							})}
+						</TeamPathArea>
 					</>
 				)}
-				<footer className="sources">
-					<p role="status">
-						<ResultsStatus
-							loading={results.isPending}
-							failed={
-								results.isError || results.data?.storageAvailable === false
-							}
-							collectedAt={snapshot?.collectedAt}
-							pollInterval={kickoffPollInterval}
-						/>
-					</p>
-					<p>
-						Formato e sorteio:{" "}
-						{info.sources.map((source) => (
-							<a
-								key={source}
-								href={source}
-								target="_blank"
-								rel="noreferrer"
-								className="link"
-							>
-								{new URL(source).hostname.replace("www.", "")}
-							</a>
-						))}
-					</p>
-				</footer>
+				<ResultsStatus
+					failed={results.isError || results.data?.storageAvailable === false}
+					collectedAt={snapshot?.collectedAt}
+					pollInterval={kickoffPollInterval}
+				/>
 			</main>
 		</>
 	);

@@ -42,6 +42,7 @@ import {
 	formatMatchDate,
 	PickLegend,
 	Places,
+	placesWithFinalists,
 	ResultsStatus,
 	randomScore,
 	SeriesCard,
@@ -68,21 +69,18 @@ const lanes = [
 		id: "playIn",
 		name: "Fase de entrada",
 		short: "Entrada",
-		rule: "5º a 8º da tabela disputam as duas últimas vagas.",
 		brackets: ["playIn"],
 	},
 	{
 		id: "upper",
 		name: "Chave superior",
 		short: "Superior",
-		rule: "1º e 2º entram na semifinal; 3º, 4º e os dois da entrada, nas quartas.",
 		brackets: ["upper", "final"],
 	},
 	{
 		id: "lower",
 		name: "Chave inferior",
 		short: "Inferior",
-		rule: "Quem perde na chave superior cai aqui. Perder de novo elimina.",
 		brackets: ["lower"],
 	},
 ] as const;
@@ -111,7 +109,7 @@ const tiebreaks: Record<Exclude<Tiebreak, "wins">, string> = {
 };
 
 function slotLabel(slot: SeriesSlot | undefined) {
-	if (!slot || slot.from === "entrant") return "A definir";
+	if (!slot || slot.from === "entrant") return "";
 	if (slot.from === "seededLoser")
 		return slot.seed === "lower"
 			? "Pior colocado que perder a semi"
@@ -216,7 +214,15 @@ export function CblolSimulator({
 				) : (
 					<>
 						{stage === "playoffs" && (
-							<Places label="Pódio da Copa CBLOL" places={places} />
+							<Places
+								label="Pódio da Copa CBLOL"
+								places={placesWithFinalists(
+									places,
+									season.knockout.find(({ bracket }) => bracket === "final"),
+									teams,
+									"Joga o título",
+								)}
+							/>
 						)}
 
 						{shared ? (
@@ -230,17 +236,7 @@ export function CblolSimulator({
 								<p>
 									<strong>
 										{decided}/{current.length}
-									</strong>{" "}
-									{stage === "regular"
-										? "jogos decididos."
-										: "séries decididas."}{" "}
-									{decided === current.length
-										? stage === "regular"
-											? "Sua tabela está completa."
-											: "Sua chave está completa."
-										: stage === "playoffs" && !complete
-											? "Complete a fase regular primeiro."
-											: "Toque em quem vence."}
+									</strong>
 								</p>
 								<div className="toolbar-actions">
 									<PickLegend />
@@ -364,7 +360,7 @@ export function CblolSimulator({
 																cblolSchedule.get(match.key) ??
 																"",
 														)}
-														waiting={() => "A definir"}
+														waiting={() => ""}
 														teams={teams}
 														scheduled={scheduled}
 														locked={Boolean(shared)}
@@ -434,7 +430,7 @@ export function CblolSimulator({
 										</button>
 									))}
 								</fieldset>
-								{lanes.map(({ id, name, rule, brackets }) => (
+								{lanes.map(({ id, name, brackets }) => (
 									<section
 										key={id}
 										className={`sim-lane lec-lane cblol-lane ${lane === id ? "is-active" : ""}`}
@@ -442,7 +438,6 @@ export function CblolSimulator({
 									>
 										<header>
 											<h2 id={`lane-${id}`}>{name}</h2>
-											<p>{rule}</p>
 										</header>
 										<SeriesRounds
 											series={season.knockout.filter(({ bracket }) =>
@@ -474,31 +469,15 @@ export function CblolSimulator({
 						)}
 					</>
 				)}
+				<ResultsStatus
+					failed={results.isError || results.data?.storageAvailable === false}
+					collectedAt={snapshot?.collectedAt}
+					pollInterval={cblolPollInterval}
+				/>
 				<footer className="sources">
-					<p role="status">
-						<ResultsStatus
-							loading={results.isPending}
-							failed={
-								results.isError || results.data?.storageAvailable === false
-							}
-							collectedAt={snapshot?.collectedAt}
-							pollInterval={cblolPollInterval}
-						/>
-					</p>
 					<p>
 						O regulamento de 2027 ainda não foi publicado. Desempates e chave
-						seguem o que aconteceu na Copa 2026. Formato e datas:{" "}
-						{cblolCup.sources.map(({ name, url }) => (
-							<a
-								key={url}
-								href={url}
-								target="_blank"
-								rel="noreferrer"
-								className="link"
-							>
-								{name}
-							</a>
-						))}
+						seguem o que aconteceu na Copa 2026.
 					</p>
 				</footer>
 			</main>
