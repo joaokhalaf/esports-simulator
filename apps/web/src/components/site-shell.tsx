@@ -6,10 +6,9 @@ import {
 	championshipById,
 	championships,
 } from "@/lib/championships";
-import { useTheme } from "./theme-provider";
+import { toggleTheme } from "@/lib/theme";
 
 export function SiteHeader() {
-	const { resolvedTheme, setTheme } = useTheme();
 	return (
 		<header className="site-header">
 			<div className="wrap site-bar">
@@ -34,7 +33,7 @@ export function SiteHeader() {
 					type="button"
 					className="site-theme"
 					aria-label="Alternar tema claro e escuro"
-					onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+					onClick={toggleTheme}
 				>
 					<Sun size={18} className="sun" aria-hidden="true" />
 					<Moon size={18} className="moon" aria-hidden="true" />

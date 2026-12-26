@@ -7,7 +7,7 @@ import {
 } from "@tanstack/react-router";
 
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
-import { ThemeProvider } from "@/components/theme-provider";
+import { useTheme } from "@/lib/theme";
 import type { orpc } from "@/utils/orpc";
 
 import "../index.css";
@@ -41,25 +41,18 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
 });
 
 function RootComponent() {
+	const theme = useTheme();
 	return (
 		<>
 			<HeadContent />
-			<ThemeProvider
-				attribute="class"
-				defaultTheme="system"
-				enableSystem
-				disableTransitionOnChange
-				storageKey="bracket-theme"
-			>
-				<div className="flex min-h-svh flex-col">
-					<SiteHeader />
-					<div className="flex-1">
-						<Outlet />
-					</div>
-					<SiteFooter />
+			<div className="flex min-h-svh flex-col">
+				<SiteHeader />
+				<div className="flex-1">
+					<Outlet />
 				</div>
-				<Toaster richColors />
-			</ThemeProvider>
+				<SiteFooter />
+			</div>
+			<Toaster richColors theme={theme} />
 		</>
 	);
 }
