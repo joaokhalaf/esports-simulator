@@ -19,11 +19,13 @@ import {
 } from "@esports-simulator/api/vct/kickoff-share";
 import type { Score } from "@esports-simulator/api/worlds/model";
 import { useQuery } from "@tanstack/react-query";
-import { Link, linkOptions, useNavigate } from "@tanstack/react-router";
+import { linkOptions, useNavigate } from "@tanstack/react-router";
 import { Dices, RotateCcw, Undo2 } from "lucide-react";
 import { useState } from "react";
 import { usePicksDraft } from "@/lib/use-picks-draft";
 import { orpc } from "@/utils/orpc";
+import { KickoffTabs } from "./kickoff-tabs";
+import { OffSeasonCallout } from "./off-season";
 import {
 	BrokenShare,
 	SharedToolbar,
@@ -159,31 +161,14 @@ export function KickoffSimulator({
 	return (
 		<>
 			<EventHeader id={id} place={info.city}>
-				<nav className="tabs" aria-label="Região do Kickoff">
-					<Link
-						to="/simulacoes/kickoff"
-						search={region === "americas" ? { palpite: code } : {}}
-						activeOptions={{ exact: true }}
-					>
-						Americas
-					</Link>
-					<Link
-						to="/simulacoes/kickoff"
-						search={{
-							region: "emea",
-							palpite: region === "emea" ? code : undefined,
-						}}
-						activeOptions={{ exact: true }}
-					>
-						EMEA
-					</Link>
-				</nav>
+				<KickoffTabs region={region} code={code} />
 			</EventHeader>
 			<main className="wrap">
 				{shared === null ? (
 					<BrokenShare id={id} />
 				) : (
 					<>
+						{!shared && <OffSeasonCallout region={region} />}
 						<Places label="Vagas no Masters Seul" places={places} />
 
 						{shared ? (

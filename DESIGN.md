@@ -62,6 +62,8 @@ Tabela de campeonato impressa, marcada com caneta marca-texto. Denso, direto, se
 - 2026-12-18 — Copa CBLOL reaproveita a página da LEC; a fase de entrada vira uma terceira chave, antes da superior.
 - 2026-12-18 — Na Copa, sem escolha da pessoa, o 1º enfrenta o pior colocado que venceu as quartas. A escolha aparece acima da chave.
 - 2026-12-18 — Série MD1 não mostra seletor de placar: só existe 1–0.
+- 2026-12-25 — Resumo da off-season do VCT: página só de leitura por região, aberta por uma chamada no topo dos Kickoffs e pela terceira aba. No calendário ninguém acharia, e uma aba no menu principal teria cara de portal de notícias.
+- 2026-12-25 — O resumo tem final, data, lugar e até quatro frases com fonte. Não é notícia: só entram campeonatos encerrados com times do VCT.
 
 ## Open questions
 
