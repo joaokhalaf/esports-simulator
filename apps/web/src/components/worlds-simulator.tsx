@@ -568,7 +568,14 @@ function Editor({
 					<>
 						<h2 className="sr-only">Playoffs</h2>
 						{champion && <ChampionBanner key={champion.id} team={champion} />}
-						{!playoffMatches.some((match) => match.teams.some(Boolean)) && (
+						{playoffMatches.some((match) => match.teams.some(Boolean)) ? (
+							<TournamentBracket
+								matches={playoffMatches}
+								teams={teams}
+								onPick={changePick}
+								champion={champion}
+							/>
+						) : (
 							<div className="notice">
 								<p>Os oito times saem dos resultados das fases anteriores.</p>
 								<button
@@ -580,12 +587,6 @@ function Editor({
 								</button>
 							</div>
 						)}
-						<TournamentBracket
-							matches={playoffMatches}
-							teams={teams}
-							onPick={changePick}
-							champion={champion}
-						/>
 					</>
 				) : (
 					<>
@@ -594,7 +595,20 @@ function Editor({
 						</h2>
 						<div>
 							<div>
-								{!matches.length && (
+								{matches.length ? (
+									<TournamentRounds
+										key={phase}
+										kind={phase === "swiss" ? "swiss" : "playin"}
+										matches={matches}
+										templates={snapshot.matches.filter(
+											(match) =>
+												match.phase ===
+												(phase === "swiss" ? "swiss" : "playin"),
+										)}
+										teams={teams}
+										onPick={changePick}
+									/>
+								) : (
 									<div className="empty-stage">
 										<h3>Complete a fase de entrada</h3>
 										<p>
@@ -610,19 +624,8 @@ function Editor({
 										</button>
 									</div>
 								)}
-								<TournamentRounds
-									key={phase}
-									kind={phase === "swiss" ? "swiss" : "playin"}
-									matches={matches}
-									templates={snapshot.matches.filter(
-										(match) =>
-											match.phase === (phase === "swiss" ? "swiss" : "playin"),
-									)}
-									teams={teams}
-									onPick={changePick}
-								/>
 							</div>
-							{phase === "swiss" && (
+							{phase === "swiss" && matches.length > 0 && (
 								<details className="standings-card" open>
 									<summary>
 										<h3>Classificação do suíço</h3>

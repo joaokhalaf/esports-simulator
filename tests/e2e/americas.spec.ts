@@ -43,12 +43,12 @@ test("Valorant qualifiers are reachable from the calendar and the four spots per
 	}
 	await regions.getByRole("button", { name: "Final LATAM e LCQ" }).click();
 	await fill.click();
-	await expect(slots.getByText("A definir")).toHaveCount(0);
+	await expect(slots.getByRole("listitem")).toHaveCount(4);
 	await page.getByRole("button", { name: "Desfazer", exact: true }).click();
-	await expect(slots.getByText("A definir")).toHaveCount(2);
+	await expect(slots.getByRole("listitem")).toHaveCount(2);
 	await fill.click();
 	await page.reload();
-	await expect(slots.getByText("A definir")).toHaveCount(0);
+	await expect(slots.getByRole("listitem")).toHaveCount(4);
 });
 
 test("published results are locked, survive scenarios and reload, and support undo", async ({

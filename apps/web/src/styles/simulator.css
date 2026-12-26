@@ -22,10 +22,6 @@
 	font-weight: 750;
 	letter-spacing: -0.015em;
 }
-.sim-lane > header p {
-	color: var(--text-muted);
-	font-size: 13px;
-}
 .sim-scroll {
 	overflow-x: auto;
 	padding-bottom: 10px;
@@ -106,6 +102,7 @@
 .sim-card {
 	width: 100%;
 	min-width: 0;
+	transition: opacity 150ms ease-out;
 }
 .sim-card > header {
 	display: flex;
@@ -214,7 +211,93 @@
 	border-left-color: transparent;
 }
 
+/* Team path */
+.path-picker {
+	padding-top: 16px;
+}
+.path-picker > p {
+	margin-top: 8px;
+	color: var(--text-muted);
+	font-size: 13px;
+}
+.path-picker > p strong {
+	color: var(--text);
+}
+.path-picker fieldset {
+	display: grid;
+	min-width: 0;
+	grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+	gap: 6px;
+}
+.path-picker button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 36px;
+	border: 1px solid var(--line);
+	background: var(--surface);
+	font-size: 13px;
+	font-weight: 650;
+}
+.path-picker button:is(:hover, [aria-pressed="true"]) {
+	border-color: var(--text);
+}
+.path-picker button[aria-pressed="true"] {
+	background: var(--surface-3);
+	box-shadow: inset 0 0 0 1px var(--text);
+}
+.path-area {
+	position: relative;
+	isolation: isolate;
+}
+.path-area > svg {
+	position: absolute;
+	z-index: -1;
+	top: 0;
+	left: -20px;
+	width: calc(100% + 40px);
+	height: 100%;
+}
+.path-area path {
+	fill: none;
+	stroke: var(--text);
+	stroke-width: 2.5px;
+}
+.path-area path[data-lost] {
+	stroke-dasharray: 6 4;
+}
+.path-area .sim-lane > header > * {
+	padding-right: 6px;
+	background: var(--bg);
+}
+.sim-card[data-traced] > div {
+	border-color: var(--text);
+}
+.path-area[data-tracing] .sim-card:not([data-traced], :hover, :focus-within) {
+	opacity: 0.4;
+}
+
 @media (max-width: 800px) {
+	.path-picker fieldset {
+		display: flex;
+		margin-inline: -16px;
+		padding: 2px 16px;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.path-picker button {
+		flex-shrink: 0;
+		height: 44px;
+		padding-right: 12px;
+	}
+	.path-picker .team-mark {
+		width: 42px;
+		height: 42px;
+	}
+	.path-area > svg {
+		left: -16px;
+		width: calc(100% + 32px);
+	}
 	.sim-lane-tabs {
 		display: flex;
 		margin-top: 4px;
@@ -262,6 +345,12 @@
 	}
 	.sim-card fieldset button {
 		min-width: 46px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sim-card {
+		transition: none;
 	}
 }
 

@@ -64,6 +64,9 @@ Tabela de campeonato impressa, marcada com caneta marca-texto. Denso, direto, se
 - 2026-12-18 — Série MD1 não mostra seletor de placar: só existe 1–0.
 - 2026-12-25 — Resumo da off-season do VCT: página só de leitura por região, aberta por uma chamada no topo dos Kickoffs e pela terceira aba. No calendário ninguém acharia, e uma aba no menu principal teria cara de portal de notícias.
 - 2026-12-25 — O resumo tem final, data, lugar e até quatro frases com fonte. Não é notícia: só entram campeonatos encerrados com times do VCT.
+- 2026-12-25 — Nada aparece vazio: pódio e campeão só entram na tela quando há time. Com a grande final montada e sem vencedor, os dois finalistas ocupam o lugar de campeão e vice. Substitui "A definir".
+- 2026-12-25 — No Kickoff, escolher um time desenha a trajetória dele nas três chaves: linha cheia depois de vitória, tracejada depois de derrota. A chave não muda. Foram testadas e descartadas por enquanto uma série por vez e uma tabela por time.
+- 2026-12-26 — Sem legenda explicativa: saem a regra ao lado do nome da chave, "séries decididas. Toque em quem vence", as fontes do Kickoff e o aviso de resultados fora do ar. Texto só quando muda o que a pessoa faz ou quando o resultado oficial está atrasado.
 
 ## Open questions
 

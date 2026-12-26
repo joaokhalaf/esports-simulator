@@ -77,10 +77,10 @@ test("the bracket completes, and changing an early pick can be undone", async ({
 	await serveResults(page, null);
 	await page.goto("/simulacoes/kickoff?region=emea");
 	const places = page.getByRole("list", { name: "Vagas no Masters Seul" });
-	await expect(places.getByText("A definir")).toHaveCount(3);
+	await expect(places).toHaveCount(0);
 	await page.getByRole("button", { name: "Simular restantes" }).click();
 	await expect(page.getByText("31/31")).toBeVisible();
-	await expect(places.getByText("A definir")).toHaveCount(0);
+	await expect(places.getByRole("listitem")).toHaveCount(3);
 
 	await series(page, "S1·1").locator('.sim-team[aria-pressed="false"]').click();
 	await expect(page.getByText(/palpites? que dependiam? desta/)).toBeVisible();
@@ -92,6 +92,70 @@ test("the bracket completes, and changing an early pick can be undone", async ({
 	await expect(page.getByText("31/31")).toBeVisible();
 	await page.getByRole("button", { name: "Reiniciar" }).click();
 	await expect(page.getByText("0/31")).toBeVisible();
+});
+
+test("the podium shows both finalists until the grand final is decided", async ({
+	page,
+}) => {
+	await serveResults(page, null);
+	await page.goto("/simulacoes/kickoff");
+	await page.getByRole("button", { name: "Simular restantes" }).click();
+	const final = series(page, "Grande final");
+	const places = page.getByRole("list", { name: "Vagas no Masters Seul" });
+	await expect(places.getByText("Campeão", { exact: true })).toBeVisible();
+	await final.locator('.sim-team[aria-pressed="true"]').click();
+	await expect(places.getByText("Na grande final")).toHaveCount(2);
+	await expect(places.getByText("Campeão", { exact: true })).toHaveCount(0);
+	for (const name of await final.locator(".sim-name").allTextContents())
+		await expect(places).toContainText(name);
+	await expect(page.getByText("A definir")).toHaveCount(0);
+});
+
+test("following a team draws its way and marks every loss", async ({
+	page,
+}) => {
+	await serveResults(page, null);
+	await page.goto("/simulacoes/kickoff");
+	const pick = (label: string, team: string) =>
+		series(page, label)
+			.getByRole("button", { name: `${team} vence` })
+			.click();
+	await pick("S1·1", "LEVIATÁN");
+	await pick("S2·1", "NRG");
+	const follow = page.getByRole("button", { name: "Ver trajetória: LEVIATÁN" });
+	await follow.click();
+	await expect(
+		page.getByText("1 vitória e 1 derrota. Próxima série: M1·4."),
+	).toBeVisible();
+	const lines = page.locator(".path-area > svg path");
+	await expect(lines).toHaveCount(2);
+	await expect(page.locator(".path-area path[data-lost]")).toHaveCount(1);
+	await expect(page.locator(".sim-card[data-traced]")).toHaveCount(3);
+
+	const end = await lines.last().evaluate((path) => {
+		if (!(path instanceof SVGPathElement)) throw new Error("no path");
+		const { x, y } = path.getPointAtLength(path.getTotalLength());
+		const box = path.ownerSVGElement?.getBoundingClientRect();
+		return { x: x + (box?.left ?? 0), y: y + (box?.top ?? 0) };
+	});
+	const row = await series(page, "M1·4")
+		.getByRole("button", { name: "LEVIATÁN vence" })
+		.boundingBox();
+	expect(end.x).toBeCloseTo(row?.x ?? 0, 0);
+	expect(end.y).toBeCloseTo((row?.y ?? 0) + (row?.height ?? 0) / 2, 0);
+
+	await follow.click();
+	await expect(lines).toHaveCount(0);
+
+	await page.setViewportSize({ width: 390, height: 844 });
+	await follow.click();
+	await expect(
+		page.getByRole("heading", { name: "Chave do meio" }),
+	).toBeVisible();
+	await expect(series(page, "M1·4")).toBeVisible();
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+		390,
+	);
 });
 
 test("official results are locked and a live series stays open for picks", async ({
@@ -109,7 +173,14 @@ test("official results are locked and a live series stays open for picks", async
 	await expect(live).toContainText("Ao vivo · 1–0");
 	await live.getByRole("button", { name: "Sentinels vence" }).click();
 	await expect(series(page, "S2·4")).toContainText("Sentinels");
-	await expect(page.getByText(/Resultados oficiais/)).toBeVisible();
+	await expect(page.getByText(/Resultados oficiais/)).toHaveCount(0);
+
+	await serveResults(page, {
+		...openingResults(),
+		collectedAt: "2026-12-01T12:00:00.000Z",
+	});
+	await page.reload();
+	await expect(page.getByText(/Resultados oficiais atrasados/)).toBeVisible();
 });
 
 test("the simulation keeps working when results and storage are unavailable", async ({
@@ -122,7 +193,6 @@ test("the simulation keeps working when results and storage are unavailable", as
 		};
 	});
 	await page.goto("/simulacoes/kickoff");
-	await expect(page.getByText(/Resultados oficiais fora do ar/)).toBeVisible();
 	await series(page, "S1·4")
 		.getByRole("button", { name: "Sentinels vence" })
 		.click();

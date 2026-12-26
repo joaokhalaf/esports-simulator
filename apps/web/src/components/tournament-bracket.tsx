@@ -57,7 +57,7 @@ export function MatchCard({
 							{team?.image && <TeamLogo key={team.image} team={team} />}
 							<span className="team-details" title={team?.name}>
 								<span className={team ? "team-code" : "team-waiting"}>
-									{team?.code ?? placeholders?.[index] ?? "A definir"}
+									{team?.code ?? placeholders?.[index]}
 								</span>
 								{team && team.name !== team.code && <small>{team.name}</small>}
 							</span>
@@ -183,9 +183,9 @@ export function TournamentBracket({
 									<span>MD5</span>
 								</div>
 								<div className="bracket-stage-matches">
-									{column.phase === "final" && (
+									{column.phase === "final" && champion && (
 										<p className="champion-heading">
-											Campeão: <strong>{champion?.name ?? "A definir"}</strong>
+											Campeão: <strong>{champion.name}</strong>
 										</p>
 									)}
 									{matches
@@ -205,9 +205,14 @@ export function TournamentBracket({
 																		.filter(Boolean);
 																	return codes?.length === 2
 																		? `Vencedor ${codes.join(" / ")}`
-																		: "A definir";
+																		: `Vencedor das quartas ${index * 2 + side + 1}`;
 																}) as [string, string])
-															: undefined
+															: column.phase === "final"
+																? [
+																		"Vencedor da semifinal 1",
+																		"Vencedor da semifinal 2",
+																	]
+																: ["Vaga do suíço", "Vaga do suíço"]
 													}
 													match={match}
 													teams={teams}
